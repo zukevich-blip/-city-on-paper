@@ -6,7 +6,8 @@
   let M = null;
   const model = () => M || (M = fetch("sheet-model.json").then((r) => r.json()).then((d) => d.works).catch(() => ({})));
   const STEPS = [["list", "Лист"], ["stand", "Точка стояния"], ["then", "Тогда и сейчас"], ["around", "Вокруг"], ["inside", "Внутри"]];
-  const mm = (p) => (p && p.height_mm ? `${p.height_mm} × ${p.width_mm} мм (${{ sheet: "лист целиком", image: "изображение", plate: "оттиск с доски" }[p.measured] || "что измерено, не указано"})` : null);
+  const BASIS = { sheet: "лист целиком", image: "изображение", plate: "оттиск с доски" };
+  const mm = (m) => `${m.height_mm} × ${m.width_mm} мм (${BASIS[m.basis] || "что измерено, не указано"}, <a href="${E(B.safe(m.source_url))}" target="_blank" rel="noopener">${E(m.source_name)} ↗</a>)`;
   const src = (o) => (o && o.source_url ? ` <a href="${E(B.safe(o.source_url))}" target="_blank" rel="noopener">источник ↗</a>` : "");
 
   // the viewer: a quiet dark frame, the whole sheet first, OpenSeadragon deep zoom (pinch, double tap, wheel, keys), controls outside the picture
@@ -42,9 +43,9 @@
       <dl class="facts lsv-four">
         <dt>Экземпляр</dt><dd>${E(c.holder)}, ${E(c.accession)}. Права: ${E(B.rightsShort(c.rights))}. ${c.other_copies.length ? `Другие экземпляры этого листа в собрании: ${c.other_copies.length}.` : ""} <a href="${E(B.safe(c.record_url))}" target="_blank" rel="noopener">запись музея ↗</a></dd>
         <dt>Произведение</dt><dd>${E([w.series && `серия «${w.series}»`, w.plate_no && `№ ${w.plate_no} (по названию записи)`, w.technique, w.date_text && `дата: ${w.date_text}`].filter(Boolean).join(" · ") || "серия, номер и дата в записи не указаны")}</dd>
-        <dt>Издание</dt><dd>${ed.publishers.length || ed.printers.length ? E([ed.publishers.length && "издатель: " + ed.publishers.join(", "), ed.printers.length && "печатник: " + ed.printers.join(", "), ed.issue && "выпуск: " + ed.issue].filter(Boolean).join("; ")) + src(ed) : "издатель и печатник в записи с ролью не названы"}</dd>
-        <dt>Состояние оттиска</dt><dd>${st.label ? E(st.label) + src(st) : "не указано в источниках"}</dd>
-        <dt>Размер</dt><dd>${mm(ph) ? E(mm(ph)) + src(ph) : "не указан: ждём сверку с каталогом"}</dd></dl>
+        <dt>Издание</dt><dd>${ed.conflict ? "источники расходятся: " + ed.claims.map((c) => E([c.publisher, c.printer, c.issue].filter(Boolean).join(", ")) + " (" + E(c.source_name) + ")").join("; ") : ed.publishers.length || ed.printers.length ? E([ed.publishers.length && "издатель: " + ed.publishers.join(", "), ed.printers.length && "печатник: " + ed.printers.join(", "), ed.issue && "выпуск: " + ed.issue].filter(Boolean).join("; ")) + src(ed) : "издатель и печатник в записи с ролью не названы"}</dd>
+        <dt>Состояние оттиска</dt><dd>${st.conflict ? "источники расходятся: " + st.claims.map((c) => E(c.label) + " (" + E(c.source_name) + ")").join("; ") : st.label ? E(st.label) + src(st) : "не указано в источниках"}</dd>
+        <dt>Размер</dt><dd>${ph.measurements.length ? ph.measurements.map(mm).join("<br>") + (ph.conflict.length ? "<br><b>Источники расходятся для: " + ph.conflict.map((b) => E(BASIS[b] || b)).join(", ") + ".</b>" : "") : "не указан: ждём сверку с каталогом"}</dd></dl>
       ${mine}</section>`;
   };
 
@@ -60,6 +61,18 @@
     };
     tabs.forEach((t, i) => { t.addEventListener("click", () => go(t.dataset.step)); t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); go(tabs[(i + d + tabs.length) % tabs.length].dataset.step, true); } }); });
     go(step);
+  };
+  // the Benoist works that are not among the 102 open museum sheets (Commons copies, other holders) get the same sheet page, built from the fund record
+  B.sheetFromFund = async (id) => {
+    const g = await B.loadGallery(), w = g.by.get(id); if (!w || w.set !== "benoist") return null;
+    const list = g.works.filter((x) => x.set === "benoist" && !x.id.startsWith("bs-")), i = list.findIndex((x) => x.id === id);
+    const mk = (x) => (x ? { id: x.id, title: x.t } : null);
+    return { id: w.id, fund: w.id, title: w.t, title_original: w.to, image: w.i, holder: w.m, accession: w.n, rights: w.r, rights_url: w.u, record_url: w.u, technique: null, creators: [], participants: [], impressions: [], _i: i, _n: list.length, _prev: mk(list[i - 1]), _next: mk(list[i + 1]) };
+  };
+  B.benoistExtra = async (host) => {
+    if (!host) return; let g; try { g = await B.loadGallery(); } catch (e) { return; }
+    const list = g.works.filter((x) => x.set === "benoist" && !x.id.startsWith("bs-")); if (!list.length) return;
+    host.innerHTML = `<div class="lt-divider" aria-hidden="true"></div><h2>Ещё ${list.length} работ Бенуа из других собраний</h2><p class="small">Копии с Wikimedia Commons и записи других музеев. Права и источник указаны на странице каждой работы; кто что сделал, там же.</p><div class="gmasonry rare">${list.map((w) => `<a class="gt" href="#/sheet/${E(w.id)}"><img src="${E(w.th)}" alt="${E(B.cut(w.t, 60))}" loading="lazy" width="200" height="${Math.round(200 * w.h / w.w)}"><span class="gcap"><b>${E(B.cut(w.t, 40))}</b><span>${E(B.cut(w.a, 36))}</span></span></a>`).join("")}</div>`;
   };
   B.sheetModel = model; B.SHEET_STEPS = STEPS.map((x) => x[0]);
 })();

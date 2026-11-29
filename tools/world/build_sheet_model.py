@@ -29,6 +29,49 @@ def series_plate(title_original: str | None) -> tuple[str | None, int | None]:
     return (s or None), int(m["n"])
 
 
+PUBLIC = ("institutional", "community", "institutional_by_review")
+
+
+def public(c: dict) -> bool:
+    """A claim reaches the public model only from a recognised source and not pending review; the rest stays in enrichment.json."""
+    return c.get("source_credibility") in PUBLIC and not c.get("needs_review")
+
+
+def src(c: dict) -> dict:
+    return {"source_url": c["source_url"], "source_name": c["source_name"], "credibility": c["source_credibility"]}
+
+
+def enrich(e: dict, x: dict) -> None:
+    """Fill the slots from CLAIMS. Several sources are all kept; disagreement is shown as a conflict and the slot stays empty."""
+    ph = e["physical"]
+    ms = [{"basis": b, "height_mm": c["height_mm"], "width_mm": c["width_mm"], **src(c)} for b, cs in (x.get("physical") or {}).items() for c in cs if public(c)]
+    ph["measurements"] = ms
+    ph["conflict"] = [c.split(":")[1] for c in x.get("conflicts", []) if c.startswith("physical:")]
+    bases = {m["basis"] for m in ms}
+    if len(ms) >= 1 and len(bases) == 1 and not ph["conflict"] and len({(m["height_mm"], m["width_mm"]) for m in ms}) == 1:
+        m = ms[0]
+        ph.update({"height_mm": m["height_mm"], "width_mm": m["width_mm"], "measured": m["basis"], "basis": m["basis"], "source_url": m["source_url"]})
+    st = [c for c in x.get("state", []) if public(c)]
+    e["state"]["claims"] = [{"label": c["label"], **src(c)} for c in st]
+    e["state"]["conflict"] = "state" in x.get("conflicts", [])
+    if st and not e["state"]["conflict"]:
+        e["state"].update({"label": st[0]["label"], "basis": "источник", "source_url": st[0]["source_url"]})
+    ed = [c for c in x.get("edition", []) if public(c)]
+    e["edition"]["claims"] = [{"publisher": c.get("publisher"), "printer": c.get("printer"), "issue": c.get("issue"), **src(c)} for c in ed]
+    e["edition"]["conflict"] = "edition" in x.get("conflicts", [])
+    if ed and not e["edition"]["conflict"]:
+        e["edition"].update({"publishers": sorted({c["publisher"] for c in ed if c.get("publisher")}), "printers": sorted({c["printer"] for c in ed if c.get("printer")}), "issue": next((c["issue"] for c in ed if c.get("issue")), None), "basis": "источник", "source_url": ed[0]["source_url"]})
+    e["work"]["conflicts"] = [c.split(":")[1] for c in x.get("conflicts", []) if c.startswith("work:")]
+    for slot, key in (("series", "series"), ("plate_no", "plate_no"), ("date", "date_text")):
+        cs = [c for c in (x.get("work") or {}).get(slot, []) if public(c)]
+        if cs and slot not in e["work"]["conflicts"] and e["work"].get(key) in (None, ""):
+            e["work"][key] = cs[0]["value"]
+            e["work"][{"series": "series_basis", "plate_no": "plate_basis", "date": "date_basis"}[slot]] = "источник: " + cs[0]["source_name"]
+        elif cs and slot in e["work"]["conflicts"]:
+            e["work"].setdefault("claims", {})[slot] = [{"value": c["value"], **src(c)} for c in cs]
+    e["refs"] = [{"ref": c["ref"], **src(c)} for c in x.get("refs", []) if public(c)]
+
+
 def main() -> int:
     G = json.loads((BOOK / "gallery.json").read_text(encoding="utf-8"))["works"]
     sheets = {"bs-" + s["id"]: s for s in json.loads((BOOK / "benoist-sheets.json").read_text(encoding="utf-8"))["sheets"]}
@@ -51,18 +94,12 @@ def main() -> int:
             "work": {"title": w["to"], "title_ru": w["t"], "creators": creators, "after_another_artist": w["at"]["after"], "person": w["at"]["bn"],
                      "series": series, "plate_no": plate, "plate_basis": "число в скобках в названии записи музея" if plate else None,
                      "date_text": w.get("d"), "date_basis": "запись источника" if w.get("d") else None, "technique": (s or {}).get("technique"), "place_id": (place or {}).get("id") if isinstance(place, dict) else None},
-            "edition": {"publishers": pubs, "printers": prn, "issue": None, "basis": "роль названа в записи" if (pubs or prn) else None},
-            "state": {"label": None, "basis": None},
-            "physical": {"height_mm": None, "width_mm": None, "measured": None, "basis": None, "source_url": None},
+            "edition": {"publishers": pubs, "printers": prn, "issue": None, "basis": "роль названа в записи" if (pubs or prn) else None, "claims": [], "conflict": False},
+            "state": {"label": None, "basis": None, "claims": [], "conflict": False},
+            "physical": {"height_mm": None, "width_mm": None, "measured": None, "basis": None, "source_url": None, "measurements": [], "conflict": []},
             "refs": [],
         }
-        for k, v in (enr.get(w["id"]) or {}).items():  # sourced enrichment only; each value carries its own source
-            if k in ("physical", "state", "edition") and isinstance(v, dict) and v.get("source_url"):
-                e[k].update({kk: vv for kk, vv in v.items() if vv is not None})
-            elif k == "refs":
-                e["refs"] = v
-            elif k == "work" and isinstance(v, dict):
-                e["work"].update({kk: vv for kk, vv in v.items() if kk in ("date_text", "date_basis", "series", "plate_no", "plate_basis") and vv is not None})
+        enrich(e, enr.get(w["id"]) or {})
         out[w["id"]] = e
     (BOOK / "sheet-model.json").write_text(json.dumps({"rule": "copy / work / edition / state / physical are kept apart; unknown stays null; enrichment fills a slot only with its own source", "works": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n_pl = sum(1 for e in out.values() if e["work"]["plate_no"])

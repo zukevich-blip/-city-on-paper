@@ -324,7 +324,10 @@
         <div class="bsheets" id="bsheets">${D.sheets.map((s, n) => `<figure class="lt-sheet bsheet"${n >= 24 ? " hidden" : ""}><a class="lt-print zoomlink" href="#/sheet/${esc(s.id)}" aria-label="Открыть лист крупно: ${esc(s.title)}"><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" width="900"></a>
           <figcaption class="lt-caption">${esc(s.title.split(" / ")[0])}<small>${s.creators && s.creators.length ? s.creators.map((c) => esc(c.role_ru) + ": " + esc(c.name)).join(" · ") : "По записи музея: " + s.participants.map(esc).join(" · ") + " (роли в записи не указаны)"}</small></figcaption>
           <p class="bs-meta">${esc(s.holder)} · ${esc(s.accession)} · <a href="${esc(safe(s.rights_url))}" target="_blank" rel="noopener">${esc(s.rights)}</a> · <a href="${esc(safe(s.record_url))}" target="_blank" rel="noopener">карточка музея</a>${s.extra_impressions ? " · в музее есть ещё " + plural(s.extra_impressions, "экземпляр", "экземпляра", "экземпляров") + " этого листа" : ""}</p></figure>`).join("")}</div>${D.sheets.length > 24 ? `<p class="btn-row"><button type="button" class="btn ghost" id="bsMore">Показать ещё листы</button></p>` : ""}` : ""}
+      <div id="bsExtra"></div>
+      <p class="btn-row"><a class="btn" href="#/mine">Моя коллекция →</a></p>
       ${dock({ href: cityLink(D.cities.get("paris")), t: "Париж с Бенуа", small: "Дальше" }, { href: "#/", t: "Оглавление" })}</div>`;
+    if (window.CoPBook.benoistExtra) window.CoPBook.benoistExtra(document.getElementById("bsExtra"));
     const bm = document.getElementById("bsMore");
     if (bm) bm.addEventListener("click", () => {
       const hid = [...document.querySelectorAll("#bsheets .bsheet[hidden]")];
@@ -389,11 +392,11 @@
       <div class="plates">${kin.map((x) => `<a class="pl" href="#/sheet/${esc(x.id)}"><img src="${esc(x.image)}" alt="" loading="lazy" width="400"><span class="t">${esc(cut(x.title.split(" / ")[0], 40))}</span><span class="s">${esc(x.holder)}</span></a>`).join("")}</div>`;
   }
   const placeForSheet = (sh) => D.places.find((x) => (x.related_sheet_ids || []).includes(sh.id)) || null;
-  function viewSheet(arg) {
+  function viewSheet(arg, synth) {
     const [id, stepRaw] = String(arg || "").split("/"); const step = window.CoPBook.SHEET_STEPS.includes(stepRaw) ? stepRaw : "list";
-    const i = D.sheets.findIndex((x) => x.id === id), sh = D.sheets[i];
-    if (!sh) return notFound();
-    const prev = D.sheets[i - 1], next = D.sheets[i + 1];
+    const i = synth ? synth._i : D.sheets.findIndex((x) => x.id === id), sh = synth || D.sheets[i];
+    if (!sh) return window.CoPBook.sheetFromFund(id).then((x) => (x ? viewSheet(arg, x) : notFound()));
+    const prev = synth ? synth._prev : D.sheets[i - 1], next = synth ? synth._next : D.sheets[i + 1];
     const title = sh.title.split(" / ")[0];
     const pl = placeForSheet(sh);
     setTitle(title); crumbs([{ t: "Книга", href: "#/" }, { t: "Листы Бенуа", href: "#/benoist" }, { t: cut(title, 28) }]);
@@ -401,7 +404,7 @@
       : (sh.participants || []).map((n) => `<li>${esc(n)}</li>`).join("") + `<li class="small">Роли в записи музея не указаны.</li>`;
     const more = (sh.impressions || []).map((m) => `<a href="${esc(safe(m.record_url))}" target="_blank" rel="noopener">${esc(m.accession)}</a>`).join(", ");
     $app.innerHTML = `<div class="page-enter plate">
-      <section class="chead"><p class="eyebrow">Лист ${i + 1} из ${D.sheets.length} · ${esc(sh.holder)}</p><h1>${esc(title)}</h1></section>
+      <section class="chead"><p class="eyebrow">${synth ? `Работа Бенуа ${i + 1} из ${synth._n}` : `Лист ${i + 1} из ${D.sheets.length}`} · ${esc(sh.holder)}</p><h1>${esc(title)}</h1></section>
       ${window.CoPBook.sheetViewer(sh)}
       <div id="lsvLabel"></div>
       ${window.CoPBook.sheetSteps(sh.id, step)}
@@ -416,7 +419,7 @@ ${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История ме
       <div class="sp" id="sp-inside" role="tabpanel" aria-labelledby="st-inside" hidden><h2>Внутри</h2>${insideOutside(sh)}</div>
       ${dock(next ? { href: "#/sheet/" + next.id, t: cut(next.title.split(" / ")[0], 26), small: "Следующий лист" } : { href: "#/benoist", t: "Все листы Бенуа" }, prev ? { href: "#/sheet/" + prev.id, t: cut(prev.title.split(" / ")[0], 22) } : { href: "#/benoist", t: "Листы Бенуа" })}</div>`;
     window.CoPBook.sheetViewerMount(sh);
-    window.CoPBook.sheetModel().then((M) => { const el = document.getElementById("lsvLabel"); if (el) el.innerHTML = window.CoPBook.sheetLabel(sh, M["bs-" + sh.id], window.CoPBook.mineToggle ? window.CoPBook.mineToggle("bs-" + sh.id) : ""); if (window.CoPBook.mineWire) window.CoPBook.mineWire(); });
+    window.CoPBook.sheetModel().then((M) => { const el = document.getElementById("lsvLabel"); if (el) el.innerHTML = window.CoPBook.sheetLabel(sh, M[sh.fund || "bs-" + sh.id], window.CoPBook.mineToggle ? window.CoPBook.mineToggle(sh.fund || "bs-" + sh.id) : ""); if (window.CoPBook.mineWire) window.CoPBook.mineWire(); });
     window.CoPBook.sheetSpineWire(sh.id, step);
     mountPlace(D.sp[sh.id]); wireAngles(D.sp[sh.id]);
     const pe = D.sp[sh.id] && D.sp[sh.id].place;

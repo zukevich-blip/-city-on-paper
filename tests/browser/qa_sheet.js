@@ -36,6 +36,13 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     await page.goto(base + "#/sheet/parismusees-320295651/inside", { waitUntil: "domcontentloaded" }); await page.waitForSelector("#sp-inside:not([hidden])");
     check(`${v.name}: a deep link opens the «Внутри» step directly`, await page.locator("#sp-inside").isVisible());
     check(`${v.name}: no horizontal scroll`, await noScroll()); await shot("70-sheet");
+    // the Big Book: every Benoist work of the fund has the same sheet page, and the hub lists them all
+    await page.goto(base + "#/sheet/gm-gc-benoist-81477925", { waitUntil: "domcontentloaded" }); await page.waitForFunction(() => /Работа Бенуа/.test(document.querySelector(".chead")?.textContent || "") && document.querySelector(".lsv-four") && document.querySelectorAll(".mine-btn").length === 2, null, { timeout: 15000 });
+    check(`${v.name}: a Commons-held Benoist work opens as a full sheet page (viewer, label, five steps, collection toggle)`, (await page.locator(".spine-t").count()) === 5 && (await page.locator(".mine-btn").count()) === 2 && /работа бенуа/i.test(await page.locator(".chead").innerText()) && /экземпляр/i.test(await page.locator(".lsv-four").innerText()));
+    await page.goto(base + "#/art/gm-gc-benoist-81477925", { waitUntil: "domcontentloaded" }); await page.waitForSelector('a[href="#/sheet/gm-gc-benoist-81477925"]');
+    check(`${v.name}: the work page of a Benoist work leads to its sheet page`, true);
+    await page.goto(base + "#/benoist", { waitUntil: "domcontentloaded" }); await page.waitForFunction(() => document.querySelectorAll("#bsExtra .gt").length >= 55, null, { timeout: 15000 });
+    check(`${v.name}: the Benoist hub lists the other works and links to My collection`, (await page.locator("#bsExtra .gt").count()) >= 55 && (await page.locator('a[href="#/mine"]').count()) >= 1 && /ещё \d+ работ бенуа/i.test(await page.locator("#bsExtra").innerText()));
     // my collection
     await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".mine-btn");
     await page.locator('.mine-btn[data-st="have"]').click(); check(`${v.name}: «Есть у меня» is remembered on the page`, (await page.locator('.mine-btn[data-st="have"]').getAttribute("aria-pressed")) === "true");
