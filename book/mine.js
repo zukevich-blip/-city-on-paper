@@ -41,6 +41,9 @@
   const toUrl = (blob) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(blob); });
   const fromUrl = (u) => { const m = DURL.exec(u); if (!m) return null; const bin = atob(u.slice(u.indexOf(",") + 1)), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: "image/" + m[1] }); };
   const digest = async (blob) => { try { const b = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer()); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); } catch (e) { return ""; } };
+  // rows hold an ArrayBuffer + type, not a Blob: Safari (notably in private windows) is unreliable at persisting Blobs in IndexedDB
+  const toRow = async (blob) => ({ buf: await blob.arrayBuffer(), type: blob.type || "image/jpeg" });
+  const blobOf = (r) => r.blob || new Blob([r.buf], { type: r.type || "image/jpeg" });
   const fmtMB = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + " МБ";
   const markBackup = () => { try { localStorage.setItem(BACKUP_KEY, new Date().toISOString().slice(0, 10)); } catch (e) { /* ignore */ } };
   const lastBackup = () => { try { return localStorage.getItem(BACKUP_KEY) || ""; } catch (e) { return ""; } };
@@ -76,11 +79,11 @@
         const mine = (it.photos || []).filter((i) => byId.has(i));
         box.innerHTML = mine.map((i) => `<figure class="mph"><img data-p="${E(i)}" alt="Фото вашего экземпляра: ${E(it.title)}" width="96" loading="lazy"><button class="btn ghost mpdel" type="button" data-id="${E(it.id)}" data-p="${E(i)}">Убрать фото</button></figure>`).join("")
           + (mine.length < MAXP_ITEM && rows.length < MAXP ? `<label class="btn ghost mpadd-l">Добавить фото<input type="file" class="mpadd" data-id="${E(it.id)}" accept="image/jpeg,image/png,image/webp" hidden></label>` : "");
-        box.querySelectorAll("img[data-p]").forEach((im) => { const r = byId.get(im.dataset.p); if (r) { const u = URL.createObjectURL(r.blob); urls.push(u); im.src = u; } });
+        box.querySelectorAll("img[data-p]").forEach((im) => { const r = byId.get(im.dataset.p); if (r) { const u = URL.createObjectURL(blobOf(r)); urls.push(u); im.src = u; } });
         box.querySelectorAll(".mpdel").forEach((b) => b.addEventListener("click", async () => { const d2 = load(), x = d2.items.find((y) => y.id === b.dataset.id); if (x) { x.photos = (x.photos || []).filter((i) => i !== b.dataset.p); x.updated = Date.now(); save(d2); } await pDel(b.dataset.p).catch(() => {}); draw("Фото убрано."); }));
         box.querySelectorAll(".mpadd").forEach((inp) => inp.addEventListener("change", async () => {
           const file = inp.files[0]; inp.value = ""; if (!file) return;
-          try { const { blob, w, h } = await normalize(file), id = pid(); await pPut({ id, blob, w, h, hash: await digest(blob), added: Date.now() });
+          try { const { blob, w, h } = await normalize(file), id = pid(); await pPut({ id, ...(await toRow(blob)), w, h, hash: await digest(blob), added: Date.now() });
             try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) { /* ignore */ }
             const d2 = load(), x = d2.items.find((y) => y.id === inp.dataset.id); if (x) { x.photos = [...(x.photos || []), id].slice(0, MAXP_ITEM); x.updated = Date.now(); save(d2); } draw("Фото сохранено в этом браузере. Скачайте копию с фото, чтобы не потерять."); }
           catch (err) { draw(err && err.message && !/^(no-idb|idb|tx)$/.test(err.message) ? err.message : "Не удалось сохранить фото: нет места или браузер запрещает хранение."); }
@@ -110,7 +113,7 @@
       document.getElementById("mClear").addEventListener("click", () => { if (confirm("Удалить всю вашу коллекцию и фото из этого браузера? Скачанные файлы это не затронет.")) { save({ v: 1, items: [] }); pClear().then(() => draw("Очищено."), () => draw("Описания удалены, но фото стереть не удалось: очистите данные сайта в настройках браузера.")); } });
       document.getElementById("mExport").addEventListener("click", () => { const blob = new Blob([JSON.stringify({ v: 1, kind: "city-on-paper-my-collection", exported: new Date().toISOString().slice(0, 10), items: load().items.map((x) => ({ ...x, photos: [] })) }, null, 1)], { type: "application/json" }); saveBlob(blob, `moya-kollekciya-${new Date().toISOString().slice(0, 10)}.json`); markBackup(); draw("Файл коллекции скачан (без фото)."); });
       document.getElementById("mExportP").addEventListener("click", async () => { try { const d2 = load(), rows = (await pAll()).filter((r) => d2.items.some((x) => (x.photos || []).includes(r.id))), photos = [];
-          for (const r of rows) photos.push({ id: r.id, w: r.w, h: r.h, data: await toUrl(r.blob) });
+          for (const r of rows) photos.push({ id: r.id, w: r.w, h: r.h, data: await toUrl(blobOf(r)) });
           saveBlob(new Blob([JSON.stringify({ v: 2, kind: "city-on-paper-my-collection", exported: new Date().toISOString().slice(0, 10), items: d2.items, photos })], { type: "application/json" }), `moya-kollekciya-s-foto-${new Date().toISOString().slice(0, 10)}.json`); markBackup(); draw(`Копия с фото скачана: ${photos.length} фото.`); } catch (err) { draw("Не удалось собрать копию с фото."); } });
       document.getElementById("mImport").addEventListener("change", async (e) => {
         const f = e.target.files[0]; e.target.value = ""; if (!f) return; if (f.size > MAXIMPORT) return draw("Файл слишком большой.");
@@ -122,7 +125,7 @@
           for (const old of want) {  // only photos an imported item points at; always re-encoded (drops metadata) and stored under a new id (never overwrites)
             try { const blob = fromUrl(byId.get(old)); if (!blob) { badPh++; continue; } const n = await normalize(blob), hash = await digest(n.blob), same = rows.find((r) => r.hash && r.hash === hash);
               if (same) { remap.set(old, same.id); continue; } if (rows.length >= MAXP) { badPh++; continue; }
-              const rec = { id: pid(), blob: n.blob, w: n.w, h: n.h, hash, added: Date.now() }; await pPut(rec); rows.push(rec); remap.set(old, rec.id); ph++; } catch (er) { badPh++; }
+              const rec = { id: pid(), ...(await toRow(n.blob)), w: n.w, h: n.h, hash, added: Date.now() }; await pPut(rec); rows.push(rec); remap.set(old, rec.id); ph++; } catch (er) { badPh++; }
           }
           for (const raw of j.items.slice(0, MAX)) { if (!raw || typeof raw !== "object") continue; const x = clean(raw), cur = d2.items.find((y) => y.id === x.id), pics = x.photos.map((i) => remap.get(i)).filter(Boolean);
             if (!cur) { if (d2.items.length < MAX) { x.photos = pics; d2.items.push(x); add++; } } else { if (x.updated > cur.updated) { const keep = cur.photos || []; Object.assign(cur, x); cur.photos = keep; upd++; } cur.photos = [...new Set([...(cur.photos || []), ...pics])].slice(0, MAXP_ITEM); } }
