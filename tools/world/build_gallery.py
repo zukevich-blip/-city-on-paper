@@ -94,7 +94,7 @@ def main() -> int:
     for s in json.loads((BOOK / "benoist-sheets.json").read_text(encoding="utf-8"))["sheets"]:
         title = s["title"].split(" / ")[0]
         city, kind, kind_ru = classify(s["title"], None)
-        who = "; ".join(f"{c['name']} ({c['role_ru']})" for c in s.get("creators", [])) or "; ".join(s.get("participants", [])[:3])
+        who = "; ".join(f"{c['name']} ({c['role_ru']})" for c in s.get("creators", [])) or "; ".join(s.get("participants", []))
         add({"id": "bs-" + s["id"], "t": title, "to": s["title"], "a": who or "Бенуа, роль в записи не указана", "ak": "benoist", "d": None, "k": kind, "kr": kind_ru, "c": city,
              "set": "benoist", "m": s["holder"], "n": s["accession"], "u": s["record_url"].replace("http://", "https://"), "r": s["rights"], "src": BOOK / s["image"], "link": "#/sheet/" + s["id"], "img_key": s["image"]})
     # 2. album plates
@@ -219,10 +219,40 @@ def main() -> int:
             rights = "CC0 (Париж Музеи)" if "CC0" in r["rights"] and "Paris" in r["holder"] else ("CC BY-SA 4.0 (Commons)" if "SA" in r["rights"] else "Public domain (по странице Commons, не перепроверено)")
             if r["id"].startswith("gm-parismusees"):
                 rights = "CC0 (Paris Musées)"
-            add({"id": r["id"], "t": r["title"].split(" / ")[0][:120], "to": r["title"][:200], "a": r["who"], "ak": "benoist", "d": str(r["year"]) if r.get("year") else None, "k": kind, "kr": kind_ru,
+            rc = json.loads((ROOT / "data/research/benoist/gpt-master/recheck.json").read_text(encoding="utf-8")).get(r["id"]) if (ROOT / "data/research/benoist/gpt-master/recheck.json").exists() else None
+            if rc and rc["licence"]:
+                rights = f"{rc['licence']} (Commons, проверено по метаданным файла)"
+            add({"id": r["id"], "t": r["title"].split(" / ")[0][:120], "to": r["title"][:200], "a": r["who"], "ak": "benoist", "d": None, "k": kind, "kr": kind_ru,  # the package years are subject years or scan dates, not print dates: not shown as the work's date
                  "c": r["city"], "set": "benoist", "m": r["holder"].split(" · ")[0], "n": r["src_id"], "u": r["record_url"].replace("http://", "https://"), "r": rights,
                  "src": GIMG / (r["id"] + ".jpg"), "link": None, "img_key": "gm:" + r["id"]})
     out = []
+    # 7. masters (Doré, Roberts, Allom, Turner, Rossini, Atget, Prokudin-Gorsky, Hau, Ukhtomsky, Premazzi): curated, rights from the holder's flag
+    from tools.world.masters_gate import curated
+    ms = curated()
+    def getm(r):
+        u = r["image_url"]
+        m = re.match(r"https://upload\.wikimedia\.org/wikipedia/commons/(\w/\w\w)/([^?]+)", u)
+        if m:
+            u = f"https://upload.wikimedia.org/wikipedia/commons/thumb/{m[1]}/{m[2]}/960px-{m[2]}"
+        import time
+        for k in range(4):
+            g = fetch(u, GIMG / ("ms-" + r["id"] + ".jpg"), max_side=1000, quality=78, tries=1)
+            if g:
+                return g
+            time.sleep(3 * (k + 1))
+        return None
+    with ThreadPoolExecutor(3) as ex:
+        gotm = list(ex.map(getm, ms))
+    for r, got in zip(ms, gotm, strict=True):
+        if not got or got["w"] < 500:
+            print("no image:", r["id"])
+            continue
+        _, kind, kind_ru = classify(r["title"], None)
+        rights = "Нет известных ограничений на воспроизведение (LoC)" if r["holder"] == "Library of Congress" else r["rights"].split(" (")[0] + " (" + r["rights"].split(" (", 1)[1] if " (" in r["rights"] else r["rights"]
+        kk, kr = ("photo", "Фотография") if r["master"] in ("prokudin", "atget") else (kind, kind_ru)
+        add({"id": "ms-" + r["id"], "t": re.sub(r"\s+", " ", r["title"]).strip()[:120], "to": re.sub(r"\s+", " ", r["title"]).strip()[:200], "a": f"{r['master_ru']} ({r['artist']})"[:90], "ak": r["master"],
+             "d": (str(r["date"]) if r.get("date") else None), "k": kk, "kr": kr, "c": classify(r["title"], None)[0], "set": "open", "m": r["holder"], "n": str(r.get("accession") or r["id"])[:60],
+             "u": r["record_url"].replace("http://", "https://"), "r": rights[:70], "src": GIMG / ("ms-" + r["id"] + ".jpg"), "link": None, "img_key": "ms:" + r["id"]})
     for it in items:
         src = it.pop("src")
         if not src.exists():
@@ -241,6 +271,8 @@ def main() -> int:
         if w / h >= 2.0:
             it["k"], it["kr"] = "panorama", "Панорама"
         out.append(it)
+    from tools.world.attribution import annotate
+    annotate(out)
     (BOOK / "gallery.json").write_text(json.dumps({"version": 1, "rule": "rights from the museum's open-data statement; titles in Russian only where a translation exists, original title always kept", "count": len(out), "works": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     keep = {w["i"] for w in out} | {w["th"] for w in out}
     for f in [*GIMG.glob("*.jpg"), *(GIMG / "t").glob("*.jpg")]:  # downloads of records that are no longer in the fund

@@ -28,7 +28,7 @@ const views = [
     await page.waitForSelector(".homehero .hslide");
     await imgOk(".homehero .hslide.on img");
     const kinds = await page.locator(".gmasonry.home .gt").count();
-    check(`${v.name}: first visit shows art at once (hero, doors, mixed mosaic, one h1) without text over the pictures`, kinds >= 10 && (await page.locator(".hdoor").count()) === 8 && (await page.locator("h1").count()) === 1 && (await page.locator(".hcap").first().evaluate((e) => getComputedStyle(e).position)) === "static");
+    check(`${v.name}: first visit shows art at once (hero, doors, mixed mosaic, one h1) without text over the pictures`, kinds >= 10 && (await page.locator(".hdoor").count()) === 5 && (await page.locator("h1").count()) === 1 && (await page.locator(".hcap").first().evaluate((e) => getComputedStyle(e).position)) === "static");
     check(`${v.name}: home has no horizontal scroll`, await noScroll()); await shot("01-home");
     // 2. gallery with real images
     await page.goto(base + "#/gallery", { waitUntil: "domcontentloaded" });

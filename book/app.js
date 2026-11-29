@@ -921,6 +921,8 @@
     else if (window.CoPBook && window.CoPBook.routes && window.CoPBook.routes[h[0]]) window.CoPBook.routes[h[0]](arg);
     else notFound();
     document.body.classList.toggle("nodock", /^(table|guess|showcase)$/.test(h[0]));
+    document.body.classList.toggle("ishome", !h[0] || h[0] === "main" || h[0] === "toc");
+    document.querySelectorAll(".bk-worlds a").forEach((a) => { const t = (a.getAttribute("href") || "").replace(/^#\//, "").split("/")[0], on = (h[0] === t) || (t === "benoist" && /^(benoist|sheet|country|city|plate|place|places)$/.test(h[0])) || (t === "gallery" && /^(gallery|art|halls|hall|showcase|albums|album|authors|author|exhibitions|exhibit|exwork|table|guess)$/.test(h[0])) || (t === "inside" && /^(inside|story)$/.test(h[0])) || (t === "cabinet" && /^(cabinet|walk|journeys|journey|techniques)$/.test(h[0])); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (h[0] !== "main" && h[0] !== "toc") window.scrollTo(0, 0);
     $app.focus({ preventScroll: true });
   }

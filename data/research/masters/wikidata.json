@@ -1,0 +1,112 @@
+{
+ "philippe-benoist": {
+  "qid": "Q26309223",
+  "url": "https://www.wikidata.org/wiki/Q26309223",
+  "label_ru": null,
+  "label_en": "Philippe Benoist",
+  "desc_ru": null,
+  "desc_en": "French painter, draftsman, and lithographer (1813–1896)",
+  "born": 1813,
+  "died": 1896
+ },
+ "dore": {
+  "qid": "Q6682",
+  "url": "https://www.wikidata.org/wiki/Q6682",
+  "label_ru": "Гюстав Доре",
+  "label_en": "Gustave Doré",
+  "desc_ru": "французский художник, гравёр, иллюстратор и скульптор",
+  "desc_en": "French illustrator and painter (1832–1883)",
+  "born": 1832,
+  "died": 1883
+ },
+ "roberts": {
+  "qid": "Q369776",
+  "url": "https://www.wikidata.org/wiki/Q369776",
+  "label_ru": "Дэвид Робертс",
+  "label_en": "David Roberts",
+  "desc_ru": null,
+  "desc_en": "Scottish painter (1796–1864)",
+  "born": 1796,
+  "died": 1864
+ },
+ "turner": {
+  "qid": "Q159758",
+  "url": "https://www.wikidata.org/wiki/Q159758",
+  "label_ru": "Уильям Тёрнер",
+  "label_en": "J. M. W. Turner",
+  "desc_ru": "английский живописец",
+  "desc_en": "English painter and draftsman (c. 1775–1851)",
+  "born": 1775,
+  "died": 1851
+ },
+ "rossini": {
+  "qid": "Q3840107",
+  "url": "https://www.wikidata.org/wiki/Q3840107",
+  "label_ru": "Луиджи Россини",
+  "label_en": "Luigi Rossini",
+  "desc_ru": null,
+  "desc_en": "Italian artist (1790–1857)",
+  "born": 1790,
+  "died": 1857
+ },
+ "atget": {
+  "qid": "Q322030",
+  "url": "https://www.wikidata.org/wiki/Q322030",
+  "label_ru": "Эжен Атже",
+  "label_en": "Eugène Atget",
+  "desc_ru": null,
+  "desc_en": "French photographer (1857-1927)",
+  "born": 1857,
+  "died": 1927
+ },
+ "prokudin": {
+  "qid": "Q101516",
+  "url": "https://www.wikidata.org/wiki/Q101516",
+  "label_ru": "Сергей Михайлович Прокудин-Горский",
+  "label_en": "Sergei Prokudin-Gorskii",
+  "desc_ru": "русский фотограф, химик, изобретатель, издатель, педагог и общественный деятель",
+  "desc_en": "Russian chemist and photographer (1863–1944)",
+  "born": 1863,
+  "died": 1944
+ },
+ "gau": {
+  "qid": "Q7767",
+  "url": "https://www.wikidata.org/wiki/Q7767",
+  "label_ru": "Эдуард Петрович Гау",
+  "label_en": "Eduard Hau",
+  "desc_ru": "русский художник, мастер архитектурной акварели",
+  "desc_en": "Baltic German painter and graphic artist (1807-1888)",
+  "born": 1807,
+  "died": 1888
+ },
+ "ukhtomsky": {
+  "qid": "Q24351812",
+  "url": "https://www.wikidata.org/wiki/Q24351812",
+  "label_ru": "Ухтомский, Константин Андреевич",
+  "label_en": "Konstantin Ukhtomsky",
+  "desc_ru": null,
+  "desc_en": "Russian architect",
+  "born": 1818,
+  "died": 1879
+ },
+ "premazzi": {
+  "qid": "Q3840056",
+  "url": "https://www.wikidata.org/wiki/Q3840056",
+  "label_ru": "Луиджи Премацци",
+  "label_en": "Luigi Premazzi",
+  "desc_ru": null,
+  "desc_en": "Italian painter (1814-1891)",
+  "born": 1814,
+  "died": 1891
+ },
+ "allom": {
+  "qid": "Q1131981",
+  "url": "https://www.wikidata.org/wiki/Q1131981",
+  "label_ru": null,
+  "label_en": "Thomas Allom",
+  "desc_ru": null,
+  "desc_en": "British artist (1804-1872)",
+  "born": 1804,
+  "died": 1872
+ }
+}

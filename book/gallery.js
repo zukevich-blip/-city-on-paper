@@ -24,6 +24,15 @@
   const daySeed = () => { const d = new Date(); return (d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % 2147483646 + 1; };
   const tbl = () => { try { return JSON.parse(localStorage.getItem("cop-table") || "[]"); } catch (e) { return []; } };
   const saveTbl = (a) => { try { localStorage.setItem("cop-table", JSON.stringify(a.slice(0, 6))); } catch (e) { /* private mode */ } };
+  const ST = { museum: "Подтверждено записью музея", commons: "Указано в подписи файла на Commons; с оттиском не сверено" };
+  const BNK = { philippe: ["philippe-benoist", "Филипп Бенуа"], felix: ["felix-benoist", "Феликс Бенуа"], both: ["benoist-joint", "Бенуа: совместные листы"], unspecified: ["benoist-unspecified", "Бенуа, имя не указано"] };
+  const attrib = (w) => {
+    if (!w.at) return "";
+    const k = w.set === "benoist" ? (BNK[w.at.bn] || [])[0] : w.id.startsWith("ms-") ? w.ak : null;
+    return `<section class="attrib"><h2>Кто что сделал</h2><p class="small"><b>${E(ST[w.at.st] || "")}</b></p><ul>${w.at.roles.map(([n, r]) => `<li><b>${E(n)}</b> <span>${E(r || "роль в записи не указана")}</span></li>`).join("")}</ul>
+      ${w.at.after ? '<p class="small">Лист сделан по рисунку другого художника: гравёр или литограф и автор оригинала указаны отдельно.</p>' : ""}
+      <p class="small">Цифровая копия: ${E(w.at.dig)}.${k ? ` <a href="#/author/${E(k)}">Коллекция автора →</a>` : ""}</p></section>`;
+  };
   const tile = (w) => `<a class="gt" href="#/art/${E(w.id)}" data-id="${E(w.id)}"><img src="${E(w.th)}" alt="${E(ruTitle(w))}" loading="lazy" width="${Math.round(w.w >= w.h ? 360 : 360 * w.w / w.h)}" height="${Math.round(w.w >= w.h ? 360 * w.h / w.w : 360)}"><span class="gcap"><b>${E(B.cut(ruTitle(w), 40))}</b><span>${E(B.cut(shortA(w), 34))}${w.y ? " · " + w.y : ""}</span><span class="gk">${E(kicker(w))}</span></span></a>`;
   const chip = (key, val, label, n, on) => `<button type="button" class="gchip" data-k="${key}" data-v="${E(val)}" aria-pressed="${on}">${E(label)}${n ? ` <i>${n}</i>` : ""}</button>`;
 
@@ -107,6 +116,7 @@
       <details class="lt-tool" id="deepBox"><summary>Смотреть вблизи${w.iiif ? " (IIIF музея)" : ""}</summary><p class="small" id="deepNote">Файл не меняется; приближение щипком, двойным касанием или колесом.</p><div id="deepHost" class="deephost"></div></details>
       <details class="lt-tool" id="cabBox"><summary>Кабинет деталей: девять фрагментов</summary><div id="cabinet" class="cabinet"></div><div id="cabBig" class="cabbig" hidden></div><p class="small">Фрагменты вырезаны автоматически, подписей деталей пока нет; нажмите фрагмент, чтобы увеличить.</p></details>
       <dl class="facts"><dt>Название</dt><dd>${E(w.to)}</dd><dt>Автор</dt><dd>${E(w.a)}</dd><dt>Дата</dt><dd>${E(w.d || "в записи не указана")}</dd><dt>Музей</dt><dd>${E(w.m)}, ${E(w.n)}</dd><dt>Права</dt><dd>${E(B.rightsShort(w.r))}</dd><dt>Оригинал</dt><dd><a href="${E(B.safe(w.u))}" target="_blank" rel="noopener">запись в музее ↗</a></dd></dl>
+      ${attrib(w)}
       ${related(g, w).map(([t, l]) => `<h2>${E(t)}</h2><div class="rail" role="list">${l.map((x) => `<a role="listitem" class="gt rt" href="#/art/${E(x.id)}"><img src="${E(x.th)}" alt="${E(ruTitle(x))}" loading="lazy" width="150" height="${Math.round(150 * x.h / x.w)}"><span class="gcap"><b>${E(B.cut(ruTitle(x), 30))}</b></span></a>`).join("")}</div>`).join("")}
       ${B.dock(nx ? { href: "#/art/" + nx.id, t: B.cut(ruTitle(nx), 24), small: "Дальше" } : { href: "#/gallery", t: "В галерею" }, pv ? { href: "#/art/" + pv.id, t: B.cut(ruTitle(pv), 20) } : { href: "#/gallery", t: "Галерея" })}</div>`;
     const fig = document.getElementById("artfig");
@@ -226,7 +236,7 @@
     const hero = [...mix((w) => w.w >= 900 && w.k && w.k !== "photo" && w.set !== "album", 3), ...mix((w) => w.k === "photo" && w.w >= 600, 2)], mosaic = [...mix((w) => w.c === "Рим", 3), ...mix((w) => w.c === "Венеция", 3), ...mix((w) => w.c === "Париж" && w.set !== "album", 3), ...mix((w) => w.k === "interior", 2), ...mix((w) => w.set === "benoist", 3), ...mix((w) => w.k === "panorama", 2)];
     const cities = count(g.works, "c").slice(0, 6);
     host.innerHTML = `<div class="homehero" id="hh" style="--ar:${hero[0].w / hero[0].h}">${hero.map((w, i) => `<a class="hslide${i ? "" : " on"}" href="#/art/${E(w.id)}"><img src="${E(w.i)}" alt="${E(ruTitle(w))}"${i ? ' loading="lazy"' : ""}><span class="hcap"><b>${E(ruTitle(w))}</b><i>${E(shortA(w))}${w.y ? " · " + w.y : ""} · ${E(kicker(w))}</i></span></a>`).join("")}</div>
-      <nav class="hdoors" aria-label="Входы в музей"><a class="hdoor" href="#/gallery"><b>${g.count}</b><span>работ в галерее</span></a><a class="hdoor" href="#/halls"><b>12</b><span>залов и выставок</span></a><a class="hdoor" href="#/albums"><b>71</b><span>планша альбома 1861</span></a><a class="hdoor" href="#/benoist"><b>102</b><span>листа Бенуа</span></a><a class="hdoor" href="#/inside"><b>⌂</b><span>внутри истории</span></a><a class="hdoor" href="#/guess"><b>?</b><span>угадай город</span></a><a class="hdoor" href="#/cabinet"><b>✦</b><span>кабинет редкостей</span></a><a class="hdoor" href="#/walk/1"><b>→</b><span>прогулка по Парижу</span></a></nav>
+      <nav class="hdoors" aria-label="Пять миров"><a class="hdoor" href="#/benoist"><b>102</b><span>листа Бенуа: книга</span></a><a class="hdoor" href="#/gallery"><b>${g.count}</b><span>работ в галерее</span></a><a class="hdoor" href="../poc/compare/"><b>⇄</b><span>было и стало</span></a><a class="hdoor" href="#/inside"><b>⌂</b><span>внутри истории</span></a><a class="hdoor" href="#/cabinet"><b>✦</b><span>кабинет редкостей</span></a></nav><p class="hmore small">Ещё: <a href="#/halls">залы и выставки</a> · <a href="#/albums">альбом 1861</a> · <a href="#/authors">авторы</a> · <a href="#/journeys">маршруты</a> · <a href="#/techniques">как это сделано</a> · <a href="#/guess">угадай город</a></p>
       <div class="gmasonry home">${mosaic.map(tile).join("")}</div>
       <p class="btn-row"><button type="button" class="btn" id="hRand">Случайный шедевр</button><a class="btn ghost" href="#/showcase">Показ на весь экран</a><a class="btn ghost" href="#/gallery">Вся галерея</a></p>
       <div class="gchips" role="group" aria-label="Города">${cities.map(([c, n]) => `<a class="gchip" href="#/gallery" data-city="${E(c)}">${E(c)} <i>${n}</i></a>`).join("")}</div>`;
