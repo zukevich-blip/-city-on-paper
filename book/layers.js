@@ -48,7 +48,7 @@
     if (!window.L) { document.getElementById("lyMap").textContent = "Карта сейчас недоступна."; return; }
     const map = L.map("lyMap", { scrollWheelZoom: false }).setView([sel.lat, sel.lon], 15);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
-    const mk = L.marker([sel.lat, sel.lon]).addTo(map);
+    const mk = L.marker([sel.lat, sel.lon], { icon: L.divIcon({ className: "cop-pin", html: "<i></i>", iconSize: [22, 22], iconAnchor: [11, 11] }), interactive: false, keyboard: false }).addTo(map);
     const st = SHEETS.map(() => ({ layer: null, state: "idle" }));
     const status = () => { note.textContent = SHEETS.map((s, i) => st[i].state === "idle" ? null : `${s.y}: ${st[i].state === "ok" ? "слой готов" : st[i].state === "load" ? "загружаю…" : "сервер не ответил"}`).filter(Boolean).join(" · ") || "Загрузка слоёв начинается, когда вы доходите до эпохи."; };
     const ensure = async (i) => {

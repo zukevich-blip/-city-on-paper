@@ -402,3 +402,4 @@ body.ishome .bk-worlds{display:none!important}
 .lymap{height:min(62vh,560px);border:1px solid var(--lt-sepia,#c9b393);background:#e9dfc9;margin:8px 0}.lyctl{margin:8px 0}.lyctl input{width:100%;min-height:44px}
 .lycard{margin:12px 0;padding:12px;border:1px solid var(--lt-sepia,#c9b393);background:#fbf9f5}.lycard h3{margin:0 0 6px;font:400 22px var(--lt-serif)}
 .tmtick.lywin{white-space:normal;text-align:center;font-size:13px;line-height:1.2;min-width:96px}
+.cop-pin i{display:block;width:18px;height:18px;border-radius:50%;background:#8d4b36;border:3px solid #fbf5e4;box-shadow:0 0 0 2px #1c1917}

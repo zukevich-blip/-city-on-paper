@@ -29,7 +29,7 @@
     const rel = s.related.map((x) => g.by.get(x)).filter(Boolean);
     const nx = D.sites[i + 1] || D.sites[0], pv = D.sites[i - 1] || D.sites[D.sites.length - 1];
     B.app().innerHTML = `<div class="page-enter tm"><section class="chead compact"><p class="eyebrow">${E(s.city)} · ${s.eras.length} ${s.eras.length < 5 ? "эпохи" : "эпох"}</p><h1>${E(s.name)}</h1></section>
-      <figure class="tmstage" id="tmStage" tabindex="0" aria-label="Изображение эпохи. Стрелки влево и вправо или свайп меняют эпоху"><img class="tmimg on" id="tmA" alt=""><img class="tmimg" id="tmB" alt=""></figure>
+      <figure class="tmstage" id="tmStage" tabindex="0" aria-label="Изображение эпохи. Стрелки влево и вправо или свайп меняют эпоху"><img class="tmimg on" id="tmA" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAACAkQBADs=" alt=""><img class="tmimg" id="tmB" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAACAkQBADs=" alt=""></figure>
       <p class="tmcap" id="tmCap" aria-live="polite"></p>
       <div class="tmscrub"><div class="tmticks" role="group" aria-label="Эпохи">${s.eras.map((e, k) => `<button type="button" class="tmtick" data-k="${k}" aria-pressed="${k === 0}">${E(lab(e))}<small>${e.kind === "now" ? "сейчас" : "тогда"}</small></button>`).join("")}</div>
         <input type="range" id="tmRange" min="0" max="${s.eras.length - 1}" value="0" step="1" aria-label="Эпоха"></div>
@@ -53,7 +53,7 @@
     const st = document.getElementById("tmStage");
     st.addEventListener("keydown", (ev) => { if (ev.key === "ArrowRight") { show(cur + 1); ev.preventDefault(); } if (ev.key === "ArrowLeft") { show(cur - 1); ev.preventDefault(); } });
     let x0 = null; st.addEventListener("pointerdown", (ev) => { x0 = ev.clientX; }); st.addEventListener("pointerup", (ev) => { if (x0 !== null && Math.abs(ev.clientX - x0) > 40) show(cur + (ev.clientX < x0 ? 1 : -1)); x0 = null; });
-    if (s.geo && window.L) { try { const map = L.map("tmMap", { scrollWheelZoom: false }).setView([s.geo.lat, s.geo.lon], 16); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map); L.marker([s.geo.lat, s.geo.lon]).addTo(map); } catch (e) { /* map is optional */ } }
+    if (s.geo && window.L) { try { const map = L.map("tmMap", { scrollWheelZoom: false }).setView([s.geo.lat, s.geo.lon], 16); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map); L.marker([s.geo.lat, s.geo.lon], { icon: L.divIcon({ className: "cop-pin", html: "<i></i>", iconSize: [22, 22], iconAnchor: [11, 11] }), interactive: false, keyboard: false }).addTo(map); } catch (e) { /* map is optional */ } }
   }
 
   B.routes.time = (arg) => (arg ? viewSite(arg) : viewIndex());

@@ -209,6 +209,7 @@ header h1{font:normal clamp(32px,4vw,50px)/1.12 Georgia,serif;letter-spacing:-.0
 @media(max-height:480px) and (orientation:landscape){.top p,.intro,#titleAlt,.vswitch small,label[for=pairSel],.worldsbar{display:none}.vswitch{grid-template-columns:repeat(5,1fr)}.vswitch button{min-height:44px}}
 @media(max-width:620px){.stage.dual-originals{height:clamp(240px,42vh,360px)}.vswitch button small,.tag,.badge,.curtain-readout button,#showThen,#showNow{font-size:12px}.worldsbar{margin-right:56px}}
 footer a,.credits a,.sources a{display:inline-flex;align-items:center;min-height:44px}
+[data-view=fit][disabled]{opacity:.45;cursor:not-allowed}
 </style>
 <script src="../../assets/nav/museum-nav.js" defer></script>
 <script src="homography.js"></script>
@@ -490,9 +491,9 @@ function captionFor(v){
   if (v === "slider" && aligned && canAlign()) return lang === "en"
     ? "The photo is fitted only within the measured outline. The print stays unchanged. Choose Originals for an undistorted photo."
     : "Фото приблизительно подогнано внутри измеренного контура. Литография не меняется. Режим «Шторка без подгонки» покажет исходный снимок.";
-  if (lang === "en") return ({ then: `The print, ${hy}. ${who}`, now: `The same place today${py ? ", " + py : ""}. Photo: ${pair.photo.author || ""}`,
+  if (lang === "en") return ({ then: `The print${hy ? ", " + hy : ""}. ${who}`, now: `The same place today${py ? ", " + py : ""}. Photo: ${pair.photo.author || ""}`,
     fit: "The photo is stretched to the print's viewpoint and laid over it. The print itself never changes.", blend: "The slider fades the print into the photo. The photo is shown as taken, without fitting.", slider: "Drag the border: left — the print, right — the photo.", originals: "Move the divider to compare both images as they are. The photo keeps its original perspective.", adv: "" })[v] || "";
-  return ({ then: `Рисунок эпохи, ${hy}.${who ? " " + who + "." : ""}`,
+  return ({ then: `Рисунок эпохи${hy ? ", " + hy : ""}.${who ? " " + who + "." : ""}`,
     now: `То же место сегодня${py ? ", " + py : ""}. Фото: ${pair.photo.author || "—"}.`,
     fit: "Фото подогнано под рисунок и наложено поверх. Рисунок не меняется. Ползунок — прозрачность.",
     blend: "Ползунок плавно переводит рисунок в фото. Фото показано как снято, без подгонки: сравнивайте общие детали.",
@@ -501,7 +502,7 @@ function captionFor(v){
 function syncView(){
   if (!pair) return;
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
-  const fitBtn = document.querySelector('[data-view="fit"]'); fitBtn.setAttribute("aria-disabled", String(!canAlign())); fitBtn.classList.toggle("unavailable", !canAlign());
+  const fitBtn = document.querySelector('[data-view="fit"]'); fitBtn.setAttribute("aria-disabled", String(!canAlign())); fitBtn.disabled = !canAlign(); fitBtn.classList.toggle("unavailable", !canAlign());
   fitBtn.title = canAlign() ? "" : (lang === "en" ? "No honest fit for this pair: different viewpoints" : "Для этой пары совмещение невозможно: ракурсы разные");
   $("viewCaption").textContent = captionFor(view);
   if (["then", "now", "fit", "blend"].includes(view)) $("opacityCtl").hidden = !["fit", "blend"].includes(view);
@@ -663,8 +664,8 @@ function renderMeta(){
     ${P.file_note ? `<dt>${esc(t("tNote"))}</dt><dd>${esc(P.file_note)}</dd>` : ""}</dl>
    <h2>${esc(t("hAlign"))}</h2><dl>
     <dt>${esc(t("tMethod"))}</dt><dd>${esc(a.method || "—")}</dd>
-    <dt>${esc(t("tPoints"))}</dt><dd>${num(a.n_points)} · RMS ${num(a.rms_px)} px · LOO max ${num(a.loo_max_px)} px · ${esc(t("roundtrip"))} ${num(a.roundtrip_max_px)} px</dd>
-    <dt>${esc(t("tMatrix"))}</dt><dd><code>${esc(JSON.stringify(a.H ?? null))}</code></dd></dl>
+    ${a.n_points ? `<dt>${esc(t("tPoints"))}</dt><dd>${num(a.n_points)} · RMS ${num(a.rms_px)} px · LOO max ${num(a.loo_max_px)} px · ${esc(t("roundtrip"))} ${num(a.roundtrip_max_px)} px</dd>
+    <dt>${esc(t("tMatrix"))}</dt><dd><code>${esc(JSON.stringify(a.H ?? null))}</code></dd>` : `<dt>${esc(t("tPoints"))}</dt><dd>${lang === "en" ? "no control points yet, so no fit is computed" : "контрольных точек пока нет, подгонка не вычисляется"}</dd>`}</dl>
    ${res ? `<div class="tablewrap"><table><thead><tr><th style="text-align:left">${esc(t("tPoint"))}</th><th>${esc(t("tRes"))}</th><th>LOO, px</th></tr></thead><tbody>${res}</tbody></table></div>` : ""}
    ${pair.viewpoint_review ? `<p>${esc(t("review"))}: <strong>${esc(pair.viewpoint_review.status)}</strong> — ${esc((pair.viewpoint_review.observations || []).join(" "))} (${esc(pair.viewpoint_review.reviewer)})</p>` : ""}`;
 }

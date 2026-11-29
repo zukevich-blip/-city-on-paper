@@ -30,7 +30,7 @@
     } else steps = sp.ids.map((i) => g.by.get(i)).filter(Boolean).map((w) => ({ img: w.i, title: tt(w), line: roles(w), src: `${w.m} · ${B.rightsShort(w.r)}`, link: "#/art/" + w.id }));
     if (!steps.length) return B.notFound();
     B.app().innerHTML = `<div class="page-enter lost"><section class="chead compact"><p class="eyebrow">${E(sp.city)} · ${steps.length} шагов</p><h1>${E(sp.title)}</h1><p class="lede">${E(sp.lede)}</p></section>
-      <figure class="tmstage" id="lsStage" tabindex="0" aria-label="Шаг прохождения. Стрелки или свайп меняют шаг"><img class="tmimg on" id="lsA" alt=""><img class="tmimg" id="lsB" alt=""></figure>
+      <figure class="tmstage" id="lsStage" tabindex="0" aria-label="Шаг прохождения. Стрелки или свайп меняют шаг"><img class="tmimg on" id="lsA" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAACAkQBADs=" alt=""><img class="tmimg" id="lsB" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAACAkQBADs=" alt=""></figure>
       <div class="lsbar"><button class="btn ghost" id="lsPrev" type="button">← Назад</button><b id="lsNum" aria-live="polite"></b><button class="btn" id="lsNext" type="button">Дальше →</button></div>
       <p class="tmcap" id="lsCap"></p>
       <details class="lt-tool" id="lsDet"><summary>Рассмотреть детали (автоматические фрагменты)</summary><div id="lsCrops" class="lscrops"></div><div id="lsBig" class="lsbig" role="img" aria-label="Увеличенный фрагмент" hidden></div></details>

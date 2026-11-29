@@ -105,7 +105,7 @@
   };
   async function viewArt(id) {
     let g; try { g = await load(); } catch (e) { return B.notFound(); }
-    const w = g.by.get(id); if (!w) return B.notFound();
+    const w = g.by.get(id) || g.by.get("bs-" + id); if (!w) return B.notFound(); if (w.id !== id) { location.replace("#/art/" + w.id); return; }
     B.setTitle(ruTitle(w)); B.crumbs([{ t: "Книга", href: "#/" }, { t: "Галерея", href: "#/gallery" }, { t: B.cut(ruTitle(w), 28) }]);
     const list = lastList.length && lastList.includes(w) ? lastList : g.works, i = list.indexOf(w), nx = list[i + 1], pv = list[i - 1];
     const onTable = tbl().includes(w.id), pano = w.k === "panorama" && w.w / w.h >= 1.8;
