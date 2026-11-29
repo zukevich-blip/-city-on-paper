@@ -419,7 +419,12 @@ ${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История ме
       <div class="sp" id="sp-inside" role="tabpanel" aria-labelledby="st-inside" hidden><h2>Внутри</h2>${insideOutside(sh)}</div>
       ${dock(next ? { href: "#/sheet/" + next.id, t: cut(next.title.split(" / ")[0], 26), small: "Следующий лист" } : { href: "#/benoist", t: "Все листы Бенуа" }, prev ? { href: "#/sheet/" + prev.id, t: cut(prev.title.split(" / ")[0], 22) } : { href: "#/benoist", t: "Листы Бенуа" })}</div>`;
     window.CoPBook.sheetViewerMount(sh);
-    window.CoPBook.sheetModel().then((M) => { const el = document.getElementById("lsvLabel"); if (el) el.innerHTML = window.CoPBook.sheetLabel(sh, M[sh.fund || "bs-" + sh.id], window.CoPBook.mineToggle ? window.CoPBook.mineToggle(sh.fund || "bs-" + sh.id) : ""); if (window.CoPBook.mineWire) window.CoPBook.mineWire(); });
+    const label = document.getElementById("lsvLabel"), fid = sh.fund || "bs-" + sh.id;
+    window.CoPBook.sheetModel().then((M) => {
+      if (!label.isConnected) return; // the visitor has already left this sheet
+      label.innerHTML = window.CoPBook.sheetLabel(sh, M[fid], window.CoPBook.mineToggle ? window.CoPBook.mineToggle(fid) : "");
+      if (window.CoPBook.mineWire) window.CoPBook.mineWire();
+    });
     window.CoPBook.sheetSpineWire(sh.id, step);
     mountPlace(D.sp[sh.id]); wireAngles(D.sp[sh.id]);
     const pe = D.sp[sh.id] && D.sp[sh.id].place;
@@ -903,9 +908,22 @@ ${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История ме
   { const sk = document.querySelector("a.skip"); if (sk) document.body.prepend(sk); } // the skip link is the first thing a keyboard user reaches, before the shared museum bar
 
   // ---------- router
+  const standalone = /^(gallery|art|table|guess|showcase|halls|hall|mine)$/;
+  let bookLoading;
   function route() {
-    if (!D) return;
+    window.CoPBook.sheetViewerUnmount?.();
     const h = location.hash.replace(/^#\/?/, "").split("/");
+    if (!D && !standalone.test(h[0])) {
+      if (bookLoading) return;
+      bookLoading = load().then(() => {
+        if (!standalone.test(location.hash.replace(/^#\/?/, "").split("/")[0])) route();
+      }).catch(() => {
+        if (!standalone.test(location.hash.replace(/^#\/?/, "").split("/")[0])) {
+          $app.innerHTML = '<p class="bk-loading">Книга пока не открылась. Попробуйте обновить страницу или откройте <a href="../guides/">путеводители</a>.</p>';
+        }
+      }).finally(() => { bookLoading = null; });
+      return;
+    }
     const arg = decodeURIComponent(h.slice(1).join("/"));
     if (h[0] === "country") viewCountry(arg);
     else if (h[0] === "city") viewCity(arg);
@@ -934,5 +952,5 @@ ${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История ме
   }
   window.CoPBook = Object.assign(window.CoPBook || { routes: {} }, { app: () => $app, esc, cut, safe, plural, dock, crumbs, setTitle, notFound, loadOsd });
   window.addEventListener("hashchange", route);
-  load().then(route).catch(() => { $app.innerHTML = '<p class="bk-loading">Книга пока не открылась. Попробуйте обновить страницу или откройте <a href="../guides/">путеводители</a>.</p>'; });
+  route();
 })();

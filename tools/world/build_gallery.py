@@ -274,6 +274,9 @@ def main() -> int:
     from tools.world.attribution import annotate
     annotate(out)
     (BOOK / "gallery.json").write_text(json.dumps({"version": 1, "rule": "rights from the museum's open-data statement; titles in Russian only where a translation exists, original title always kept", "count": len(out), "works": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    from tools.world.build_gallery_shards import build
+
+    build(BOOK / "gallery.json", BOOK / "gallery-data")
     keep = {w["i"] for w in out} | {w["th"] for w in out}
     for f in [*GIMG.glob("*.jpg"), *(GIMG / "t").glob("*.jpg")]:  # downloads of records that are no longer in the fund
         if f.relative_to(BOOK).as_posix() not in keep:

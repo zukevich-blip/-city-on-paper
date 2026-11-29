@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#254a40">
+  <title>Виртуальная галерея · Город на бумаге</title>
+  <link rel="stylesheet" href="hall.css">
+  <script src="hall.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../">← Вернуться в книгу</a>
+    <h1>Виртуальная галерея</h1>
+    <p>Три листа Парижа из собрания Musée Carnavalet. Интерьер условный и не претендует на историческую точность.</p>
+    <div class="controls">
+      <label for="angle">Угол обзора</label>
+      <input type="range" id="angle" min="-14" max="14" value="0">
+      <button id="enable" type="button" aria-pressed="false">Включить WebGL</button>
+      <button id="reset" type="button">Сбросить обзор</button>
+    </div>
+    <p id="status" role="status">Режим 2.5D. WebGL загружается по запросу.</p>
+    <div id="scene" class="scene">
+      <div class="scenery" aria-hidden="true"></div>
+      <div id="renderer" hidden aria-hidden="true"></div>
+      <ol class="works" aria-label="Листы галереи">
+        <li><a href="../#/sheet/parismusees-320290066"><img src="../img/benoist/pm-320290066.jpg" alt="" loading="lazy" decoding="async"><span>Сент-Шапель</span></a></li>
+        <li><a href="../#/sheet/parismusees-320291197"><img src="../img/benoist/pm-320291197.jpg" alt="" loading="lazy" decoding="async"><span>Люксембургский дворец</span></a></li>
+        <li><a href="../#/sheet/parismusees-320291945"><img src="../img/benoist/pm-320291945.jpg" alt="" loading="lazy" decoding="async"><span>Собор Парижской Богоматери</span></a></li>
+      </ol>
+    </div>
+    <noscript><p>Листы доступны по ссылкам. Для смены угла обзора нужен JavaScript.</p></noscript>
+  </main>
+</body>
+</html>
