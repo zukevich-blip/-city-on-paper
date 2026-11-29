@@ -32,6 +32,7 @@
     const tile = (w) => `<a class="gt" href="#/art/${E(w.id)}"><img src="${E(w.th)}" alt="${E(tt(w))}" loading="lazy" width="200" height="${Math.round(200 * w.h / w.w)}"><span class="gcap"><b>${E(B.cut(tt(w), 40))}</b><span>${E(B.cut(w.a, 34))}</span></span></a>`;
     B.app().innerHTML = `<div class="page-enter"><section class="chead compact"><p class="eyebrow">Пять миров · пятый</p><h1>Кабинет редкостей</h1>
       <p class="lede">Загадки на настоящих листах, редкие форматы и цвет эпох. Ответ показывается по нажатию, и каждый ведёт к источнику.</p></section>
+      <section class="family" id="family"><h2>Экскурсия для двоих: взрослый и ребёнок</h2><div id="famBox"></div><button class="btn ghost" type="button" id="famNew">Другая картина</button></section>
       <h2>Узнайте здание по детали</h2>
       <div class="ridgrid">${rid.map((r) => `<figure class="riddle" data-id="${E(r.id)}"><div class="rzoom" role="img" aria-label="Деталь листа, нужно узнать здание" style="background-image:url('${E(r.w.i)}');background-position:${r.at[0]}% ${r.at[1]}%"></div>
         <figcaption><span class="eyebrow">${E(r.era)}</span><button class="btn ghost rshow" type="button">Показать ответ</button>
@@ -42,7 +43,10 @@
       <h2>Фотохромы: цветные открытки 1890-х</h2><div class="gmasonry rare">${photo.map(tile).join("")}</div>
       <h2>Интерьеры</h2><div class="gmasonry rare">${inter.map(tile).join("")}</div>
       ${jersey.length ? `<h2>Альбом острова Джерси: листы Феликса Бенуа вне Парижа</h2><div class="gmasonry rare">${jersey.map(tile).join("")}</div>` : ""}
-      ${B.dock({ href: "#/walk/paris", t: "Прогулка по Парижу", small: "Дальше" }, { href: "#/", t: "Оглавление" })}</div>`;
+      ${B.dock({ href: "#/walk/1", t: "Прогулка по Парижу", small: "Дальше" }, { href: "#/", t: "Оглавление" })}</div>`;
+    const fam = () => { const pool = g.works.filter((x) => x.w >= 700 && x.k !== "panorama"); const w = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById("famBox").innerHTML = `<a href="#/art/${E(w.id)}"><img class="famimg" src="${E(w.i)}" alt="${E(tt(w))}" loading="lazy"></a><ol class="famq"><li><b>Что здесь?</b> Найдите три предмета и расскажите друг другу, что они делают.</li><li><b>Как это сделано?</b> Карандаш, краска или фотография? Подсказки: <a href="#/techniques">как это сделано</a>.</li><li><b>Что изменилось?</b> Подпись: ${E(tt(w))}${w.c ? ", " + E(w.c) : ""}${w.d ? ", " + E(w.d) : ""}. Как это место могло выглядеть сегодня? <a href="#/art/${E(w.id)}">Открыть работу</a></li></ol>`; };
+    fam(); document.getElementById("famNew").addEventListener("click", fam);
     B.app().querySelectorAll(".rshow").forEach((b) => b.addEventListener("click", () => { const a = b.parentElement.querySelector(".rans"); a.hidden = !a.hidden; b.textContent = a.hidden ? "Показать ответ" : "Скрыть ответ"; }));
   }
 
@@ -51,13 +55,14 @@
     let g; try { g = await B.loadGallery(); } catch (e) { return B.notFound(); }
     const bn = g.works.filter((w) => w.set === "benoist");
     const n = Math.max(1, Math.min(WALK.length, Number(arg) || 1)), s = WALK[n - 1];
-    const here = bn.filter((w) => s.re.test(w.to)).slice(0, 4);
+    const BLD = { 3: "sainte-chapelle", 4: "pantheon-paris" };
+    const here = bn.filter((w) => s.re.test(w.to)).slice(0, 8);
     const pts = WALK.map((p, i) => `<a class="wpt${i + 1 === n ? " on" : ""}" href="#/walk/${i + 1}"><b>${i + 1}</b><span>${E(p.name)}</span></a>`).join("");
     B.app().innerHTML = `<div class="page-enter"><section class="chead compact"><p class="eyebrow">Маршрут · ${n} из ${WALK.length}</p><h1>${E(s.name)}</h1><p class="lede">${E(s.note)}</p></section>
       <nav class="wlist" aria-label="Остановки">${pts}</nav>
       <div class="gmasonry rare">${here.length ? here.map((w) => `<a class="gt" href="#/art/${E(w.id)}"><img src="${E(w.th)}" alt="${E(tt(w))}" loading="lazy" width="220" height="${Math.round(220 * w.h / w.w)}"><span class="gcap"><b>${E(B.cut(tt(w), 44))}</b><span>${E(B.cut(w.a, 40))}</span></span></a>`).join("") : '<p class="small">Листов Бенуа для этой остановки в фонде нет.</p>'}</div>
-      <p class="small">Точка на карте: ${s.lat.toFixed(4)}, ${s.lon.toFixed(4)} (координаты места, не точка съёмки листа). <a href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lon}#map=17/${s.lat}/${s.lon}" target="_blank" rel="noopener">Открыть на карте OpenStreetMap</a>. Листы Бенуа 1850–1860-х годов, это прогулка по сохранившимся видам, а не реконструкция маршрута того времени.</p>
-      ${B.dock(n < WALK.length ? { href: "#/walk/" + (n + 1), t: WALK[n].name, small: "Следующая остановка" } : { href: "#/cabinet", t: "Кабинет редкостей", small: "Дальше" }, n > 1 ? { href: "#/walk/" + (n - 1), t: WALK[n - 2].name } : { href: "#/", t: "Оглавление" })}</div>`;
+      ${BLD[n] ? `<p class="btn-row"><a class="btn" href="#/inside/${BLD[n]}">Войти внутрь →</a></p>` : ""}<p class="small">Точка на карте: ${s.lat.toFixed(4)}, ${s.lon.toFixed(4)} (координаты места, не точка съёмки листа). <a href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lon}#map=17/${s.lat}/${s.lon}" target="_blank" rel="noopener">Открыть на карте OpenStreetMap</a>. Листы Бенуа 1850–1860-х годов, это прогулка по сохранившимся видам, а не реконструкция маршрута того времени.</p>
+      ${B.dock(n < WALK.length ? { href: "#/walk/" + (n + 1), t: WALK[n].name, small: "Следующая остановка" } : { href: "#/journeys", t: "Маршруты", small: "Дальше" }, n > 1 ? { href: "#/walk/" + (n - 1), t: WALK[n - 2].name } : { href: "#/", t: "Оглавление" })}</div>`;
   }
 
   B.routes.cabinet = viewCabinet;

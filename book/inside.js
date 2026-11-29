@@ -18,7 +18,7 @@
     B.app().innerHTML = `<div class="page-enter"><section class="chead compact"><p class="eyebrow">Здания изнутри</p><h1>Внутри истории</h1><p class="lede">От фасада на литографии к двери, интерьеру, плану, разрезу и сегодняшнему состоянию. Только подлинные материалы: чего нет, то названо.</p></section>
       <div class="exlist">${d.buildings.map((b) => `<a class="exhall" href="#/inside/${E(b.id)}"><img src="${E(cover(b))}" alt="" loading="lazy"><span class="cap"><span class="where">${E(b.city)} · ${[b.interior.length + b.extras.length ? "интерьер" : "", b.plan.length ? "план" : "", b.section.length ? "разрез" : "", b.modern.length ? "сегодня" : ""].filter(Boolean).join(" · ") || "фасад"}</span><b>${E(b.title)}</b><span class="hook">${E(B.cut(b.lede, 130))}</span></span></a>`).join("")}</div>
       <h2>Истории</h2><div class="exlist" id="storyList"></div>
-      ${B.dock({ href: "#/halls", t: "Залы" }, { href: "#/", t: "Оглавление" })}</div>`;
+      ${B.dock({ href: "#/cabinet", t: "Кабинет редкостей", small: "Дальше" }, { href: "#/", t: "Оглавление" })}</div>`;
     try { const S = await loadStories(); document.getElementById("storyList").innerHTML = S.stories.map((x) => { const f = (x.scenes && x.scenes[0] && x.scenes[0].work) || (x.turns && x.turns[0].work) || (x.pieces && x.pieces[0].work); const w = g.by.get(f); return `<a class="exhall" href="#/story/${E(x.id)}"><img src="${E(w ? w.i : "")}" alt="" loading="lazy"><span class="cap"><span class="where">${E(x.city)} · ${{ scenes: "сцены", dialogue: "диалог", biography: "биография здания" }[x.layout]}</span><b>${E(x.title)}</b><span class="hook">${E(B.cut(x.lede, 120))}</span></span></a>`; }).join(""); } catch (e) { /* stories are optional */ }
   }
 
@@ -73,7 +73,9 @@
   const plate = (x, cls = "") => x ? `<figure class="exfig insfig ${cls}">${x.link ? `<a class="eximg" href="${E(x.link)}">` : '<div class="eximg">'}<img src="${E(x.i)}" alt="${E(x.title)}" loading="lazy">${x.link ? "</a>" : "</div>"}<figcaption class="excap"><b>${E(x.title)}</b><span>${E(x.sub)}</span><span class="small">${E(x.credit)}</span></figcaption></figure>` : "";
   async function viewStory(id) {
     let S, g, d; try { [S, g, d] = await Promise.all([loadStories(), B.loadGallery(), load()]); } catch (e) { return B.notFound(); }
-    const st = S.stories.find((x) => x.id === id); if (!st) return B.notFound();
+    const ALIAS = { madeleine: "biografiya-madlen", pantheon: "dialog-panteon", venice: "prazdniki-venetsii" };
+    const st = S.stories.find((x) => x.id === (ALIAS[id] || id));
+    if (!st) { B.setTitle("Истории"); B.crumbs([{ t: "Книга", href: "#/" }, { t: "Внутри истории", href: "#/inside" }]); B.app().innerHTML = `<div class="page-enter"><section class="chead compact"><h1>Такой истории нет</h1><p class="lede">Вот те, что есть:</p></section><nav class="wlist">${S.stories.map((x) => `<a class="wpt" href="#/story/${E(x.id)}"><span>${E(x.title)}</span></a>`).join("")}</nav></div>`; return; }
     B.setTitle(st.title); B.crumbs([{ t: "Книга", href: "#/" }, { t: "Внутри истории", href: "#/inside" }, { t: st.title }]);
     let body = "";
     if (st.layout === "scenes") body = st.scenes.map((s, n) => { const x = resolve(s, g, d); return x ? `<section class="scene" style="--n:${n}"><p class="eyebrow">${E(s.kicker)}</p>${plate(x, "sceneimg")}</section>` : ""; }).join("");

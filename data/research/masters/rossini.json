@@ -1,0 +1,51 @@
+{
+ "master": "rossini",
+ "count": 3,
+ "records": [
+  {
+   "id": "met-400192",
+   "title": "View of Nero's aqueduct, Rome",
+   "artist": "Luigi Rossini",
+   "role": "Artist",
+   "date": "1823",
+   "medium": "Etching",
+   "holder": "The Metropolitan Museum of Art",
+   "accession": "2012.136.915",
+   "record_url": "https://www.metmuseum.org/art/collection/search/400192",
+   "image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP837543.jpg",
+   "rights": "Public Domain (Met Open Access, isPublicDomain=true)",
+   "credit": "Bequest of Phyllis Massar, 2011",
+   "class": "Prints"
+  },
+  {
+   "id": "met-400234",
+   "title": "View of the ancient aquaduct and fountains situated near the Chiavica del Bufalo in Rome, from \"Le Antichita di Roma\"",
+   "artist": "Luigi Rossini",
+   "role": "Artist",
+   "date": "1822",
+   "medium": "Etching",
+   "holder": "The Metropolitan Museum of Art",
+   "accession": "2012.136.924",
+   "record_url": "https://www.metmuseum.org/art/collection/search/400234",
+   "image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP837536.jpg",
+   "rights": "Public Domain (Met Open Access, isPublicDomain=true)",
+   "credit": "Bequest of Phyllis Massar, 2011",
+   "class": "Prints"
+  },
+  {
+   "id": "met-400235",
+   "title": "View of the Quirinal Hill in Rome with the fountain of the horse tamers at left, from \"Le Antichita di Roma\"",
+   "artist": "Luigi Rossini",
+   "role": "Artist",
+   "date": "1822",
+   "medium": "Etching",
+   "holder": "The Metropolitan Museum of Art",
+   "accession": "2012.136.925",
+   "record_url": "https://www.metmuseum.org/art/collection/search/400235",
+   "image_url": "https://images.metmuseum.org/CRDImages/dp/original/DP837537.jpg",
+   "rights": "Public Domain (Met Open Access, isPublicDomain=true)",
+   "credit": "Bequest of Phyllis Massar, 2011",
+   "class": "Prints"
+  }
+ ]
+}
