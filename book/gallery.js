@@ -15,8 +15,12 @@
   B.rightsShort = (r) => { r = String(r || ""); return /openaccess=1/i.test(r) ? "NGA Open Access, CC0" : /isPublicDomain/i.test(r) ? "Public Domain (Метрополитен)" : /is_public_domain/i.test(r) ? "Public Domain (Art Institute of Chicago)" : /Open Access/i.test(r) && /CC0/.test(r) ? "CC0 (Open Access)" : B.cut(r.replace(/https?:\/\/\S+/g, "").trim() || "условия у музея", 60); };
   const PAGE = 72;
   const state = { q: "", c: "", k: "", set: "", a: "", e: "", mode: "mosaic", offset: 0, lens: "all" };
-  let lastList = [];
+  let lastList = [], lastGalleryFilter = null;
   const FACETS = ["c", "k", "set", "a", "e"];
+  const workEra = y => !y ? "" : y < 1700 ? "XVII и раньше" : y < 1800 ? "XVIII век"
+    : y < 1850 ? "1800–1849" : "1850 и позже";
+  const filterValue = (w, key) => key === "e" ? workEra(w.y) : w[key];
+  const textMatch = (w, query) => !query || [w.t, w.to, w.a, w.c, w.kr, w.m].join(" ").toLowerCase().includes(query);
   let manifest, workerStarted = false;
   const pages = new Map();
   const json = async (url) => {
@@ -74,8 +78,7 @@
       }
       const rows = await pageAt(index, i);
       for (const w of rows) {
-        if (!selected.every(key => w[key] === filters[key])) continue;
-        if (query && ![w.t, w.to, w.a, w.c, w.kr, w.m].join(" ").toLowerCase().includes(query)) continue;
+        if (!selected.every(key => filterValue(w, key) === filters[key]) || !textMatch(w, query)) continue;
         if (count >= filters.offset && shown.length < PAGE) shown.push(w);
         count++;
       }
@@ -105,7 +108,8 @@
     catch (e) { if (stillCurrent()) B.notFound(); return; }
     if (!result || !stillCurrent()) return;
     const { index, shown, count: matches } = result;
-    lastList = shown;
+    lastList = [];
+    lastGalleryFilter = { ...state };
     const lensRow = LENSES.map(([id, t]) => `<button type="button" class="glens" data-lens="${id}" aria-pressed="${state.lens === id}">${t}</button>`).join("");
     const key = state.lens === "masters" ? "a" : state.lens === "eras" ? "e" : ["cities", "all"].includes(state.lens) ? "c" : "k";
     const values = index.facets[key].filter(([value, count]) => key !== "c" || count >= 10 || state.c === value);
@@ -182,10 +186,16 @@
     let g; try { g = await load(); } catch (e) { return B.notFound(); }
     const w = g.by.get(id); if (!w) return B.notFound();
     B.setTitle(ruTitle(w)); B.crumbs([{ t: "Книга", href: "#/" }, { t: "Галерея", href: "#/gallery" }, { t: B.cut(ruTitle(w), 28) }]);
-    const list = lastList.some(x => x.id === id) ? lastList : g.works;
+    let candidates = lastList;
+    if (lastGalleryFilter) {
+      const filters = lastGalleryFilter;
+      const query = filters.q.toLowerCase();
+      candidates = g.works.filter(x => FACETS.every(key => !filters[key] || filterValue(x, key) === filters[key])
+        && textMatch(x, query));
+    }
+    const list = candidates.some(x => x.id === id) ? candidates : g.works;
     const i = list.findIndex(x => x.id === id);
-    const nx = list[i + 1] || g.works[w.idx + 1];
-    const pv = list[i - 1] || g.works[w.idx - 1];
+    const nx = list[i + 1], pv = list[i - 1];
     const onTable = tbl().includes(w.id), pano = w.k === "panorama" && w.w / w.h >= 1.8;
     B.app().innerHTML = `<div class="page-enter plate artpage" data-art="${E(w.id)}">
       <figure class="lt-sheet artfig" id="artfig"><div class="zoomwrap${pano ? " pano" : ""}" id="zoomwrap" tabindex="0" aria-label="${pano ? "Панорама: прокручивайте вбок" : "Работа крупно"}"><img id="zoomimg" src="${E(w.i)}" alt="${E(ruTitle(w))}" width="${w.w}" height="${w.h}"></div>
@@ -300,6 +310,7 @@
     const hall = h.halls.find((x) => x.id === id); if (!hall) return B.notFound();
     const ws = hall.ids.map((i) => g.by.get(i)).filter(Boolean);
     B.setTitle(hall.title); B.crumbs([{ t: "Книга", href: "#/" }, { t: "Залы", href: "#/halls" }, { t: hall.title }]);
+    lastGalleryFilter = null;
     lastList = ws;
     const cap = (w) => `<figcaption class="excap"><b>${E(ruTitle(w))}</b><span>${E(shortA(w))}${w.d ? " · " + E(B.cut(String(w.d), 24)) : ""}${w.c ? " · " + E(w.c) : ""}</span><span class="small">${E(w.m)} · ${E(B.rightsShort(w.r))}</span></figcaption>`;
     const fig = (w, cls = "") => `<figure class="exfig ${cls}"><a class="eximg" href="#/art/${E(w.id)}"><img src="${E(w.i)}" alt="${E(ruTitle(w))}" loading="lazy" width="${w.w}" height="${w.h}"></a>${cap(w)}</figure>`;
