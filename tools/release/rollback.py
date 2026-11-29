@@ -2,6 +2,7 @@
 
   python tools/release/rollback.py status                      current pin in publish-museum.yml and the recorded history
   python tools/release/rollback.py plan <name>                 exact steps for going back to <name>, including the re-run when its artifact has expired
+  python tools/release/rollback.py expiry [--days N]           pins whose artifact expires within N days (default 5); exit 1 if any, with the renewal command
   python tools/release/rollback.py apply <name> [--run-id N]   rewrite publish-museum.yml to that pin (ref, EXPECTED_SHA, RUN_ID, provenance); you review and commit it to main
 
 `apply` only edits the file; publishing still happens when the commit lands on main. A pin whose artifact expired needs a fresh green QA run on its
@@ -58,6 +59,16 @@ def main(argv: list[str]) -> int:
         for p in load_pins():
             print(f"- {p['name']}: {p['ref'][:8]} run {p['qa_run']} artifact until {p['artifact_expires']}{' (EXPIRED)' if expired(p) else ''} - {p['what']}")
         return 0
+    if cmd == "expiry":
+        days = int(argv[argv.index("--days") + 1]) if "--days" in argv else 5
+        today = datetime.now(UTC).date()
+        soon = [p for p in load_pins() if (date.fromisoformat(p["artifact_expires"]) - today).days <= days]
+        for p in soon:
+            left = (date.fromisoformat(p["artifact_expires"]) - today).days
+            print(f"{p['name']}: artifact expires {p['artifact_expires']} ({left} d). Renew: re-run QA on {p['guard_branch']} (Actions > City on Paper vNext QA > Run workflow), then record the new run in PINS.json")
+        if not soon:
+            print(f"all recorded artifacts live for more than {days} days")
+        return 1 if soon else 0
     if cmd in ("plan", "apply"):
         p = find(argv[2])
         rid = int(argv[argv.index("--run-id") + 1]) if "--run-id" in argv else p["qa_run"]

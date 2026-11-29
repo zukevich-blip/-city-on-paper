@@ -1,5 +1,6 @@
 """The rollback tool rewrites exactly the pin places of the publish workflow, refuses anything else and is idempotent."""
 import re
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -41,3 +42,18 @@ def test_status_and_plan_run(capsys):
     assert rollback.main(["x", "plan", "museum-live-20261123"]) == 0
     out = capsys.readouterr().out
     assert "live pin" in out and "Rollback to museum-live-20261123" in out
+
+
+def test_expiry_command_flags_pins_close_to_expiry(capsys, monkeypatch):
+    pins = rollback.load_pins()
+    soonest = min(date.fromisoformat(p["artifact_expires"]) for p in pins)
+
+    class FakeDT(rollback.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return rollback.datetime(soonest.year, soonest.month, soonest.day, tzinfo=tz) - timedelta(days=2)
+
+    monkeypatch.setattr(rollback, "datetime", FakeDT)
+    assert rollback.main(["x", "expiry", "--days", "5"]) == 1
+    assert "Renew: re-run QA on rollback/" in capsys.readouterr().out
+    assert rollback.main(["x", "expiry", "--days", "1"]) == 0
