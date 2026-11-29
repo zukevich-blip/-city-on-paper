@@ -1,0 +1,312 @@
+{
+  "generatedAt": "2026-11-29T12:37:24.738Z",
+  "monumentsCount": 6,
+  "monuments": [
+    {
+      "monumentId": "notre-dame-de-paris",
+      "monumentName": "Собор Парижской Богоматери (Cathédrale Notre-Dame de Paris)",
+      "city": "Париж",
+      "coords": {
+        "lat": 48.852968,
+        "lon": 2.349902
+      },
+      "benoistPlates": [
+        "parismusees-320291945",
+        "bs-rijks-RP-P-1905-5500"
+      ],
+      "authenticInteriors": [
+        {
+          "title": "Cathédrale Notre-Dame de Paris — интерьер нефа (XIX в., архивное фото / гравюра)",
+          "institution": "Wikimedia Commons / историческая фотофиксация XIX в.",
+          "url": "https://commons.wikimedia.org/wiki/Category:Interior_of_Cath%C3%A9drale_Notre-Dame_de_Paris_in_the_19th_century",
+          "note": "Документальные снимки интерьера до и после реставрации Виолле-ле-Дюка (1845–1864)."
+        }
+      ],
+      "historicalPlansAndSections": [
+        {
+          "title": "Eugène Viollet-le-Duc — Coupe des voûtes de la cathédrale Notre-Dame de Paris (архитектурный разрез)",
+          "institution": "Dictionnaire raisonné de l’architecture française (1854–1868, via Wikimedia Commons)",
+          "commonsPageId": 279726,
+          "url": "https://commons.wikimedia.org/wiki/File:Coupe.voutes.cathedrale.Paris.png"
+        }
+      ],
+      "vantagePointAnalysis": {
+        "certaintyLevel": "verified_by_landmarks",
+        "reconstructedVantageCoords": {
+          "lat": 48.8536,
+          "lon": 2.3477
+        },
+        "cameraAzimuthDeg": 108,
+        "elevationNote": "Юго-западный угол Parvis Notre-Dame (до сноса старого Hôtel-Dieu в 1860-х гг.), линия взгляда по диагонали на западный фасад и южную башню.",
+        "landmarkSightlines": [
+          "Ось западного фасада и двух башен (69 м)",
+          "Угловой ракурс показывает южный контрфорс и шпиль Виолле-ле-Дюка (после 1859)"
+        ],
+        "panoramaxSearchUrl": "https://api.panoramax.xyz/api/search?bbox=2.346,48.852,2.351,48.855",
+        "osmUrl": "https://www.openstreetmap.org/?mlat=48.852968&mlon=2.349902#map=17/48.852968/2.349902"
+      }
+    },
+    {
+      "monumentId": "eglise-de-la-madeleine",
+      "monumentName": "Церковь Святой Магдалины (Église de la Madeleine)",
+      "city": "Париж",
+      "coords": {
+        "lat": 48.87003,
+        "lon": 2.32455
+      },
+      "benoistPlates": [
+        "parismusees-320295651",
+        "parismusees-320295653",
+        "cm-66386036"
+      ],
+      "authenticInteriors": [
+        {
+          "title": "Philippe Benoist — Intérieur de La Madeleine (Vues de Paris, pl. 42)",
+          "institution": "Musée Carnavalet (Paris Musées CC0 4K)",
+          "recordId": "parismusees-320295653",
+          "url": "https://apicollections.parismusees.paris.fr/iiif/320295653/manifest",
+          "note": "Подлинная парная интерьерная литография самого Филиппа Бенуа — редчайший случай прямого диалога «фасад ↔ интерьер» одного мастера!"
+        }
+      ],
+      "historicalPlansAndSections": [
+        {
+          "title": "Plan de l’église Sainte-Madeleine (инв. D.14500-29)",
+          "institution": "Musée Carnavalet / Paris Musées (via Wikimedia Commons)",
+          "commonsPageId": 140157552,
+          "url": "https://commons.wikimedia.org/wiki/File:Plan_de_l%27%C3%A9glise_Sainte-Madeleine._D.14500-29.jpg"
+        },
+        {
+          "title": "Plan de la Magdeleine (Paris Musées)",
+          "institution": "Musée Carnavalet / Paris Musées (via Wikimedia Commons)",
+          "commonsPageId": 133055841,
+          "url": "https://commons.wikimedia.org/wiki/File:Plan_de_la_Magdeleine,_Paris_Mus%C3%A9es_20230613161343.jpg"
+        }
+      ],
+      "vantagePointAnalysis": {
+        "certaintyLevel": "verified_by_landmarks",
+        "reconstructedVantageCoords": {
+          "lat": 48.8685,
+          "lon": 2.3237
+        },
+        "cameraAzimuthDeg": 22,
+        "elevationNote": "Юго-западный угол Place de la Madeleine у выхода Rue Royale: 8-колонный южный портик + левая боковая колоннада просматриваются в перспективе.",
+        "landmarkSightlines": [
+          "Южный фронтон с рельефом Лемэра (1833)",
+          "Западная колоннада из коринфских колонн высотой 20 м"
+        ],
+        "panoramaxSearchUrl": "https://api.panoramax.xyz/api/search?bbox=2.322,48.868,2.327,48.871",
+        "osmUrl": "https://www.openstreetmap.org/?mlat=48.87003&mlon=2.32455#map=17/48.87003/2.32455"
+      }
+    },
+    {
+      "monumentId": "sainte-chapelle",
+      "monumentName": "Сент-Шапель (La Sainte-Chapelle de Paris)",
+      "city": "Париж",
+      "coords": {
+        "lat": 48.855419,
+        "lon": 2.344987
+      },
+      "benoistPlates": [
+        "parismusees-320290066"
+      ],
+      "authenticInteriors": [
+        {
+          "title": "Philippe Benoist & A. Bayot — La Sainte Chapelle de Paris (3 novembre 1849)",
+          "institution": "Musée Carnavalet (Paris Musées CC0 4K)",
+          "recordId": "parismusees-320290066",
+          "url": "https://apicollections.parismusees.paris.fr/iiif/320290066/manifest",
+          "note": "Крупнейший лист (65.2 × 50.0 см), фиксирующий верхнюю капеллу и витражи в момент торжественного открытия после реставрации Дюбана, Лассю и Виолле-ле-Дюка."
+        }
+      ],
+      "historicalPlansAndSections": [
+        {
+          "title": "Eugène Viollet-le-Duc — Plan et coupe de la Sainte-Chapelle de Paris",
+          "institution": "Dictionnaire raisonné de l’architecture française (via Wikimedia Commons)",
+          "commonsPageId": 851108,
+          "url": "https://commons.wikimedia.org/wiki/File:Plan.et.coupe.Sainte.Chapelle.Paris.png"
+        }
+      ],
+      "vantagePointAnalysis": {
+        "certaintyLevel": "verified_by_landmarks",
+        "reconstructedVantageCoords": {
+          "lat": 48.85542,
+          "lon": 2.34482
+        },
+        "cameraAzimuthDeg": 90,
+        "elevationNote": "Внутри верхней капеллы (Chapelle haute), центральная ось нефа от западного входа к апсиде.",
+        "landmarkSightlines": [
+          "Сводчатая апсида и 15-метровые готические витражи XIII века",
+          "Сень (киворий) над алтарём"
+        ],
+        "panoramaxSearchUrl": "https://api.panoramax.xyz/api/search?bbox=2.343,48.854,2.347,48.857",
+        "osmUrl": "https://www.openstreetmap.org/?mlat=48.855419&mlon=2.344987#map=18/48.855419/2.344987"
+      }
+    },
+    {
+      "monumentId": "nouvel-opera-garnier",
+      "monumentName": "Новая Опера / Дворец Гарнье (Nouvel Opéra)",
+      "city": "Париж",
+      "coords": {
+        "lat": 48.871944,
+        "lon": 2.331667
+      },
+      "benoistPlates": [
+        "parismusees-320293288"
+      ],
+      "authenticInteriors": [
+        {
+          "title": "Charles Garnier — Le Nouvel Opéra de Paris (Большая лестница и зрительный зал, BnF / Commons)",
+          "institution": "Bibliothèque nationale de France (via Wikimedia Commons)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Le_Nouvel_Op%C3%A9ra_de_Paris_by_Charles_Garnier",
+          "note": "Авторские архитектурные акварели и гравюры самого Шарля Гарнье (1860–1875)."
+        }
+      ],
+      "historicalPlansAndSections": [
+        {
+          "title": "Charles Garnier — Nouvel Opéra. Plan de coupe (BnF ark:/12148/btv1b53270829t)",
+          "institution": "Bibliothèque nationale de France (via Wikimedia Commons)",
+          "commonsPageId": 154583729,
+          "url": "https://commons.wikimedia.org/wiki/File:Nouvel_Op%C3%A9ra._Plan_de_coupe_-_Charles_Garnier_-_btv1b53270829t.jpg"
+        },
+        {
+          "title": "Charles Garnier — Plan et coupe d’un palier du grand escalier (btv1b531385828)",
+          "institution": "Bibliothèque nationale de France (via Wikimedia Commons)",
+          "commonsPageId": 160297655,
+          "url": "https://commons.wikimedia.org/wiki/File:Nouvel_op%C3%A9ra_-_plan_et_coupe_d%27un_palier_du_grand_escalier_-_Charles_Garnier_-_btv1b531385828.jpg"
+        }
+      ],
+      "vantagePointAnalysis": {
+        "certaintyLevel": "verified_by_landmarks",
+        "reconstructedVantageCoords": {
+          "lat": 48.8705,
+          "lon": 2.3316
+        },
+        "cameraAzimuthDeg": 356,
+        "elevationNote": "Южный край Place de l’Opéra / Boulevard des Capucines (окно 2–3 этажа углового дома или возвышенная точка): осевая перспектива на главный южный фасад.",
+        "landmarkSightlines": [
+          "Скульптурные группы фасада",
+          "Медный купол зрительного зала и фронтон сценической коробки"
+        ],
+        "panoramaxSearchUrl": "https://api.panoramax.xyz/api/search?bbox=2.330,48.869,2.333,48.872",
+        "osmUrl": "https://www.openstreetmap.org/?mlat=48.871944&mlon=2.331667#map=17/48.871944/2.331667"
+      }
+    },
+    {
+      "monumentId": "saint-etienne-du-mont",
+      "monumentName": "Церковь Сент-Этьен-дю-Мон (Église Saint-Étienne-du-Mont)",
+      "city": "Париж",
+      "coords": {
+        "lat": 48.84655,
+        "lon": 2.34814
+      },
+      "benoistPlates": [
+        "parismusees-320290954",
+        "parismusees-320290970"
+      ],
+      "authenticInteriors": [
+        {
+          "title": "Philippe Benoist — Intérieur de l’Église de St Étienne du Mont",
+          "institution": "Musée Carnavalet (Paris Musées CC0 4K)",
+          "recordId": "parismusees-320290970",
+          "url": "https://apicollections.parismusees.paris.fr/iiif/320290970/manifest",
+          "note": "Подлинный интерьерный лист Бенуа с изображением единственного сохранившегося в Париже каменного ренессансного леттнера (jubé, 1530–1545)."
+        }
+      ],
+      "historicalPlansAndSections": [
+        {
+          "title": "План и архитектурная графика Сент-Этьен-дю-Мон (архив XIX в.)",
+          "institution": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/Category:Architectural_drawings_of_%C3%89glise_Saint-%C3%89tienne-du-Mont"
+        }
+      ],
+      "vantagePointAnalysis": {
+        "certaintyLevel": "verified_by_landmarks",
+        "reconstructedVantageCoords": {
+          "lat": 48.84645,
+          "lon": 2.3474
+        },
+        "cameraAzimuthDeg": 78,
+        "elevationNote": "Площадь Сент-Женевьев (рядом с северным фасадом Пантеона), вид на асимметричный маньеристский фасад.",
+        "landmarkSightlines": [
+          "Трёхуровневый фронтон фасада",
+          "Колокольня XV–XVII вв. слева"
+        ],
+        "panoramaxSearchUrl": "https://api.panoramax.xyz/api/search?bbox=2.346,48.845,2.350,48.848",
+        "osmUrl": "https://www.openstreetmap.org/?mlat=48.84655&mlon=2.34814#map=18/48.84655/2.34814"
+      }
+    },
+    {
+      "monumentId": "louvre-cour-napoleon-colonnade",
+      "monumentName": "Дворец Лувр (Cour Napoléon, Pavillon Denon, Colonnade de Perrault)",
+      "city": "Париж",
+      "coords": {
+        "lat": 48.860611,
+        "lon": 2.337644
+      },
+      "benoistPlates": [
+        "parismusees-320288755",
+        "parismusees-320288930",
+        "parismusees-320291352",
+        "parismusees-320291365",
+        "cm-160915185"
+      ],
+      "authenticInteriors": [
+        {
+          "title": "Галерея Аполлона и интерьеры Нового Лувра (XIX в., Musée Carnavalet / Commons)",
+          "institution": "Wikimedia Commons / Paris Musées",
+          "url": "https://commons.wikimedia.org/wiki/Category:Galerie_d%27Apollon_in_the_19th_century",
+          "note": "Интерьеры Лувра эпохи Второй империи (перестройка Висконти и Лефюэля 1852–1857, современная листам Бенуа)."
+        }
+      ],
+      "historicalPlansAndSections": [
+        {
+          "title": "Планы Нового Лувра (Висконти и Лефюэль, 1852–1857)",
+          "institution": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/Category:Maps_and_plans_of_the_Louvre"
+        }
+      ],
+      "vantagePointAnalysis": {
+        "certaintyLevel": "verified_by_landmarks",
+        "reconstructedVantageCoords": {
+          "lat": 48.8602,
+          "lon": 2.3408
+        },
+        "cameraAzimuthDeg": 272,
+        "elevationNote": "Для «Colonnade du Louvre» — угол Place du Louvre / Rue de l’Amiral-de-Coligny; для «Le Louvre achevé et la nouvelle rue de Rivoli» — возвышенная панорамная точка над восточным крылом (часто с опорой на раннюю фотографию/аэростат, что зафиксировано в библиографии Paris dans sa splendeur).",
+        "landmarkSightlines": [
+          "Колоннада Клода Перро (1667–1670)",
+          "Павильон Денон и завершённый ансамбль Лефюэля (1857)"
+        ],
+        "panoramaxSearchUrl": "https://api.panoramax.xyz/api/search?bbox=2.334,48.859,2.342,48.863",
+        "osmUrl": "https://www.openstreetmap.org/?mlat=48.860611&mlon=2.337644#map=17/48.860611/2.337644"
+      }
+    }
+  ],
+  "geminiToolsReuseMap": [
+    {
+      "moduleName": "OpenSeadragon IIIF Deep Zoom & Magnifier",
+      "existingLocation": "src/components/AccessionModal.tsx + packages/transfer-ready/",
+      "howItHelpsBenoist": "Позволяет читать мельчайшие подписные строки (Ph. Benoist del., figures par Bayot, Imp. Lemercier) на 4K-сканах Musée Carnavalet без потери резкости."
+    },
+    {
+      "moduleName": "Panoramax + Wikimedia Commons Viewpoint Finder",
+      "existingLocation": "server.ts (/api/viewpoint-candidates) + src/lab/TechLabSection.tsx",
+      "howItHelpsBenoist": "Автоматически находит современные геопривязанные уличные снимки Франции (Париж, Бретань, Нормандия) по координатам памятника и расчётному азимуту точки художника Бенуа."
+    },
+    {
+      "moduleName": "CompareLab (Шторка / Наложение / Гомография 4 точек)",
+      "existingLocation": "src/components/CompareLab.tsx",
+      "howItHelpsBenoist": "Позволяет наложить литографию Бенуа на современный снимок или исторический чертёж с проективным выравниванием (4-точечная гомография в браузере, 0 ₽)."
+    },
+    {
+      "moduleName": "WorldResearchLab · Эпистемические слои (Факт / Архив / Гипотеза)",
+      "existingLocation": "src/lab/WorldResearchLab.tsx (Tab 2)",
+      "howItHelpsBenoist": "Строго отделяет подлинную литографию (ФАКТ) от перспективных осей и планов Виолле-ле-Дюка/Гарнье (АРХИВ) и гипотетической реконструкции утраченных кварталов (ГИПОТЕЗА)."
+    },
+    {
+      "moduleName": "Visual Architectural Search & Paper Palette (0 ₽)",
+      "existingLocation": "src/components/CuriosityAndDiscoveryLab.tsx",
+      "howItHelpsBenoist": "Находит композиционно близкие виды разных изданий (например, сопоставление раннего листа Vues de Paris с переизданием в Paris dans sa splendeur) для выявления состояний оттиска."
+    }
+  ]
+}

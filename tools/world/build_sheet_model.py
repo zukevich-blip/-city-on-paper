@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BOOK = ROOT / "book"
 ENR = ROOT / "data/collection/enrichment.json"
 SERIES_RX = re.compile(r"^(?P<series>[^()/]*?)\.?\s*\((?P<n>\d{1,3})\.?\)")
-PUB = re.compile(r"[ée]diteur|publisher|verlag", re.I)
-PRN = re.compile(r"imprimeur|printer|druck", re.I)
+PUB = re.compile(r"[ée]diteur|publisher|verlag|издат", re.I)
+PRN = re.compile(r"imprimeur|printer|druck|печатн", re.I)
 
 
 def series_plate(title_original: str | None) -> tuple[str | None, int | None]:
@@ -69,6 +69,8 @@ def enrich(e: dict, x: dict) -> None:
             e["work"][{"series": "series_basis", "plate_no": "plate_basis", "date": "date_basis"}[slot]] = "источник: " + cs[0]["source_name"]
         elif cs and slot in e["work"]["conflicts"]:
             e["work"].setdefault("claims", {})[slot] = [{"value": c["value"], **src(c)} for c in cs]
+    ins = [c for c in (x.get("work") or {}).get("inscription", []) if public(c)]
+    e["work"]["inscriptions"] = [{"text": c["value"], **src(c)} for c in ins]
     e["refs"] = [{"ref": c["ref"], **src(c)} for c in x.get("refs", []) if public(c)]
 
 

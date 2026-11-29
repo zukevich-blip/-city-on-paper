@@ -26,7 +26,7 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     const z2 = await page.evaluate(() => window.__osd.viewport.getZoom()); await page.locator("#lsvHome").click(); await page.waitForTimeout(800);
     check(`${v.name}: zoom in, 100 % and whole sheet work`, z1 > z0 && z2 !== z1 && Math.abs((await page.evaluate(() => window.__osd.viewport.getZoom())) - z0) < 0.05 * z0 + 0.01, `${z0}/${z1}/${z2}`);
     const four = await page.locator(".lsv-four").innerText();
-    check(`${v.name}: label names copy, work, edition, state and size and says unknown plainly`, /экземпляр/i.test(four) && /произведение/i.test(four) && /издание/i.test(four) && /состояние оттиска/i.test(four) && /не указано в источниках/.test(four) && /не указан: ждём сверку/.test(four));
+    check(`${v.name}: label names copy, work, edition, state and size and says unknown plainly`, /экземпляр/i.test(four) && /произведение/i.test(four) && /издание/i.test(four) && /состояние оттиска/i.test(four) && /не указано в источниках/.test(four) && (/\d+ × \d+ мм/.test(four) || /не указан: ждём сверку/.test(four)));  // size either shown with its source or stated unknown
     check(`${v.name}: five steps, first selected, panels in tab roles`, (await page.locator(".spine-t").count()) === 5 && (await page.locator('.spine-t[aria-selected="true"]').getAttribute("data-step")) === "list" && (await page.locator('.sp[role="tabpanel"]:not([hidden])').count()) === 1);
     await page.locator("#st-list").focus(); await page.keyboard.press("ArrowRight");
     check(`${v.name}: arrow key moves to the next step, URL follows, only that panel is visible`, (await page.evaluate(() => location.hash)).endsWith("/sheet/parismusees-320291945/stand") && (await page.locator("#sp-stand").isVisible()) && !(await page.locator("#sp-list").isVisible()));
@@ -43,6 +43,12 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     check(`${v.name}: the work page of a Benoist work leads to its sheet page`, true);
     await page.goto(base + "#/benoist", { waitUntil: "domcontentloaded" }); await page.waitForFunction(() => document.querySelectorAll("#bsExtra .gt").length >= 55, null, { timeout: 15000 });
     check(`${v.name}: the Benoist hub lists the other works and links to My collection`, (await page.locator("#bsExtra .gt").count()) >= 55 && (await page.locator('a[href="#/mine"]').count()) >= 1 && /ещё \d+ работ бенуа/i.test(await page.locator("#bsExtra").innerText()));
+    await page.goto(base + "#/sheet/gm-gc-benoist-81477925", { waitUntil: "domcontentloaded" }); await page.waitForFunction(() => /работа бенуа/i.test(document.querySelector(".chead")?.textContent || "") && document.querySelector(".lsv-four"), null, { timeout: 15000 });
+    check(`${v.name}: a work with no sourced size says so plainly`, /не указан: ждём сверку/.test(await page.locator(".lsv-four").innerText()));
+    // Gemini Stage 1 enrichment: size of the image and of the museum mount are shown apart, each with its source; unverified roles stay out
+    await page.goto(base + "#/sheet/parismusees-320289563", { waitUntil: "domcontentloaded" }); await page.waitForFunction(() => /433 × 600/.test(document.querySelector(".lsv-four")?.textContent || ""), null, { timeout: 15000 });
+    const sz = await page.locator(".lsv-four").innerText();
+    check(`${v.name}: image size and museum mount size are shown apart, each with its source, and the roles without a field source are not shown as facts`, /433 × 600 мм \(произведение/.test(sz) && /502 × 702 мм \(музейный монтаж/.test(sz) && /Paris Musées/.test(sz) && !/Daziaro/.test(sz) && /издатель и печатник в записи с ролью не названы/.test(sz));
     // my collection
     await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".mine-btn");
     await page.locator('.mine-btn[data-st="have"]').click(); check(`${v.name}: «Есть у меня» is remembered on the page`, (await page.locator('.mine-btn[data-st="have"]').getAttribute("aria-pressed")) === "true");
@@ -74,6 +80,9 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     await geminiLink.click();
     await page.locator(`.artpage[data-art="${geminiId}"]`).waitFor();
     check(`${v.name}: saved Gemini fund ID opens the existing art route`, new URL(page.url()).hash === "#/art/" + geminiId);
+    await page.goto(base + "#/sheet/parismusees-320291197", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".lsv-rel", { timeout: 15000 });
+    const rel = await page.locator("#sheetRelated").innerText();
+    check(`${v.name}: nearly identical titles are shown as related records, marked unconfirmed, with links and nothing removed`, /Похожие записи/.test(rel) && /не подтверждено|решает проверка/.test(rel) && (await page.locator(".lsv-rel a").count()) >= 1);
     check(`${v.name}: no page errors`, errs.length === 0, errs.join(" | ")); await shot("71-mine");
     await ctx.close();
   }

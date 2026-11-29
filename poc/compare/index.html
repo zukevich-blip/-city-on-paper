@@ -707,6 +707,9 @@ function setupMorph(id) {
 }
 async function loadPair(id){
   const request = ++requestedPair;
+  // readiness signal: set only after the pair JSON, both images and layout are in place (slow links, tests, assistive tech)
+  delete document.body.dataset.pairReady;
+  $("stage").setAttribute("aria-busy", "true");
   const response = await fetch(`pairs/${encodeURIComponent(id)}.json`);
   if (!response.ok) throw new Error(response.status);
   const data = await response.json();
@@ -754,6 +757,8 @@ async function loadPair(id){
   if (request !== requestedPair) return;
   layout(); syncView(); setupMorph(id);
   history.replaceState(null, "", location.pathname + location.search + "#" + id);
+  $("stage").removeAttribute("aria-busy");
+  document.body.dataset.pairReady = id;
 }
 
 function renderJourney(idx, id) {
@@ -823,7 +828,7 @@ async function init(){
     if (!userMode) view = place?.guide_view === "originals" && document.body.classList.contains("guided") ? "originals" : "slider";
     return loadPair(id);
   };
-  const onLoadError = err => { $("verdict").textContent = t("loadErr") + err; };
+  const onLoadError = err => { $("stage").removeAttribute("aria-busy"); $("verdict").textContent = t("loadErr") + err; };
   sel.onchange = () => show(sel.value).catch(onLoadError);
   window.addEventListener("hashchange", (ev) => {
     // read the id from the event, not from location: a finishing load of an older pair rewrites location.hash with replaceState

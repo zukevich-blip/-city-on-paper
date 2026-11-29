@@ -1,0 +1,470 @@
+{
+ "verdict_counts": {
+  "KEEP_DEFERRED_SURNAME_ONLY": 2,
+  "CONFIRMED_PHILIPPE_BENOIST": 23,
+  "CONFIRMED_FELIX_BENOIST": 5,
+  "REJECTED_HOMONYM_ANTOINE_BENOIST_18C": 2,
+  "REJECTED_HOMONYM_MADAME_BENOIST": 1,
+  "REJECTED_HOMONYM_GUILLAUME_PHILIPPE_BENOIST_18C": 1,
+  "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST": 9
+ },
+ "deferred": [
+  {
+   "old_id": "va-O1153808",
+   "title": "H Beard Print Collection",
+   "gemini_verdict": "KEEP_DEFERRED_SURNAME_ONLY",
+   "evidence_url": "https://collections.vam.ac.uk/item/O1153808",
+   "in_fund_as": [
+    "oa-va-O1153808"
+   ],
+   "our_gate_held_it": null,
+   "suggested_next_step": "stay deferred: surname only, needs the signature on the print"
+  },
+  {
+   "old_id": "va-O1153807",
+   "title": "H Beard Print Collection",
+   "gemini_verdict": "KEEP_DEFERRED_SURNAME_ONLY",
+   "evidence_url": "https://collections.vam.ac.uk/item/O1153807",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "stay deferred: surname only, needs the signature on the print"
+  },
+  {
+   "old_id": "wm-v3-15757515",
+   "title": "Frond, Benoist - Antigo Colégio dos Jesuítas em Salvador, Bahia.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Frond,_Benoist_-_Antigo_Col%C3%A9gio_dos_Jesu%C3%ADtas_em_Salvador,_Bahia.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "wm-v3-84985287",
+   "title": "Zicht op Napels vanaf de haven van Mergellina Naples. Vue générale prise de Mergellina Napoli. Veduta generale presa da Mergellina (titel op object) Monumenten in Italië (serietitel) L'Italie monumentale et artistique, RP-P-1908-253.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Zicht_op_Napels_vanaf_de_haven_van_Mergellina_Naples._Vue_g%C3%A9n%C3%A9rale_prise_de_Mergellina_Napoli._Veduta_generale_presa_da_Mergellina_(titel_op_object)_Monumenten_in_Itali%C3%AB_(serietitel)_L%27Italie_monumentale_et_artistique,_RP-P-1908-253.jpg",
+   "in_fund_as": [
+    "oa-wm-v3-84985287"
+   ],
+   "our_gate_held_it": null,
+   "suggested_next_step": "already in the fund: confirm the person and roles on the work page"
+  },
+  {
+   "old_id": "wm-v3-133246105",
+   "title": "Paris dans sa splendeur. Cour du Louvre. Paris Musées 20230618124507.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._Cour_du_Louvre._Paris_Mus%C3%A9es_20230618124507.jpg",
+   "in_fund_as": [
+    "oa-wm-v3-133246105"
+   ],
+   "our_gate_held_it": null,
+   "suggested_next_step": "already in the fund: confirm the person and roles on the work page"
+  },
+  {
+   "old_id": "wm-v3-84985338",
+   "title": "Zicht op de Villa Poggio Reale met bomenlaan in Napels Naples. Jardin Royal Napoli. Villa Reale (titel op object) Monumenten in Italië (serietitel) L'Italie monumentale et artistique (serietitel), RP-P-1908-251.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Zicht_op_de_Villa_Poggio_Reale_met_bomenlaan_in_Napels_Naples._Jardin_Royal_Napoli._Villa_Reale_(titel_op_object)_Monumenten_in_Itali%C3%AB_(serietitel)_L%27Italie_monumentale_et_artistique_(serietitel),_RP-P-1908-251.jpg",
+   "in_fund_as": [
+    "oa-wm-v3-84985338"
+   ],
+   "our_gate_held_it": null,
+   "suggested_next_step": "already in the fund: confirm the person and roles on the work page"
+  },
+  {
+   "old_id": "wm-v3-84956242",
+   "title": "Gezicht op de Église Saint-Étienne te Elbeuf Eglise St. Etienne à Elbeuf vue Nord-Est (titel op object), RP-P-2015-26-1643.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_%C3%89glise_Saint-%C3%89tienne_te_Elbeuf_Eglise_St._Etienne_%C3%A0_Elbeuf_vue_Nord-Est_(titel_op_object),_RP-P-2015-26-1643.jpg",
+   "in_fund_as": [
+    "oa-wm-v3-84956242"
+   ],
+   "our_gate_held_it": null,
+   "suggested_next_step": "already in the fund: confirm the person and roles on the work page"
+  },
+  {
+   "old_id": "wm-v3-84959614",
+   "title": "Interieur van de Bibliothèque du conservatoire des arts et métiers Bibliothèque du conservatoire des arts et métiers (ancien refectoire de l'abbaye St Martin des Champs) (titel op object), RP-P-2015-26-1660.jpg",
+   "gemini_verdict": "CONFIRMED_FELIX_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Interieur_van_de_Biblioth%C3%A8que_du_conservatoire_des_arts_et_m%C3%A9tiers_Biblioth%C3%A8que_du_conservatoire_des_arts_et_m%C3%A9tiers_(ancien_refectoire_de_l%27abbaye_St_Martin_des_Champs)_(titel_op_object),_RP-P-2015-26-1660.jpg",
+   "in_fund_as": [
+    "oa-wm-v3-84959614"
+   ],
+   "our_gate_held_it": null,
+   "suggested_next_step": "already in the fund: confirm the person and roles on the work page"
+  },
+  {
+   "old_id": "vam-v3-O672864",
+   "title": "A New Book of Different Trophies",
+   "gemini_verdict": "REJECTED_HOMONYM_ANTOINE_BENOIST_18C",
+   "evidence_url": "https://collections.vam.ac.uk/item/O672864",
+   "in_fund_as": [
+    "oa-vam-v3-O672864"
+   ],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out: homonym, not Philippe or Félix Benoist"
+  },
+  {
+   "old_id": "vam-v3-O576725",
+   "title": "Print",
+   "gemini_verdict": "REJECTED_HOMONYM_MADAME_BENOIST",
+   "evidence_url": "https://collections.vam.ac.uk/item/O576725",
+   "in_fund_as": [
+    "oa-vam-v3-O576725"
+   ],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out: homonym, not Philippe or Félix Benoist"
+  },
+  {
+   "old_id": "vam-v3-O621412",
+   "title": "The Four Elements",
+   "gemini_verdict": "REJECTED_HOMONYM_ANTOINE_BENOIST_18C",
+   "evidence_url": "https://collections.vam.ac.uk/item/O621412",
+   "in_fund_as": [
+    "oa-vam-v3-O621412"
+   ],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out: homonym, not Philippe or Félix Benoist"
+  },
+  {
+   "old_id": "gc-benoist-15758378",
+   "title": "Frond, Benoist - Passeio Público, Salvador, Bahia.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Frond,_Benoist_-_Passeio_P%C3%BAblico,_Salvador,_Bahia.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-30008765",
+   "title": "Chateau des Tuileries, côté du carrousel, ca. 1833-39.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Chateau_des_Tuileries,_c%C3%B4t%C3%A9_du_carrousel,_ca._1833-39.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-30009085",
+   "title": "Chateau des Tuileries, côté du carrousel, ca. 1833-39 II.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Chateau_des_Tuileries,_c%C3%B4t%C3%A9_du_carrousel,_ca._1833-39_II.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-51555688",
+   "title": "Cloister of the Colegio de San Gregorio in Valladolid 1850 Jenaro Pérez Villaamil.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Cloister_of_the_Colegio_de_San_Gregorio_in_Valladolid_1850_Jenaro_P%C3%A9rez_Villaamil.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-51557367",
+   "title": "Details of the cloister of S. Gregorio in Valladolid 1850 Villaamil Benois tBayot.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Details_of_the_cloister_of_S._Gregorio_in_Valladolid_1850_Villaamil_Benois_tBayot.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-62317596",
+   "title": "Barthélemy Mercier (1734-1799), abbé de Saint-Léger de Soissons (1767-).jpg",
+   "gemini_verdict": "REJECTED_HOMONYM_GUILLAUME_PHILIPPE_BENOIST_18C",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Barth%C3%A9lemy_Mercier_(1734-1799),_abb%C3%A9_de_Saint-L%C3%A9ger_de_Soissons_(1767-).jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out: homonym, not Philippe or Félix Benoist"
+  },
+  {
+   "old_id": "gc-benoist-63790649",
+   "title": "Colonne Vendôme vue de la rue de Castiglione.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Colonne_Vend%C3%B4me_vue_de_la_rue_de_Castiglione.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-66371617",
+   "title": "Chateau des Tuileries, côté du carrousel Palace of the Tuileries, side of the carrousel - - dessiné d'apre nature et lith- par Ph. Benoist ; figures par A. Bayot ; lith. de Gihaut frères LCCN2013650023.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Chateau_des_Tuileries,_c%C3%B4t%C3%A9_du_carrousel_Palace_of_the_Tuileries,_side_of_the_carrousel_-_-_dessin%C3%A9_d%27apre_nature_et_lith-_par_Ph._Benoist_;_figures_par_A._Bayot_;_lith._de_Gihaut_fr%C3%A8res_LCCN2013650023.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-67326348",
+   "title": "1844, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 2, Antigua al lado de la de Visagra.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:1844,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_2,_Antigua_al_lado_de_la_de_Visagra.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-67326439",
+   "title": "1844, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 2, Antigua al lado de la de Visagra (cropped).jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:1844,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_2,_Antigua_al_lado_de_la_de_Visagra_(cropped).jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-67337342",
+   "title": "1844, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 2, Puerta del Hospital de Santa Cruz en Toledo.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:1844,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_2,_Puerta_del_Hospital_de_Santa_Cruz_en_Toledo.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-67382073",
+   "title": "1844, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 2, Vista interior de la puerta de Santa Catalina en la catedral de Toledo.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:1844,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_2,_Vista_interior_de_la_puerta_de_Santa_Catalina_en_la_catedral_de_Toledo.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-67417238",
+   "title": "1842, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 1, Escalera del Hospital de Santa Cruz en Toledo.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:1842,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_1,_Escalera_del_Hospital_de_Santa_Cruz_en_Toledo.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-67432439",
+   "title": "1842, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 1, Claustro del Colegio de San Gregorio en Valladolid.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:1842,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_1,_Claustro_del_Colegio_de_San_Gregorio_en_Valladolid.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-67432490",
+   "title": "1842, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 1, Detalles del claustro del Colegio de San Gregorio en Valladolid.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:1842,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_1,_Detalles_del_claustro_del_Colegio_de_San_Gregorio_en_Valladolid.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-74574655",
+   "title": "6. Rio de Janeiro da Ilha das Cobras.jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:6._Rio_de_Janeiro_da_Ilha_das_Cobras.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-90321968",
+   "title": "Entrée du Palais Episcopal, & Porche latéral du nord de la Cathédrale de Chartres (BM 1982,U.398).jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_du_Palais_Episcopal,_%26_Porche_lat%C3%A9ral_du_nord_de_la_Cath%C3%A9drale_de_Chartres_(BM_1982,U.398).jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-90371940",
+   "title": "Cathédrale de Chartres - Clôture du Choeur (BM 1949,0316.23).jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_de_Chartres_-_Cl%C3%B4ture_du_Choeur_(BM_1949,0316.23).jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-95261326",
+   "title": "Brama Slawkowska w Krakowie 1846 (93132986).jpg",
+   "gemini_verdict": "CONFIRMED_PHILIPPE_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Brama_Slawkowska_w_Krakowie_1846_(93132986).jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-3574891",
+   "title": "Benois Triumphal Gate 1848.jpg",
+   "gemini_verdict": "CONFIRMED_FELIX_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Benois_Triumphal_Gate_1848.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-12111246",
+   "title": "Chateau Clisson au XIXe.jpg",
+   "gemini_verdict": "CONFIRMED_FELIX_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Chateau_Clisson_au_XIXe.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-25044320",
+   "title": "Chateau chateaubriant 1850.jpg",
+   "gemini_verdict": "CONFIRMED_FELIX_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Chateau_chateaubriant_1850.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-104224098",
+   "title": "La rivière d'Erdre et le château de la Gascherie.png",
+   "gemini_verdict": "CONFIRMED_FELIX_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:La_rivi%C3%A8re_d%27Erdre_et_le_ch%C3%A2teau_de_la_Gascherie.png",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "candidate for the fund: needs image, licence from the file metadata and duplicate check"
+  },
+  {
+   "old_id": "gc-benoist-42312226",
+   "title": "PLANCHE 20.jpg",
+   "gemini_verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:PLANCHE_20.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out of Benoist collections: co-author or other album"
+  },
+  {
+   "old_id": "gc-benoist-130828800",
+   "title": "PRISE DE LA BASTILLE 14 juillet 1789, G.27792.jpg",
+   "gemini_verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:PRISE_DE_LA_BASTILLE_14_juillet_1789,_G.27792.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out of Benoist collections: co-author or other album"
+  },
+  {
+   "old_id": "gc-benoist-131857468",
+   "title": "Paris dans sa splendeur - Histoire.Mgneur Affre, Archevêque de Paris, blessé mortellementSur la barricade du Faubourg , G.23339.jpg",
+   "gemini_verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_-_Histoire.Mgneur_Affre,_Archev%C3%AAque_de_Paris,_bless%C3%A9_mortellementSur_la_barricade_du_Faubourg_,_G.23339.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out of Benoist collections: co-author or other album"
+  },
+  {
+   "old_id": "gc-benoist-137103814",
+   "title": "Eglise Ste Clotilde. G.25283.jpg",
+   "gemini_verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Eglise_Ste_Clotilde._G.25283.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out of Benoist collections: co-author or other album"
+  },
+  {
+   "old_id": "gc-benoist-139310177",
+   "title": "Tournoi célébré le 29 juin 1559, G.41115.jpg",
+   "gemini_verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Tournoi_c%C3%A9l%C3%A9br%C3%A9_le_29_juin_1559,_G.41115.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out of Benoist collections: co-author or other album"
+  },
+  {
+   "old_id": "gc-benoist-139972170",
+   "title": "Paris dans sa splendeur Champ de Mars et Ecole Militaire Vue prise du Trocadéro, G.25181 (1 of 2).jpg",
+   "gemini_verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Champ_de_Mars_et_Ecole_Militaire_Vue_prise_du_Trocad%C3%A9ro,_G.25181_(1_of_2).jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out of Benoist collections: co-author or other album"
+  },
+  {
+   "old_id": "gc-benoist-139972178",
+   "title": "Paris dans sa splendeur Champ de Mars et Ecole Militaire Vue prise du Trocadéro, G.25181 (2 of 2).jpg",
+   "gemini_verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Champ_de_Mars_et_Ecole_Militaire_Vue_prise_du_Trocad%C3%A9ro,_G.25181_(2_of_2).jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out of Benoist collections: co-author or other album"
+  },
+  {
+   "old_id": "gc-benoist-139972244",
+   "title": "Paris dans sa splendeur. Musée d'artillerie. G.30722.jpg",
+   "gemini_verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._Mus%C3%A9e_d%27artillerie._G.30722.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out of Benoist collections: co-author or other album"
+  },
+  {
+   "old_id": "gc-benoist-67327072",
+   "title": "Saint-Pol-de-Léon Coupe goémon Sainte-Anne.jpg",
+   "gemini_verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+   "evidence_url": "https://commons.wikimedia.org/wiki/File:Saint-Pol-de-L%C3%A9on_Coupe_go%C3%A9mon_Sainte-Anne.jpg",
+   "in_fund_as": [],
+   "our_gate_held_it": null,
+   "suggested_next_step": "keep out of Benoist collections: co-author or other album"
+  }
+ ],
+ "corrections": [
+  {
+   "old_id": "wm-v3-451530",
+   "error_type": "HOMONYM_18C_LEAKED_INTO_CANON",
+   "resolution": "EXCLUDE — Guillaume-Philippe Benoist (1725–1770), гравёр XVIII века, не Филипп Бенуа (1813–1905).",
+   "in_fund_as": [
+    "oa-wm-v3-451530"
+   ],
+   "fund_labels": [
+    "Guillaume Philippe Benoist, другое лицо (имя в записи не указано: не Ф"
+   ]
+  },
+  {
+   "old_id": "gc-benoist-113411749",
+   "error_type": "HOMONYM_18C_LEAKED_INTO_CANON",
+   "resolution": "EXCLUDE — Guillaume-Philippe Benoist (1725–1770), гравюра 1743 г. по Ф. Хейману, не Филипп Бенуа.",
+   "in_fund_as": [],
+   "fund_labels": []
+  },
+  {
+   "old_id": "wm-v3-93025052",
+   "error_type": "UPLOADER_RESTORER_AS_ARTIST",
+   "resolution": "FIX ARTIST — заменить имя реставратора Commons \"Adam Cuerden\" на реальных авторов: Pierre-Luc-Charles Cicéri, Eugène Cicéri, Philippe Benoist, Adolphe Bayot.",
+   "in_fund_as": [
+    "bx-wm-v3-93025052"
+   ],
+   "fund_labels": [
+    "Philippe Benoist"
+   ]
+  },
+  {
+   "old_id": "wm-v3-27558997 … wm-v3-27559211 (16 листов)",
+   "error_type": "UPLOADER_AS_ARTIST",
+   "resolution": "FIX ARTIST — заменить ник загрузчика Commons \"Man vyi\" на Félix Benoist (рисунок), Ph. Benoist / E. Cicéri / Sabatier / Bayot (литография), Henri Charpentier (издатель, 1870).",
+   "in_fund_as": [],
+   "fund_labels": []
+  },
+  {
+   "old_id": "wm-v3-133122735",
+   "error_type": "PARSED_TIMESTAMP_AS_YEAR",
+   "resolution": "FIX DATE — ошибочный год \"1512\" (извлечён из штампа файла 20230615122131) заменить на 1861 (издание Paris dans sa splendeur).",
+   "in_fund_as": [],
+   "fund_labels": []
+  },
+  {
+   "old_id": "wm-v3-139972191",
+   "error_type": "BIRTH_YEAR_AS_WORK_YEAR",
+   "resolution": "FIX DATE — год рождения художника \"1813\" заменить на 1861 (публикация Paris dans sa splendeur).",
+   "in_fund_as": [],
+   "fund_labels": []
+  }
+ ]
+}

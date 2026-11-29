@@ -1,0 +1,608 @@
+{
+  "summary": {
+    "generatedAt": "2026-11-29T13:38:32.114Z",
+    "stage": "BENOIST DEEP ATLAS · STAGE 2",
+    "preservesStage1": true,
+    "claudeBaseline": {
+      "branch": "claude/museum-immersive",
+      "commit": "4dd681ca",
+      "totalWorks": 1963
+    },
+    "totals": {
+      "originalAlbumsAudited": 7,
+      "niceEtSavoieOpenDigitizedPages": 338,
+      "jerseyPlatesVerifiedInSequence": 20,
+      "jerseyMissingPlatesIdentified": 5,
+      "historicalGeometryStudies": 8,
+      "historicalParisMapsLinked": 5,
+      "collectorMarketTotalRecords": 17,
+      "collectorMarketBreakdown": {
+        "realized_auction_sale": 11,
+        "auction_estimate_only": 5,
+        "retail_asking_price": 1
+      },
+      "restoredStandaloneToolsCount": 6
+    }
+  },
+  "albums": [
+    {
+      "albumId": "nice-et-savoie-1864",
+      "title": "Nice et Savoie : sites pittoresques, monuments, description et histoire des départements de la Savoie, de la Haute-Savoie et des Alpes-Maritimes",
+      "year": "1864",
+      "authorsAndText": "Рисунки с натуры: Félix Benoist (1818–1896); соавторы-литографы: Eugène Cicéri, Hippolyte Lalaisse (костюмы), Sabatier, Philippe Benoist; текст: Joseph Dessaix (Савойя), Xavier Eyma (Ницца)",
+      "publisherImprint": "Paris : Henri Charpentier, imprimeur-éditeur, 55 quai des Grands-Augustins / Nantes, 1864",
+      "bindingAndCoverDescription": "Издательский полусафьян (demi-chagrin) или коленкор (percaline) с золотым тиснением; известны подарочные экземпляры с императорским гербом Наполеона III (издание посвящено присоединению Савойи и Ниццы в 1860 г.).",
+      "digitizedTitlePagesAndFrontispieces": [
+        {
+          "label": "Première partie (Savoie) — обложка / начальный лист (Polona 5118×7866 px)",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480022).jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Nice_et_Savoie_P._1_1864_%28133480022%29.jpg/1280px-Nice_et_Savoie_P._1_1864_%28133480022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "label": "Deuxième partie (Haute-Savoie) — Strona tytułowa / титульный лист (5247×7940 px)",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484390).jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Nice_et_Savoie_P._2_1864_%28130484390%29.jpg/1280px-Nice_et_Savoie_P._2_1864_%28130484390%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "label": "Troisième partie (Nice) — Strona tytułowa / титульный лист (5142×7836 px)",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480864).jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Nice_et_Savoie_P._3_1864_%28133480864%29.jpg/1280px-Nice_et_Savoie_P._3_1864_%28133480864%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "structureAndCollation": {
+        "totalParts": 3,
+        "canonicalPlateCount": "90 тонированных/раскрашенных литографий + 2 карты + фронтисписы и виньетки (в полном скане Polona: 28 + 35 + 40 = 103 листа таблиц)",
+        "partsBreakdown": [
+          {
+            "part": 1,
+            "category": "Category:Nice_et_Savoie_P._1_(1864)",
+            "label": "Première partie : Savoie",
+            "collation": "[4], XX, [2], 64 s., [28] k. tabl. ; 30 cm",
+            "digitizedPageCount": 113,
+            "firstPageId": 129913551,
+            "firstPageTitle": "File:Nice et Savoie P. 1 1864 (133480009).jpg",
+            "lastPageId": 129915311,
+            "lastPageTitle": "File:Nice et Savoie P. 1 1864 (133480291).jpg",
+            "categoryUrl": "https://commons.wikimedia.org/wiki/Category:Nice_et_Savoie_P._1_(1864)"
+          },
+          {
+            "part": 2,
+            "category": "Category:Nice_et_Savoie_P._2_(1864)",
+            "label": "Deuxième partie : Haute-Savoie",
+            "collation": "[5], 62 s., 35 k. tabl. : il. ; 30 cm",
+            "digitizedPageCount": 101,
+            "firstPageId": 129921600,
+            "firstPageTitle": "File:Nice et Savoie P. 2 1864 (130484390).jpg",
+            "lastPageId": 129922632,
+            "lastPageTitle": "File:Nice et Savoie P. 2 1864 (130487109).jpg",
+            "categoryUrl": "https://commons.wikimedia.org/wiki/Category:Nice_et_Savoie_P._2_(1864)"
+          },
+          {
+            "part": 3,
+            "category": "Category:Nice_et_Savoie_P._3_(1864)",
+            "label": "Troisième partie : Comté de Nice / Alpes-Maritimes",
+            "collation": "[4], VI, [2], 40, 34, [1] s., [40] k. tabl. : il. ; 30 cm",
+            "digitizedPageCount": 124,
+            "firstPageId": 129909566,
+            "firstPageTitle": "File:Nice et Savoie P. 3 1864 (133480864).jpg",
+            "lastPageId": 129911838,
+            "lastPageTitle": "File:Nice et Savoie P. 3 1864 (133481600).jpg",
+            "categoryUrl": "https://commons.wikimedia.org/wiki/Category:Nice_et_Savoie_P._3_(1864)"
+          }
+        ],
+        "totalOpenDigitizedPagesFound": 338
+      },
+      "editionVariants": [
+        "Grand in-folio (ок. 480 × 330 мм) в 3 частях (обычно переплетается в 1 или 3 тома), тонированные литографии deux teintes.",
+        "Люксовый вариант с ручной акварельной раскраской и гербовым переплётом Наполеона III.",
+        "Экземпляр Национальной библиотеки Польши (Polona, оцифрован целиком — 338 страниц на Commons): в библиографической записи указан формат «30 cm» (требует сверки обрезки/масштаба каталогизации при импорте)."
+      ],
+      "gapAnalysisVsClaude1963": {
+        "presentInClaude1963": 0,
+        "capturedInStage1": 2,
+        "newlyDiscoveredOpenFullBookPages": 338,
+        "missingPlatesEstimate": "0 пропусков в полном 338-страничном скане Polona (все 3 части доступны полностью в открытом доступе, требуется постраничное извлечение всех 90 планш и 2 карт на Этапе 3)."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/Category:Nice_et_Savoie",
+        "https://commons.wikimedia.org/wiki/Category:Nice_et_Savoie_P._1_(1864)",
+        "https://commons.wikimedia.org/wiki/Category:Nice_et_Savoie_P._2_(1864)",
+        "https://commons.wikimedia.org/wiki/Category:Nice_et_Savoie_P._3_(1864)"
+      ]
+    },
+    {
+      "albumId": "album-ile-de-jersey-1870",
+      "title": "Album de l'Île de Jersey avec coup-d'œil sur Guernesey et les côtes de la Manche de Cherbourg au Cap Fréhel",
+      "year": "1870",
+      "authorsAndText": "Рисунки с натуры: Félix Benoist; литографы: Philippe Benoist, Eugène Cicéri, Sabatier, Adolphe Bayot; двуязычный текст (фр./англ.): Loïc Petit и Sigismond Ropartz",
+      "publisherImprint": "Paris : Henri Charpentier, 55 quai des Grands-Augustins / Nantes, 32 rue de la Fosse, 1870",
+      "bindingAndCoverDescription": "Крупный in-folio (480–490 × 340–355 мм), издательский переплёт в зелёной полуперкалине (demi-percaline verte) или картонаже с печатным тиснением титула на верхней крышке.",
+      "digitizedTitlePagesAndFrontispieces": [
+        {
+          "label": "Planche 01 — Saint-Hélier, vue du port et du Château Élisabeth (открывающий лист)",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          "label": "Planche 20 — Ille-et-Vilaine Frontispice (документированное переиспользование камня из La Bretagne contemporaine)",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "structureAndCollation": {
+        "totalParts": 1,
+        "canonicalPlateCount": "25 тонированных литографий (двухтоновых) + 34–36 стр. французского текста + 34–36 стр. английского текста",
+        "plateSequenceAudit": [
+          {
+            "plateNumber": 1,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Saint Hélier (capitale de l'Île de Jersey) Vue du port et du Château Élizabeth, prise du Mont Patibulaire",
+            "commonsPageId": 27558997,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "3014 × 2036 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 2,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Saint-Hélier Île de Jersey - Vue de l'entré du Port et du Château Élizabeth",
+            "commonsPageId": 27559008,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "3060 × 2017 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 3,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Saint-Hélier et Château Elisabeth Île de Jersey - Vue prise de l'Ermitage de Saint Hélier",
+            "commonsPageId": 27559014,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "3099 × 2000 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 4,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Ermitage de Saint-Hélier et Château Elisabeth à Saint-Hélier Île de Jersey",
+            "commonsPageId": 27559019,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_04.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_04.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "1926 × 2697 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 5,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Collège Victoria et Baie de St. Hélier. - Île de Jersey",
+            "commonsPageId": 27559032,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_05.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_05.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2937 × 1944 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 6,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "La Tour du Prince dans l'intérieur de l'Île de Jersey",
+            "commonsPageId": 27559052,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_06.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_06.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "1988 × 2715 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 7,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Île de Jersey - Château-Mont-Orgueil Port et Village de Gorey - Fort William's",
+            "commonsPageId": 27559069,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_07.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_07.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2762 × 1865 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 8,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Anne Port et Baie de Ste. Cathérine Île de Jersey",
+            "commonsPageId": 27559085,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_08.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_08.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2821 × 1865 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 9,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Baie du Bouley et habitation du Juge - Île de Jersey",
+            "commonsPageId": 27559095,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_09.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_09.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2838 × 1912 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 10,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Grottes ou Caves de Lecq près de la grève de ce nom - Île de Jersey",
+            "commonsPageId": 27559121,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_10.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_10.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2970 × 2007 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 11,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Grève au Lançon Île de Jersey - et Île de Guernesey au fond",
+            "commonsPageId": 27559130,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_11.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_11.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2784 × 1838 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 12,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Baie de St. Brélade Île de Jersey",
+            "commonsPageId": 27559141,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_12.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_12.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2996 × 1913 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 13,
+            "status": "digitized_verified",
+            "section": "Île de Jersey",
+            "caption": "Port de St. Aubin et Baie de St. Hélier Île de Jersey",
+            "commonsPageId": 27559151,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_13.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_13.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2813 × 1837 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 14,
+            "status": "digitized_verified",
+            "section": "Île de Guernesey",
+            "caption": "Saint Pierre Capitale de l'Île de Guernesey",
+            "commonsPageId": 27559158,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_14.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_14.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "3028 × 1956 px",
+            "stoneReuseNote": null
+          },
+          {
+            "plateNumber": 15,
+            "status": "digitized_verified",
+            "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+            "caption": "Cherbourg Vue générale de la Ville et des Ports, prise de la Montagne du Roule",
+            "commonsPageId": 27559168,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_15.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_15.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2901 × 1895 px",
+            "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine»."
+          },
+          {
+            "plateNumber": 16,
+            "status": "digitized_verified",
+            "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+            "caption": "Granville (Manche) Vue du Casino et de la Plage des Bains",
+            "commonsPageId": 27559172,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_16.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_16.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2909 × 1973 px",
+            "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine»."
+          },
+          {
+            "plateNumber": 17,
+            "status": "digitized_verified",
+            "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+            "caption": "Avranches Vue de la Baie du Mont St. Michel, prise de la promenade",
+            "commonsPageId": 27559187,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_17.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_17.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2915 × 1980 px",
+            "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine»."
+          },
+          {
+            "plateNumber": 18,
+            "status": "digitized_verified",
+            "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+            "caption": "Mont Saint-Michel Côté de Nord - Façade de la Merveille (Manche)",
+            "commonsPageId": 27559199,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_18.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_18.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2864 × 1903 px",
+            "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine»."
+          },
+          {
+            "plateNumber": 19,
+            "status": "digitized_verified",
+            "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+            "caption": "Saint-Malo (Ille-et-Vilaine) La Ville et le rocher du Grand Bey - Vue prise de la Pointe de la Cité à St. Servan",
+            "commonsPageId": 27559211,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_19.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_19.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2868 × 1912 px",
+            "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine»."
+          },
+          {
+            "plateNumber": 20,
+            "status": "digitized_verified",
+            "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+            "caption": "Ille-et-Vilaine - Frontispice Plage des Bains à St. Malo - Costumes divers des environs: Dinard, Dol, Cancale, &a",
+            "commonsPageId": 27559230,
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg",
+            "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "pixelDimensions": "2898 × 2073 px",
+            "stoneReuseNote": "Подтверждённое переиспользование литографского камня (réemploi): фронтиспис «Ille-et-Vilaine — Plage des Bains à St. Malo» взят издателем Шарпантье из альбома «La Bretagne contemporaine» (1865)."
+          },
+          {
+            "plateNumber": 21,
+            "status": "missing_in_open_digitization",
+            "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+            "caption": "Недостающая планша № 21 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+            "commonsPageId": null,
+            "pageUrl": null,
+            "thumbUrl": null,
+            "pixelDimensions": null,
+            "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси)."
+          },
+          {
+            "plateNumber": 22,
+            "status": "missing_in_open_digitization",
+            "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+            "caption": "Недостающая планша № 22 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+            "commonsPageId": null,
+            "pageUrl": null,
+            "thumbUrl": null,
+            "pixelDimensions": null,
+            "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси)."
+          },
+          {
+            "plateNumber": 23,
+            "status": "missing_in_open_digitization",
+            "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+            "caption": "Недостающая планша № 23 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+            "commonsPageId": null,
+            "pageUrl": null,
+            "thumbUrl": null,
+            "pixelDimensions": null,
+            "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси)."
+          },
+          {
+            "plateNumber": 24,
+            "status": "missing_in_open_digitization",
+            "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+            "caption": "Недостающая планша № 24 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+            "commonsPageId": null,
+            "pageUrl": null,
+            "thumbUrl": null,
+            "pixelDimensions": null,
+            "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси)."
+          },
+          {
+            "plateNumber": 25,
+            "status": "missing_in_open_digitization",
+            "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+            "caption": "Недостающая планша № 25 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+            "commonsPageId": null,
+            "pageUrl": null,
+            "thumbUrl": null,
+            "pixelDimensions": null,
+            "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси)."
+          }
+        ]
+      },
+      "editionVariants": [
+        "Стандартное двухтоновое издание (tinted lithographs in two tones, 1870).",
+        "Экземпляры с ручной акварельной раскраской (hand-colored — подтверждено продажей 13 раскрашенных листов на Martel Maides Auctions, 17.10.2019).",
+        "Ключевое библиографическое открытие: Шарпантье повторно использовал литографские камни (réemploi) из «La Normandie illustrée» и «La Bretagne contemporaine» для материковой секции пл. 15–20."
+      ],
+      "gapAnalysisVsClaude1963": {
+        "presentInClaude1963": 20,
+        "capturedDigitizedPlates": 20,
+        "missingPlateNumbers": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "missingPlatesEstimate": "Ровно 5 недостающих планш (№ 21–25: побережье Côtes-du-Nord от Сен-Мало до Кап-Фреэля) + отсутствуют сканы оригинальной обложки, титульного листа и оглавления (Table des planches)."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/?curid=27558997",
+        "https://commons.wikimedia.org/?curid=27559230",
+        "https://www.martelmaidesauctions.com/"
+      ]
+    },
+    {
+      "albumId": "paris-dans-sa-splendeur-1861-1863",
+      "title": "Paris dans sa splendeur : monuments, vues, scènes historiques, descriptions et histoire",
+      "year": "1861–1863",
+      "authorsAndText": "Ведущие рисовальщики и литографы: Philippe Benoist (основной корпус архитектурных видов, в т. ч. по фотографиям и аэрофотоснимкам), Félix Benoist (рисунки и ксилографические виньетки), соавторы: Adolphe Bayot, Eugène Cicéri, Chapuy, Fichot, Jules David, Lalaisse; тексты: Prosper Mérimée, Eugène Viollet-le-Duc, Édouard Fournier, Louis Énault и др.",
+      "publisherImprint": "Paris : Henri Charpentier, 55 quai des Grands-Augustins / Nantes, 1861–1863 · шифр BnF: GR FOL-LK7-6467",
+      "bindingAndCoverDescription": "3 тома grand in-folio (490–500 × 350–360 мм). Издательский красный или коричневый полусафьян (demi-chagrin) с золотым гербом города Парижа на крышках и золотыми обрезами (tranches dorées).",
+      "digitizedTitlePagesAndFrontispieces": [
+        {
+          "label": "Première planche et page de titre — «Pavillon du Louvre — Place Napoléon III» (Pavillon Denon, BnF Collection De Vinck n° 16.355 / ark:/12148/btv1b53024785d)",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%22Pavillon_du_Louvre_-_Place_Napol%C3%A9on_III%22._Le_pavillon_Denon,_Premi%C3%A8re_pl._et_page_de_titre_de_l%27album_Paris_dans_sa_splendeur_(voir_le_n%C2%B0_De_Vinck_16.355)_-_estampe_-_btv1b53024785d.jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%22Pavillon_du_Louvre_-_Place_Napol%C3%A9on_III%22._Le_pavillon_Denon%2C_Premi%C3%A8re_pl._et_page_de_titre_de_l%27album_Paris_dans_sa_splendeur_%28voir_le_n%C2%B0_De_Vinck_16.355%29_-_estampe_-_btv1b53024785d.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ],
+      "structureAndCollation": {
+        "totalParts": 3,
+        "canonicalPlateCount": "100 внетекстовых литографий (включая складной цветной план Парижа и серию «Histoire de Paris») + ксилографические заставки в тексте",
+        "volumesStructure": [
+          "Tome I (1re partie) : Description de Paris — Лувр (открывается пл. 1 Pavillon Denon), Тюильри, дворцы, соборы и ключевые площади (ок. 35 планш).",
+          "Tome II (2e partie) : Описание Парижа (продолжение) — церкви (Saint-Sulpice, Sainte-Clotilde), парки (Parc Monceau пл. 51), Военная школа, мосты и бульвары (ок. 37 планш).",
+          "Tome III (2e partie fin) : Histoire de Paris et environs — исторические сцены (Grand Carrousel 1662, Prise de la Bastille 1789, Mgr Affre 1848), окрестности (Basilique Saint-Denis), складной цветной план Парижа (~28 планш, подтверждено лотом Millon № 392)."
+        ],
+        "fullDigitizedLibraryAccess": [
+          {
+            "institution": "HathiTrust / University Digital Archive (3 volumes)",
+            "url": "https://onlinebooks.library.upenn.edu/webbin/book/lookupid?key=olbp98888"
+          },
+          {
+            "institution": "BnF Catalogue Général (GR FOL-LK7-6467)",
+            "url": "https://catalogue.bnf.fr/"
+          },
+          {
+            "institution": "Wikimedia Commons Category:Paris_dans_sa_splendeur (22 файла)",
+            "url": "https://commons.wikimedia.org/wiki/Category:Paris_dans_sa_splendeur"
+          }
+        ]
+      },
+      "editionVariants": [
+        "Выпуск 1861 (обычно датируется по титульному листу 1861, завершён в 1863 по выпускам-livraisons) — стандартные двухтоновые литографии (deux teintes).",
+        "Люксовые экземпляры с полной ручной раскраской всех 100 планш гуашью и акварелью (Sotheby’s / издательский красный полусафьян с гербом Парижа).",
+        "Разрозненные тома (например, отдельный Том III с 28 планшами и планом — лот Millon № 392) и перевыпуски отдельных листов в Париже и за рубежом."
+      ],
+      "gapAnalysisVsClaude1963": {
+        "capturedVerifiedPlatesAcrossCatalogs": 28,
+        "canonicalTotalPlates": 100,
+        "missingPlatesEstimate": "Около 72 из 100 планш ещё не оцифрованы поштучно в открытом CC0-доступе Musée Carnavalet/Commons (требуется постраничная сверка оглавления Table des planches по 3-томнику HathiTrust olbp98888 и разделение авторства между Филиппом Бенуа и соавторами: Chapuy, Fichot, Jules David, Cicéri)."
+      },
+      "sources": [
+        "https://onlinebooks.library.upenn.edu/webbin/book/lookupid?key=olbp98888",
+        "https://commons.wikimedia.org/?curid=160915185",
+        "https://commons.wikimedia.org/wiki/Category:Paris_dans_sa_splendeur"
+      ]
+    },
+    {
+      "albumId": "rome-dans-sa-grandeur-1870",
+      "title": "Rome dans sa grandeur : vues, monuments anciens et modernes, description, histoire, institutions",
+      "year": "1870",
+      "authorsAndText": "Рисунки с натуры и литографии: Philippe Benoist и Félix Benoist; текст: Franz de Champagny и др.",
+      "publisherImprint": "Paris / Nantes : Henri Charpentier, 1870",
+      "bindingAndCoverDescription": "3 тома grand in-folio (484 × 335 мм по каталогу Christie’s). Известны роскошные экземпляры в красном шагрене с золотым гербом папы Пия IX (подтверждено каталогом Tajan, 05.12.2023).",
+      "digitizedTitlePagesAndFrontispieces": [],
+      "structureAndCollation": {
+        "totalParts": 3,
+        "canonicalPlateCount": "100 тонированных литографий (встречаются экземпляры 99–100 пл.) + планы Рима",
+        "volumesStructure": [
+          "Tome I : Rome antique",
+          "Tome II : Rome chrétienne",
+          "Tome III : Rome moderne"
+        ]
+      },
+      "editionVariants": [
+        "Тонированные литографии (tinted lithographs, 1870).",
+        "Экземпляры с ручной раскраской и папским гербовым переплётом (Pius IX)."
+      ],
+      "gapAnalysisVsClaude1963": {
+        "presentInClaude1963": 0,
+        "capturedInStage1": 2,
+        "canonicalTotalPlates": 100,
+        "missingPlatesEstimate": "98 из 100 планш отсутствуют в открытом оцифрованном фонде (в Этапе 1 найдены только Porto di Ripetta `cm-74637563` и Campo Vaccino `cm-74612361`). Высочайший приоритет для поиска полных томов на Gallica / Internet Archive / Biblioteca Nazionale Centrale."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/?curid=74637563",
+        "https://www.christies.com/",
+        "https://www.tajan.com/"
+      ]
+    },
+    {
+      "albumId": "la-bretagne-contemporaine-1865",
+      "title": "La Bretagne contemporaine : sites pittoresques, monuments, costumes, scènes de mœurs des cinq départements",
+      "year": "1865 (выпуски 1863–1867)",
+      "authorsAndText": "Рисунки с натуры: Félix Benoist; костюмы: Hippolyte Lalaisse; литографы: E. Cicéri, Sabatier, Ph. Benoist, Bayot; тексты: Arthur de La Borderie, Aurélien de Courson, Théodore Hersart de La Villemarqué",
+      "publisherImprint": "Nantes / Paris : Henri Charpentier, 1865",
+      "bindingAndCoverDescription": "3 или 5 томов in-folio (ок. 480 × 330 мм), переплёт demi-chagrin по 5 департаментам.",
+      "digitizedTitlePagesAndFrontispieces": [],
+      "structureAndCollation": {
+        "totalParts": 5,
+        "canonicalPlateCount": "164–165 литографированных планш + 5 департаментских фронтисписов и карт",
+        "volumesStructure": [
+          "1. Loire-Inférieure",
+          "2. Morbihan",
+          "3. Finistère",
+          "4. Côtes-du-Nord",
+          "5. Ille-et-Vilaine"
+        ]
+      },
+      "editionVariants": [
+        "Сброшюрованные выпуски (livraisons, 1863–1867) и переплетённые комплекты в 3 или 5 томах.",
+        "Тонированные виды + раскрашенные листы народных костюмов работы Ипполита Лалесса."
+      ],
+      "gapAnalysisVsClaude1963": {
+        "capturedOnCommonsCategory": 46,
+        "canonicalTotalPlates": 165,
+        "missingPlatesEstimate": "Около 119 планш отсутствуют в открытом фонде; критически важно отделять листы костюмов Lalaisse и чистые виды Cicéri от рисунков Félix Benoist."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/Category:La_Bretagne_contemporaine",
+        "https://gallica.bnf.fr/"
+      ]
+    },
+    {
+      "albumId": "la-normandie-illustree-1852-1855",
+      "title": "La Normandie illustrée : monuments, sites et costumes de la Seine-Inférieure, de l’Eure, du Calvados, de l’Orne et de la Manche",
+      "year": "1852–1855",
+      "authorsAndText": "Рисунки с натуры: Félix Benoist; костюмы: Hippolyte Lalaisse; редакция: André Pottier, Raymond Bordeaux, Amélie Bosquet, Georges Mancel",
+      "publisherImprint": "Nantes : Charpentier père, fils et Cie, 1852–1855",
+      "bindingAndCoverDescription": "2 тома grand in-folio (480–490 × 330 мм), полусафьян или издательский коленкор.",
+      "digitizedTitlePagesAndFrontispieces": [],
+      "structureAndCollation": {
+        "totalParts": 5,
+        "canonicalPlateCount": "Ок. 150–155 тонированных и раскрашенных литографий по 5 департаментам Нормандии",
+        "volumesStructure": [
+          "Tome I : Seine-Inférieure, Eure",
+          "Tome II : Calvados, Orne, Manche"
+        ]
+      },
+      "editionVariants": [
+        "Первое издание Charpentier père, fils et Cie (1852–1855); позднее часть камней переиспользовалась Шарпантье в «Album de l’Île de Jersey» (1870)."
+      ],
+      "gapAnalysisVsClaude1963": {
+        "canonicalTotalPlates": 150,
+        "missingPlatesEstimate": "Свыше 130 планш ещё не извлечены поштучно в открытом CC0-доступе; требуется индексация региональных выпусков на BnF Gallica."
+      },
+      "sources": [
+        "https://catalogue.bnf.fr/",
+        "https://gallica.bnf.fr/"
+      ]
+    },
+    {
+      "albumId": "nantes-et-la-loire-inferieure-1850",
+      "title": "Nantes et la Loire-Inférieure : monuments anciens & modernes, sites & costumes pittoresques",
+      "year": "1850",
+      "authorsAndText": "Рисунки с натуры: Félix Benoist; костюмы: Hippolyte Lalaisse; литографы: Ph. Benoist, E. Cicéri, Sabatier, Bayot, Bichebois",
+      "publisherImprint": "Nantes : Henri Charpentier, 1850",
+      "bindingAndCoverDescription": "2 части в 1 или 2 томах grand in-folio (480–490 × 330 мм), издательский полусафьян.",
+      "digitizedTitlePagesAndFrontispieces": [],
+      "structureAndCollation": {
+        "totalParts": 2,
+        "canonicalPlateCount": "Варианты комплектации в разных экземплярах: 64, 71 или 74 литографии (включая 10–11 цветных планш костюмов — 74 планши подтверждены лотом Ivoire Nantes № 71 от 18.02.2025)"
+      },
+      "editionVariants": [
+        "Вариативность числа планш (64–74) объясняется включением/отсутствием дополнительных листов костюмов, карты и фронтисписов при переплёте выпусков (livraisons)."
+      ],
+      "gapAnalysisVsClaude1963": {
+        "canonicalTotalPlates": 74,
+        "missingPlatesEstimate": "Более 60 планш требуют извлечения из библиотечных оцифровок (Музей истории Нанта / Gallica)."
+      },
+      "sources": [
+        "https://www.ivoire-nantes.com/",
+        "https://commons.wikimedia.org/?curid=25044320"
+      ]
+    }
+  ]
+}

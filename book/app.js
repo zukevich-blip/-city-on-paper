@@ -406,7 +406,7 @@
     $app.innerHTML = `<div class="page-enter plate">
       <section class="chead"><p class="eyebrow">${synth ? `Работа Бенуа ${i + 1} из ${synth._n}` : `Лист ${i + 1} из ${D.sheets.length}`} · ${esc(sh.holder)}</p><h1>${esc(title)}</h1></section>
       ${window.CoPBook.sheetViewer(sh)}
-      <div id="lsvLabel"></div>
+      <div id="lsvLabel"></div><div id="sheetRelated" class="lsv-related"></div>
       ${window.CoPBook.sheetSteps(sh.id, step)}
       <div class="sp" id="sp-list" role="tabpanel" aria-labelledby="st-list">
       <h2>Кто сделал лист</h2><ul class="facts-list">${who}</ul>
@@ -424,6 +424,7 @@ ${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История ме
       if (!label.isConnected) return; // the visitor has already left this sheet
       label.innerHTML = window.CoPBook.sheetLabel(sh, M[fid], window.CoPBook.mineToggle ? window.CoPBook.mineToggle(fid) : "");
       if (window.CoPBook.mineWire) window.CoPBook.mineWire();
+      if (window.CoPBook.sheetRelated) window.CoPBook.sheetRelated(document.getElementById("sheetRelated"), fid);
     });
     window.CoPBook.sheetSpineWire(sh.id, step);
     mountPlace(D.sp[sh.id]); wireAngles(D.sp[sh.id]);
