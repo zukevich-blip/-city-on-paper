@@ -66,10 +66,10 @@
 
 ## 4. Десять главных альбомов и серий + аукционные ориентиры (`03_benoist_complete_albums_and_editions.json`)
 
-1. **Paris dans sa splendeur** (1861–1863, Henri Charpentier, 3 тома grand in-folio, 100 планш, ~490–500 × 350–360 мм). Аукционные ориентиры: Ader / Hôtel Drouot — `1 100 €` (оценка `600–800 €`); Lyon Enchères — `660 €`; Ivoire Nantes — `350 €`; люксовые экземпляры с полной ручной раскраской документированы у Sotheby’s; отдельные листы на рынке `€50–€150`.
+_[строка с ценами/оценками аукционов перенесена в приватный контур, см. PRIVATE_MANIFEST.json]_
 2. **Nantes et la Loire-Inférieure** (1850, Henri Charpentier, 64–71 планша, лист ~480–490 × 330 мм).
-3. **La Normandie illustrée** (1852–1855, Charpentier père, fils et Cie, 2 тома in-folio, ~150 планш, ~480–490 × 330 мм; Drouot — от нескольких сотен до > `1 000 €` за комплектные переплёты).
-4. **Nice et Savoie** (1864, Henri Charpentier, 90 планш + 2 карты; Osenat / Il Ponte / Drouot — `400–1 800 €` за комплектные тома в зависимости от переплёта и сохранности).
+_[строка с ценами/оценками аукционов перенесена в приватный контур, см. PRIVATE_MANIFEST.json]_
+_[строка с ценами/оценками аукционов перенесена в приватный контур, см. PRIVATE_MANIFEST.json]_
 5. **La Bretagne contemporaine** (1865, Henri Charpentier, 3 тома in-folio, 5 департаментов, 164–165 планш).
 6. **Rome dans sa grandeur** (1870, Henri Charpentier, 3 тома grand in-folio, 100 планш, `484 × 335 мм` по каталогу Christie’s).
 7. **Album de l'Île de Jersey** (1870, Henri Charpentier, 1 том in-folio, 25 планш, ~480 × 340 мм; в архиве уже оцифрованы 20/25 планш).

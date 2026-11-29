@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "policy": "docs/release/PRIVATE_RESEARCH.md",
+ "private_root": "data/private/gemini-collector/ (gitignored)",
+ "private_files": [
+  {
+   "path": "stage1/01_BENOIST_GRAND_COLLECTOR_STAGE1_REPORT.original.md",
+   "sha256": "b791a63cfa6b8c5392e644675ff4a177dd0a233b317b3f7c89f9420f918d6aab",
+   "bytes": 13783,
+   "reason": "untouched report incl. auction price lines"
+  },
+  {
+   "path": "stage1/data/01_flagship_catalogue_raisonne_stage1.original.json",
+   "sha256": "1dc2ac4acff80cb5709bad6442d9b90d68e8b84a394cfec495779557be602f63",
+   "bytes": 407971,
+   "reason": "untouched Stage 1 catalogue including auction/antiquarian record text"
+  },
+  {
+   "path": "stage2/01_BENOIST_DEEP_ATLAS_STAGE2_REPORT.original.md",
+   "sha256": "e967360b22e7ef263f5718a5df9b485c70ab4b522662173bbf5ed4f4979d61d6",
+   "bytes": 11325,
+   "reason": "untouched report incl. auction price lines"
+  },
+  {
+   "path": "stage2/data/02_historical_geometry_perspective_atlas.json",
+   "sha256": "7993217de24070002d972512c135f5bd0d41fbf79f84f7aaca5fcda124313644",
+   "bytes": 35729,
+   "reason": "computed coordinates/azimuths/focal estimates flagged isEstablishedFact=false; owner rule: no computed coordinates as facts"
+  },
+  {
+   "path": "stage2/data/03_collector_market_verified_records.json",
+   "sha256": "9440d709ed2f7fe7221660850931bb740b5e298c40c5a79222e7099399a4447b",
+   "bytes": 20050,
+   "reason": "auction/dealer price records (hammer prices, estimates, lots) quoted from third-party sale pages; owner rule: no unverified prices as facts"
+  }
+ ],
+ "redacted_public_file": {
+  "path": "stage1/data/01_flagship_catalogue_raisonne_stage1.json",
+  "removed_field": "auctionAndAntiquarianRecords",
+  "records_cleared": 7,
+  "original_sha256": "1dc2ac4acff80cb5709bad6442d9b90d68e8b84a394cfec495779557be602f63",
+  "public_sha256": "e01c26fd9dc9c1ade5b409f2da4d286190a7a700a06cf1e28fc15286569d4a88",
+  "original_private_copy": "stage1/data/01_flagship_catalogue_raisonne_stage1.original.json"
+ },
+ "redacted_reports": [
+  {
+   "path": "stage1/01_BENOIST_GRAND_COLLECTOR_STAGE1_REPORT.md",
+   "lines_replaced": 3,
+   "original_sha256": "b791a63cfa6b8c5392e644675ff4a177dd0a233b317b3f7c89f9420f918d6aab",
+   "public_sha256": "d23f0f9e0f8b7079aff35fe112a795a0b34d7e087ea0af74f35f0441821bf3c6",
+   "original_private_copy": "stage1/01_BENOIST_GRAND_COLLECTOR_STAGE1_REPORT.original.md"
+  },
+  {
+   "path": "stage2/01_BENOIST_DEEP_ATLAS_STAGE2_REPORT.md",
+   "lines_replaced": 2,
+   "original_sha256": "e967360b22e7ef263f5718a5df9b485c70ab4b522662173bbf5ed4f4979d61d6",
+   "public_sha256": "696450d945d47c74ee7fdfa3c5b651cd50b4bf90ecae4fa14db7185dc8537bdd",
+   "original_private_copy": "stage2/01_BENOIST_DEEP_ATLAS_STAGE2_REPORT.original.md"
+  }
+ ]
+}

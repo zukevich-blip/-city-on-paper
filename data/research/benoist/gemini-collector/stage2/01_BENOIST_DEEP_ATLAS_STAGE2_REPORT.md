@@ -41,8 +41,8 @@
 
 | Категория | Кол-во | Примеры верифицированных записей |
 | --- | ---: | --- |
-| **`realized_auction_sale`** (Цена продажи / *adjugé*) | **11** | Ader/Drouot *Paris dans sa splendeur* **1 100 €** (оценка 600–800 €); Lyon Enchères Lot 219 **660 €** (оценка 250–300 €); Drouot Estimations **553 €**; Ivoire Nantes **350 €** и **250 €**; Millon Lot 392 (только Том 3, 28 пл.) **70 €**; De Baecque *Rome* группа листов **3 150 USD**; Ivoire Nantes 27.06.2023 *Rome* **300 €**; Ivoire Nantes 18.02.2025 Lot 71 *Nantes* (74 пл.) **160 €**; Ivoire Nantes 18.11.2025 Lot 266 **70 €**; Martel Maides 17.10.2019 *Jersey* (13 раскр. листов) **£380 GBP** |
-| **`auction_estimate_only`** (Оценка аукциона / каталожная фиксация без результата) | **5** | Howard Price Fine Art Lot 880 *Place Royale* (оценка **$100–$150 USD**); Il Ponte *Nice et Savoie* (оценка **400–500 €**); Tajan 05.12.2023 *Rome* (герб Пия IX); Bassenge/Viscontea (группы **400–600 €**); Sotheby’s люксовый раскрашенный *Paris* |
+_[строка с ценами/оценками аукционов перенесена в приватный контур, см. PRIVATE_MANIFEST.json]_
+_[строка с ценами/оценками аукционов перенесена в приватный контур, см. PRIVATE_MANIFEST.json]_
 | **`retail_asking_price`** (Предложение антиквара — НЕ продажа) | **1** | Librairie Abraxas-libris / AbeBooks — *Saint-Malo* Ф. Бенуа (`27.3 × 18.7 см` на листе `31.5 × 24.0 см`, *très bon état*) |
 
 ---

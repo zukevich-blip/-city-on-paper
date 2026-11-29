@@ -12,6 +12,8 @@ const viewports = [
 const { pairs: PAIRS, journey: JOURNEY } = require("../../poc/compare/pairs/index.json");
 const origin = new URL(base).origin;
 const results = [];
+// deterministic readiness: the page sets body[data-pair-ready=<id>] once JSON, both images and layout are done
+const pairReady = (page, id) => page.waitForFunction((id) => document.body.dataset.pairReady === id, id);
 const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail }); console.log(`${ok ? "PASS" : "FAIL"} ${name} ${detail}`); };
 const shot = (page, file, opts = {}) => page.screenshot({ path: `${outDir}/${file}`, type: "jpeg", quality: 65, scale: "css", ...opts });
 
@@ -30,10 +32,8 @@ async function viewerChecks(browser, vp) {
   const w = watch(page);
   for (const id of PAIRS) {
     await page.goto(`${base}?split=55#${id}`, { waitUntil: "networkidle" });
-    await page.waitForFunction((id) => document.getElementById("pairSel").value === id &&
-      document.getElementById("histImg").complete && document.getElementById("photoLayer").style.transform !== "" &&
-      document.getElementById("credits").textContent.length > 50, id);
-    await page.waitForTimeout(150);
+    await pairReady(page, id);
+    await page.waitForFunction(() => document.getElementById("credits").textContent.length > 50);
     const pair = await page.evaluate(async (id) => (await (await fetch(`pairs/${id}.json`)).json()), id);
     const conf = pair.alignment.confidence;
     if (conf === "viewpoint_mismatch") {
@@ -98,7 +98,7 @@ async function viewerChecks(browser, vp) {
 
   // The new museum curtain must remain legible and truthful across aspect ratios.
   await page.goto(`${base}?view=originals#rome-pantheon-vasi`, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => document.querySelector("#photoLayer")?.style.transform !== "");
+  await pairReady(page, "rome-pantheon-vasi");
   const visual = await page.evaluate(() => {
     const h = document.querySelector("#histImg"), p = document.querySelector("#photoImg");
     const stage = document.querySelector("#stage"), caption = document.querySelector("#splitReadout");
@@ -176,7 +176,7 @@ async function viewerChecks(browser, vp) {
 
   // interactions on the real Madeleine pair (verdict low: local fit, opens unaligned)
   await page.goto(`${base}#madeleine-ph-benoist`, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => document.getElementById("photoLayer").style.transform !== "");
+  await pairReady(page, "madeleine-ph-benoist");
   await page.focus("#handle"); await page.keyboard.press("Home");
   check(`${vp.name}: keyboard Home moves slider to 0`, (await page.getAttribute("#handle", "aria-valuenow")) === "0");
   await page.keyboard.press("ArrowRight");
@@ -448,9 +448,36 @@ async function journeyChecks(browser, vp) {
   await page.close();
 }
 
+
+// QA_NET=slow4g|fast3g|slow3g emulates a slow link through CDP (latency + throughput) for every page,
+// and stretches default timeouts accordingly, so the suite can be run against live https or a throttled local build.
+const NET = {
+  slow4g: { latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 },
+  fast3g: { latency: 300, downloadThroughput: 1.4 * 1024 * 1024 / 8, uploadThroughput: 675 * 1024 / 8 },
+  slow3g: { latency: 400, downloadThroughput: 400 * 1024 / 8, uploadThroughput: 400 * 1024 / 8 },
+};
+function installNetworkProfile(browser) {
+  const prof = NET[process.env.QA_NET || ""];
+  const timeout = Number(process.env.QA_TIMEOUT || (prof ? 120000 : 0));
+  if (!prof && !timeout) return;
+  const origNew = browser.newContext.bind(browser);
+  const apply = async (ctx) => {
+    if (timeout) ctx.setDefaultTimeout(timeout);
+    if (!prof) return;
+    ctx.on("page", async (p) => {
+      try { const c = await ctx.newCDPSession(p); await c.send("Network.enable");
+        await c.send("Network.emulateNetworkConditions", { offline: false, ...prof }); } catch (e) { console.log("net profile failed", e.message); }
+    });
+  };
+  browser.newContext = async (o) => { const c = await origNew(o); await apply(c); return c; };
+  browser.newPage = async (o) => { const c = await browser.newContext(o); return c.newPage(); };
+  console.log(`network profile: ${process.env.QA_NET || "none"}, default timeout ${timeout || "playwright default"} ms`);
+}
+
 (async () => {
   for (const f of fs.readdirSync(outDir)) if (f.endsWith(".jpg")) fs.unlinkSync(`${outDir}/${f}`);
   const browser = await chromium.launch();
+  installNetworkProfile(browser);
   for (const vp of viewports) await viewerChecks(browser, vp);
   await robustnessChecks(browser);
   for (const vp of viewports.filter(v => v.name === "iphone-390" || v.name === "desktop-1440")) {
