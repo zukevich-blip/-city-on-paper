@@ -153,7 +153,7 @@ const SHEETS = SHEET_LIST.length;
     check(`${v.name}: «Весь лист» returns to the whole sheet`, Math.abs((await page.evaluate(() => window.__osd.viewport.getZoom())) - z0) < 0.05 * z0 + 0.01);
     check(`${v.name}: place map offers Google Maps, Street View and Earth links without leaving the book`, (await page.locator('.mapext a[href*="google.com/maps"]').count()) === 2 && (await page.locator('.mapext a[href*="earth.google.com"]').count()) === 1);
     await page.locator(".layers > summary").click();
-    await page.waitForFunction(() => /контур/.test(document.getElementById("layNote").textContent), null, { timeout: 10000 });
+    await page.waitForFunction(() => /[1-9]\d* контур/.test(document.getElementById("layNote").textContent), null, { timeout: 30000 }); // wait for the data, not for the «Загружаю контуры…» text
     await page.locator("#yearRange").fill("1700");
     const n1700 = await page.locator("#layNote").innerText();
     await page.locator("#yearRange").fill("1843");

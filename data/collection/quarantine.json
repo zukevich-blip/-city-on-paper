@@ -1,0 +1,798 @@
+[
+ {
+  "record": {
+   "source_url": "https://apicollections.parismusees.paris.fr/iiif/320274915/manifest",
+   "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+   "holder": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+   "accession": "node 320274915",
+   "record_url": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/paris-dans-sa-grandeur-histoire-distribuition-des-aigles-au-champ-de-mars-5",
+   "gemini_id": "parismusees-320274915",
+   "tier": "flagship_primary_museum",
+   "fund_id": "bs-parismusees-320274915",
+   "dimension_basis": "work",
+   "height_mm": 103.0,
+   "width_mm": 260.0,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "aspect_mismatch_with_our_image_0.60"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://www.metmuseum.org/art/collection/search/345889",
+   "source_name": "The Metropolitan Museum of Art (New York)",
+   "holder": "The Metropolitan Museum of Art (New York)",
+   "accession": "50.576.1",
+   "record_url": "https://www.metmuseum.org/art/collection/search/345889",
+   "gemini_id": "met-345889",
+   "tier": "flagship_primary_museum",
+   "title": "Nouvelles Vues de Paris",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist",
+   "rights": "Met Collection Record (image not yet digitized)",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "no_open_licence_marker"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://www.metmuseum.org/art/collection/search/656125",
+   "source_name": "The Metropolitan Museum of Art (New York)",
+   "holder": "The Metropolitan Museum of Art (New York)",
+   "accession": "24.63.955",
+   "record_url": "https://www.metmuseum.org/art/collection/search/656125",
+   "gemini_id": "met-656125",
+   "tier": "flagship_primary_museum",
+   "title": "Souvenir de Fontainebleau, Cour des Adieux, autre-fois cour du cheval blanc (Souvenir of Fontainebleau: Court of Farewells, or, Court of the White Horse)",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist",
+   "rights": "Met Collection Record (image not yet digitized)",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "no_open_licence_marker"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://api.vam.ac.uk/v2/museumobject/O1724133",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "RPS.379-2022",
+   "record_url": "https://collections.vam.ac.uk/item/O1724133",
+   "gemini_id": "va-O1724133",
+   "tier": "flagship_primary_museum",
+   "fund_id": "bx-va-O1724133",
+   "inscription": "Printed on recto: 'Exposition Universelle 1878'.",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://api.vam.ac.uk/v2/museumobject/O1724641",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "RPS.380-2022",
+   "record_url": "https://collections.vam.ac.uk/item/O1724641",
+   "gemini_id": "va-O1724641",
+   "tier": "flagship_primary_museum",
+   "fund_id": "bx-va-O1724641",
+   "inscription": "Printed on recto: 'Exposition Universelle 1878. La Galerie Italienne'.",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://collections.vam.ac.uk/item/O743306",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "E.3941-1932",
+   "record_url": "https://collections.vam.ac.uk/item/O743306",
+   "gemini_id": "va-O743306",
+   "tier": "catalogue_raisonne_undigitized_record",
+   "title": "Print after Philippe Benoist, 1 of 9 views of Naples, from a series lithographed by Bachelier, J. Jacottet and P. Benoist, lithograph, France, 19th century",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Benoist, Philippe (artist)",
+   "rights": "V&A Open Access / Non-commercial scholarly research",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://collections.vam.ac.uk/item/O743307",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "E.3940-1932",
+   "record_url": "https://collections.vam.ac.uk/item/O743307",
+   "gemini_id": "va-O743307",
+   "tier": "catalogue_raisonne_undigitized_record",
+   "title": "Print after Philippe Benoist, 1 of 9 views of Naples, from a series lithographed by Bachelier, J. Jacottet and P. Benoist, lithograph, France, 19th century",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Benoist, Philippe (artist)",
+   "rights": "V&A Open Access / Non-commercial scholarly research",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://collections.vam.ac.uk/item/O743308",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "E.3939-1932",
+   "record_url": "https://collections.vam.ac.uk/item/O743308",
+   "gemini_id": "va-O743308",
+   "tier": "catalogue_raisonne_undigitized_record",
+   "title": "Print after Philippe Benoist, 1 of 9 views of Naples, from a series lithographed by Bachelier, J. Jacottet and P. Benoist, lithograph, France, 19th century",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Benoist, Philippe (artist)",
+   "rights": "V&A Open Access / Non-commercial scholarly research",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://collections.vam.ac.uk/item/O743309",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "E.3938-1932",
+   "record_url": "https://collections.vam.ac.uk/item/O743309",
+   "gemini_id": "va-O743309",
+   "tier": "catalogue_raisonne_undigitized_record",
+   "title": "Print after Philippe Benoist, 1 of 9 views of Naples, from a series lithographed by Bachelier, J. Jacottet and P. Benoist, lithograph, France, 19th century",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Benoist, Philippe (artist)",
+   "rights": "V&A Open Access / Non-commercial scholarly research",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://collections.vam.ac.uk/item/O743310",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "E.3937-1932",
+   "record_url": "https://collections.vam.ac.uk/item/O743310",
+   "gemini_id": "va-O743310",
+   "tier": "catalogue_raisonne_undigitized_record",
+   "title": "Print after Philippe Benoist, 1 of 9 views of Naples, from a series lithographed by Bachelier, J. Jacottet and P. Benoist, lithograph, France, 19th century",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Benoist, Philippe (artist)",
+   "rights": "V&A Open Access / Non-commercial scholarly research",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://collections.vam.ac.uk/item/O743311",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "E.3936-1932",
+   "record_url": "https://collections.vam.ac.uk/item/O743311",
+   "gemini_id": "va-O743311",
+   "tier": "catalogue_raisonne_undigitized_record",
+   "title": "Print after Philippe Benoist, 1 of 9 views of Naples, from a series lithographed by Bachelier, J. Jacottet and P. Benoist, lithograph, France, 19th century",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Benoist, Philippe (artist)",
+   "rights": "V&A Open Access / Non-commercial scholarly research",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://collections.vam.ac.uk/item/O743312",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "E.3935-1932",
+   "record_url": "https://collections.vam.ac.uk/item/O743312",
+   "gemini_id": "va-O743312",
+   "tier": "catalogue_raisonne_undigitized_record",
+   "title": "Print after Philippe Benoist, 1 of 9 views of Naples, from a series lithographed by Bachelier, J. Jacottet and P. Benoist, lithograph, France, 19th century",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Benoist, Philippe (artist)",
+   "rights": "V&A Open Access / Non-commercial scholarly research",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://collections.vam.ac.uk/item/O743313",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "E.3934-1932",
+   "record_url": "https://collections.vam.ac.uk/item/O743313",
+   "gemini_id": "va-O743313",
+   "tier": "catalogue_raisonne_undigitized_record",
+   "title": "Print after Philippe Benoist, 1 of 9 views of Naples, from a series lithographed by Bachelier, J. Jacottet and P. Benoist, lithograph, France, 19th century",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Benoist, Philippe (artist)",
+   "rights": "V&A Open Access / Non-commercial scholarly research",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://collections.vam.ac.uk/item/O743314",
+   "source_name": "Victoria and Albert Museum (London)",
+   "holder": "Victoria and Albert Museum (London)",
+   "accession": "E.3933-1932",
+   "record_url": "https://collections.vam.ac.uk/item/O743314",
+   "gemini_id": "va-O743314",
+   "tier": "catalogue_raisonne_undigitized_record",
+   "title": "Print after Philippe Benoist, 1 of 9 views of Naples, from a series lithographed by Bachelier, J. Jacottet and P. Benoist, lithograph, France, 19th century",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Benoist, Philippe (artist)",
+   "rights": "V&A Open Access / Non-commercial scholarly research",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris._La_Madeleine_-_Ph._Benoist_del._;_Imp._Lemercier,_Paris._LCCN2016652452.jpg",
+   "source_name": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "holder": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "accession": "LCCN2016652452",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris._La_Madeleine_-_Ph._Benoist_del._;_Imp._Lemercier,_Paris._LCCN2016652452.jpg",
+   "gemini_id": "cm-66386036",
+   "tier": "flagship_primary_museum",
+   "title": "Paris. La Madeleine - Ph. Benoist del. ; Imp. Lemercier, Paris. LCCN2016652452",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist; Adolphe Bayot; Louis-Julien Jacottet; Imprimerie Lemercier; Gihaut Frères",
+   "rights": "Public domain",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:cv-66386036"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris._Jardin_du_Palais_Royal_-_Ph._Benoist_del._;_Imp._Lemercier,_R_de_Seine_57,_Paris._LCCN2016652451.jpg",
+   "source_name": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "holder": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "accession": "LCCN2016652451",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris._Jardin_du_Palais_Royal_-_Ph._Benoist_del._;_Imp._Lemercier,_R_de_Seine_57,_Paris._LCCN2016652451.jpg",
+   "gemini_id": "cm-66386025",
+   "tier": "flagship_primary_museum",
+   "title": "Paris. Jardin du Palais Royal - Ph. Benoist del. ; Imp. Lemercier, R de Seine 57, Paris. LCCN2016652451",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist; Adolphe Bayot; Louis-Julien Jacottet; Imprimerie Lemercier; Gihaut Frères",
+   "rights": "Public domain",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:cv-66386025"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Vue_officielle_a_vol_d%27oiseau_de_l%27exposition_universelle_de_1867_-_Eug._Cic%C3%A9ri_et_Ph._Benoist_del_%26_lith._;_imp._Lemercier_%26_Cie.,_Paris._LCCN00652015.jpg",
+   "source_name": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "holder": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "accession": "LCCN00652015",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Vue_officielle_a_vol_d%27oiseau_de_l%27exposition_universelle_de_1867_-_Eug._Cic%C3%A9ri_et_Ph._Benoist_del_%26_lith._;_imp._Lemercier_%26_Cie.,_Paris._LCCN00652015.jpg",
+   "gemini_id": "cm-66121776",
+   "tier": "flagship_primary_museum",
+   "title": "Vue officielle a vol d'oiseau de l'exposition universelle de 1867 - Eug. Cicéri et Ph. Benoist del & lith. ; imp. Lemercier & Cie., Paris. LCCN00652015",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist; Eugène Cicéri; Imprimerie Lemercier",
+   "rights": "Public domain",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:gm-v3-66121776"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Ecole_Militaire_Fa%C3%A7ade_sur_la_Place_de_Fontenoy,_G.25178.jpg",
+   "source_name": "Musée Carnavalet / Paris Musées (via Commons)",
+   "holder": "Musée Carnavalet / Paris Musées (via Commons)",
+   "accession": "G.25178",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Ecole_Militaire_Fa%C3%A7ade_sur_la_Place_de_Fontenoy,_G.25178.jpg",
+   "gemini_id": "cm-139972191",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-139972191",
+   "publisher": "Henri Charpentier (Nantes / Paris)",
+   "printer": "Henri Charpentier (Nantes / Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Ecole_Militaire_Fa%C3%A7ade_sur_la_Place_de_Fontenoy,_G.25178.jpg",
+   "source_name": "Musée Carnavalet / Paris Musées (via Commons)",
+   "holder": "Musée Carnavalet / Paris Musées (via Commons)",
+   "accession": "G.25178",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Ecole_Militaire_Fa%C3%A7ade_sur_la_Place_de_Fontenoy,_G.25178.jpg",
+   "gemini_id": "cm-139972191",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-139972191",
+   "inscription": "Paris dans sa splendeur Ecole Militaire Façade sur la Place de Fontenoy, G.25178",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Eglise_St_Sulpice_et_fontaine_de_la_place_St_Sulpice,_G.38596.jpg",
+   "source_name": "Musée Carnavalet / Paris Musées (via Commons)",
+   "holder": "Musée Carnavalet / Paris Musées (via Commons)",
+   "accession": "G.38596",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Eglise_St_Sulpice_et_fontaine_de_la_place_St_Sulpice,_G.38596.jpg",
+   "gemini_id": "cm-130931436",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-130931436",
+   "publisher": "Henri Charpentier (Nantes / Paris)",
+   "printer": "Henri Charpentier (Nantes / Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Eglise_St_Sulpice_et_fontaine_de_la_place_St_Sulpice,_G.38596.jpg",
+   "source_name": "Musée Carnavalet / Paris Musées (via Commons)",
+   "holder": "Musée Carnavalet / Paris Musées (via Commons)",
+   "accession": "G.38596",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Eglise_St_Sulpice_et_fontaine_de_la_place_St_Sulpice,_G.38596.jpg",
+   "gemini_id": "cm-130931436",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-130931436",
+   "inscription": "Paris dans sa splendeur Eglise St Sulpice et fontaine de la place St Sulpice, G.38596",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._-_Histoire._Grand_carrousel_sous_Louis_XIV,_(5_et_6_juin_1662)_d%27apr%C3%A8s_une_gravure_de_cette,_G.43027.jpg",
+   "source_name": "Musée Carnavalet / Paris Musées (via Commons)",
+   "holder": "Musée Carnavalet / Paris Musées (via Commons)",
+   "accession": "G.43027",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._-_Histoire._Grand_carrousel_sous_Louis_XIV,_(5_et_6_juin_1662)_d%27apr%C3%A8s_une_gravure_de_cette,_G.43027.jpg",
+   "gemini_id": "cm-139972227",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-139972227",
+   "publisher": "Henri Charpentier (Nantes / Paris)",
+   "printer": "Henri Charpentier (Nantes / Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._-_Histoire._Grand_carrousel_sous_Louis_XIV,_(5_et_6_juin_1662)_d%27apr%C3%A8s_une_gravure_de_cette,_G.43027.jpg",
+   "source_name": "Musée Carnavalet / Paris Musées (via Commons)",
+   "holder": "Musée Carnavalet / Paris Musées (via Commons)",
+   "accession": "G.43027",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._-_Histoire._Grand_carrousel_sous_Louis_XIV,_(5_et_6_juin_1662)_d%27apr%C3%A8s_une_gravure_de_cette,_G.43027.jpg",
+   "gemini_id": "cm-139972227",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-139972227",
+   "inscription": "Paris dans sa splendeur. - Histoire. Grand carrousel sous Louis XIV, (5 et 6 juin 1662) d'après une gravure de cette, G.43027",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:%22Pavillon_du_Louvre_-_Place_Napol%C3%A9on_III%22._Le_pavillon_Denon,_Premi%C3%A8re_pl._et_page_de_titre_de_l%27album_Paris_dans_sa_splendeur_(voir_le_n%C2%B0_De_Vinck_16.355)_-_estampe_-_btv1b53024785d.jpg",
+   "source_name": "Bibliothèque nationale de France (Collection de Vinck, via Commons)",
+   "holder": "Bibliothèque nationale de France (Collection de Vinck, via Commons)",
+   "accession": "De Vinck 16",
+   "record_url": "https://commons.wikimedia.org/wiki/File:%22Pavillon_du_Louvre_-_Place_Napol%C3%A9on_III%22._Le_pavillon_Denon,_Premi%C3%A8re_pl._et_page_de_titre_de_l%27album_Paris_dans_sa_splendeur_(voir_le_n%C2%B0_De_Vinck_16.355)_-_estampe_-_btv1b53024785d.jpg",
+   "gemini_id": "cm-160915185",
+   "tier": "flagship_primary_museum",
+   "title": "\"Pavillon du Louvre - Place Napoléon III\". Le pavillon Denon, Première pl. et page de titre de l'album Paris dans sa splendeur (voir le n° De Vinck 16.355) : [estampe]",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Adolphe Bayot",
+   "rights": "Public domain",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:bx-wm-v3-160915185"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._Cour_du_Louvre._Paris_Mus%C3%A9es_20230618124507.jpg",
+   "source_name": "Musée Carnavalet / Paris Musées (via Commons)",
+   "holder": "Musée Carnavalet / Paris Musées (via Commons)",
+   "accession": "Commons-133246105",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._Cour_du_Louvre._Paris_Mus%C3%A9es_20230618124507.jpg",
+   "gemini_id": "cm-133246105",
+   "tier": "flagship_primary_museum",
+   "fund_id": "oa-wm-v3-133246105",
+   "publisher": "Henri Charpentier (Nantes / Paris)",
+   "printer": "Henri Charpentier (Nantes / Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._Cour_du_Louvre._Paris_Mus%C3%A9es_20230618124507.jpg",
+   "source_name": "Musée Carnavalet / Paris Musées (via Commons)",
+   "holder": "Musée Carnavalet / Paris Musées (via Commons)",
+   "accession": "Commons-133246105",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._Cour_du_Louvre._Paris_Mus%C3%A9es_20230618124507.jpg",
+   "gemini_id": "cm-133246105",
+   "tier": "flagship_primary_museum",
+   "fund_id": "oa-wm-v3-133246105",
+   "inscription": "Paris dans sa splendeur. Cour du Louvre. Paris Musées 20230618124507",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Zicht_op_Napels_vanaf_de_haven_van_Mergellina_Naples._Vue_g%C3%A9n%C3%A9rale_prise_de_Mergellina_Napoli._Veduta_generale_presa_da_Mergellina_(titel_op_object)_Monumenten_in_Itali%C3%AB_(serietitel)_L%27Italie_monumentale_et_artistique,_RP-P-1908-253.jpg",
+   "source_name": "Rijksmuseum, Amsterdam (via Commons)",
+   "holder": "Rijksmuseum, Amsterdam (via Commons)",
+   "accession": "RP-P-1908-253",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Zicht_op_Napels_vanaf_de_haven_van_Mergellina_Naples._Vue_g%C3%A9n%C3%A9rale_prise_de_Mergellina_Napoli._Veduta_generale_presa_da_Mergellina_(titel_op_object)_Monumenten_in_Itali%C3%AB_(serietitel)_L%27Italie_monumentale_et_artistique,_RP-P-1908-253.jpg",
+   "gemini_id": "cm-84985287",
+   "tier": "flagship_primary_museum",
+   "title": "Zicht op Napels vanaf de haven van Mergellina Naples. Vue générale prise de Mergellina Napoli. Veduta generale presa da Mergellina (titel op object) Monumenten in Italië (serietitel) L'Italie monumentale et artistique, RP-P-1908-253",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist; Imprimerie Lemercier",
+   "rights": "CC0",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:oa-wm-v3-84985287"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Zicht_op_de_Villa_Poggio_Reale_met_bomenlaan_in_Napels_Naples._Jardin_Royal_Napoli._Villa_Reale_(titel_op_object)_Monumenten_in_Itali%C3%AB_(serietitel)_L%27Italie_monumentale_et_artistique_(serietitel),_RP-P-1908-251.jpg",
+   "source_name": "Rijksmuseum, Amsterdam (via Commons)",
+   "holder": "Rijksmuseum, Amsterdam (via Commons)",
+   "accession": "RP-P-1908-251",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Zicht_op_de_Villa_Poggio_Reale_met_bomenlaan_in_Napels_Naples._Jardin_Royal_Napoli._Villa_Reale_(titel_op_object)_Monumenten_in_Itali%C3%AB_(serietitel)_L%27Italie_monumentale_et_artistique_(serietitel),_RP-P-1908-251.jpg",
+   "gemini_id": "cm-84985338",
+   "tier": "flagship_primary_museum",
+   "title": "Zicht op de Villa Poggio Reale met bomenlaan in Napels Naples. Jardin Royal Napoli. Villa Reale (titel op object) Monumenten in Italië (serietitel) L'Italie monumentale et artistique (serietitel), RP-P-1908-251",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist; Imprimerie Lemercier",
+   "rights": "CC0",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:oa-wm-v3-84985338"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_%C3%89glise_Saint-%C3%89tienne_te_Elbeuf_Eglise_St._Etienne_%C3%A0_Elbeuf_vue_Nord-Est_(titel_op_object),_RP-P-2015-26-1643.jpg",
+   "source_name": "Rijksmuseum, Amsterdam (via Commons)",
+   "holder": "Rijksmuseum, Amsterdam (via Commons)",
+   "accession": "RP-P-2015-26-1643",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_%C3%89glise_Saint-%C3%89tienne_te_Elbeuf_Eglise_St._Etienne_%C3%A0_Elbeuf_vue_Nord-Est_(titel_op_object),_RP-P-2015-26-1643.jpg",
+   "gemini_id": "cm-84956242",
+   "tier": "flagship_primary_museum",
+   "fund_id": "oa-wm-v3-84956242",
+   "publisher": null,
+   "printer": "Imprimerie Lemercier & Cie (Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_%C3%89glise_Saint-%C3%89tienne_te_Elbeuf_Eglise_St._Etienne_%C3%A0_Elbeuf_vue_Nord-Est_(titel_op_object),_RP-P-2015-26-1643.jpg",
+   "source_name": "Rijksmuseum, Amsterdam (via Commons)",
+   "holder": "Rijksmuseum, Amsterdam (via Commons)",
+   "accession": "RP-P-2015-26-1643",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_%C3%89glise_Saint-%C3%89tienne_te_Elbeuf_Eglise_St._Etienne_%C3%A0_Elbeuf_vue_Nord-Est_(titel_op_object),_RP-P-2015-26-1643.jpg",
+   "gemini_id": "cm-84956242",
+   "tier": "flagship_primary_museum",
+   "fund_id": "oa-wm-v3-84956242",
+   "inscription": "Gezicht op de Église Saint-Étienne te Elbeuf Eglise St. Etienne à Elbeuf vue Nord-Est (titel op object), RP-P-2015-26-1643",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Interieur_van_de_Biblioth%C3%A8que_du_conservatoire_des_arts_et_m%C3%A9tiers_Biblioth%C3%A8que_du_conservatoire_des_arts_et_m%C3%A9tiers_(ancien_refectoire_de_l%27abbaye_St_Martin_des_Champs)_(titel_op_object),_RP-P-2015-26-1660.jpg",
+   "source_name": "Rijksmuseum, Amsterdam (via Commons)",
+   "holder": "Rijksmuseum, Amsterdam (via Commons)",
+   "accession": "RP-P-2015-26-1660",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Interieur_van_de_Biblioth%C3%A8que_du_conservatoire_des_arts_et_m%C3%A9tiers_Biblioth%C3%A8que_du_conservatoire_des_arts_et_m%C3%A9tiers_(ancien_refectoire_de_l%27abbaye_St_Martin_des_Champs)_(titel_op_object),_RP-P-2015-26-1660.jpg",
+   "gemini_id": "cm-84959614",
+   "tier": "flagship_primary_museum",
+   "title": "Interieur van de Bibliothèque du conservatoire des arts et métiers Bibliothèque du conservatoire des arts et métiers (ancien refectoire de l'abbaye St Martin des Champs) (titel op object), RP-P-2015-26-1660",
+   "artist": "Félix Benoist (1818–1896)",
+   "credit": "Félix Benoist; Adolphe Bayot; Henri Charpentier",
+   "rights": "CC0",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:oa-wm-v3-84959614"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-27558997",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg",
+   "gemini_id": "cm-27558997",
+   "tier": "flagship_primary_museum",
+   "fund_id": "bx-wm-v3-27558997",
+   "publisher": "Henri Charpentier (Nantes / Paris)",
+   "printer": "Henri Charpentier (Nantes / Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-27558997",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg",
+   "gemini_id": "cm-27558997",
+   "tier": "flagship_primary_museum",
+   "fund_id": "bx-wm-v3-27558997",
+   "inscription": "Album de l'Île de Jersey avec coup-d'oeil sur Guernesey et les côtes de la Manche Félix Benoist 01",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-27559008",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg",
+   "gemini_id": "cm-27559008",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-27559008",
+   "publisher": "Henri Charpentier (Nantes / Paris)",
+   "printer": "Henri Charpentier (Nantes / Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-27559008",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg",
+   "gemini_id": "cm-27559008",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-27559008",
+   "inscription": "Album de l'Île de Jersey avec coup-d'oeil sur Guernesey et les côtes de la Manche Félix Benoist 02",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-27559014",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg",
+   "gemini_id": "cm-27559014",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-27559014",
+   "publisher": "Henri Charpentier (Nantes / Paris)",
+   "printer": "Henri Charpentier (Nantes / Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-27559014",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg",
+   "gemini_id": "cm-27559014",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-v3-27559014",
+   "inscription": "Album de l'Île de Jersey avec coup-d'oeil sur Guernesey et les côtes de la Manche Félix Benoist 03",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:FelixBenoistStDenis.jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-10485685",
+   "record_url": "https://commons.wikimedia.org/wiki/File:FelixBenoistStDenis.jpg",
+   "gemini_id": "cm-10485685",
+   "tier": "flagship_primary_museum",
+   "fund_id": "bx-wm-v3-10485685",
+   "publisher": "Henri Charpentier (Nantes / Paris)",
+   "printer": "Henri Charpentier (Nantes / Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:FelixBenoistStDenis.jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-10485685",
+   "record_url": "https://commons.wikimedia.org/wiki/File:FelixBenoistStDenis.jpg",
+   "gemini_id": "cm-10485685",
+   "tier": "flagship_primary_museum",
+   "fund_id": "bx-wm-v3-10485685",
+   "inscription": "FelixBenoistStDenis",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Locronan_103_F%C3%A9lix_Benoist_1865.JPG",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-35081329",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Locronan_103_F%C3%A9lix_Benoist_1865.JPG",
+   "gemini_id": "cm-35081329",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-gc-benoist-35081329",
+   "publisher": "Henri Charpentier (Nantes / Paris)",
+   "printer": "Henri Charpentier (Nantes / Paris)",
+   "unverified_field": true,
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Locronan_103_F%C3%A9lix_Benoist_1865.JPG",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-35081329",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Locronan_103_F%C3%A9lix_Benoist_1865.JPG",
+   "gemini_id": "cm-35081329",
+   "tier": "flagship_primary_museum",
+   "fund_id": "gm-gc-benoist-35081329",
+   "inscription": "Locronan 103 Félix Benoist 1865",
+   "_file": "flat.json"
+  },
+  "kind": "enrichment",
+  "reasons": [
+   "fund_id_copy_mismatch:accession"
+  ]
+ }
+]
