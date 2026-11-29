@@ -897,6 +897,8 @@
     document.addEventListener("keydown", window.__albumKey);
   }
 
+  { const sk = document.querySelector("a.skip"); if (sk) document.body.prepend(sk); } // the skip link is the first thing a keyboard user reaches, before the shared museum bar
+
   // ---------- router
   function route() {
     if (!D) return;
@@ -914,15 +916,16 @@
     else if (h[0] === "exhibitions") viewExhibitions();
     else if (h[0] === "exhibit") viewExhibit(arg);
     else if (h[0] === "exwork") viewExWork(arg);
-    else if (h[0] === "albums") viewAlbums();
-    else if (h[0] === "album") viewAlbum(h[1], h[2]);
+    else if (h[0] === "albums-legacy") viewAlbums();
+    else if (h[0] === "album-legacy") viewAlbum(h[1], h[2]);
     else if (h[0] === "work") viewWork(arg);
     else if (!h[0] || h[0] === "main" || h[0] === "toc") { viewHome(); if (h[0]) setTimeout(() => (document.getElementById(h[0]) || {}).scrollIntoView && document.getElementById(h[0]).scrollIntoView(), 30); }
     else if (window.CoPBook && window.CoPBook.routes && window.CoPBook.routes[h[0]]) window.CoPBook.routes[h[0]](arg);
     else notFound();
     document.body.classList.toggle("nodock", /^(table|guess|showcase)$/.test(h[0]));
+    try { if (/^(journey|lost|time)$/.test(h[0]) && h[1]) { const v = JSON.parse(localStorage.getItem("cop:visited") || "{}"); (v[h[0]] = v[h[0]] || []); if (!v[h[0]].includes(h[1])) { v[h[0]].push(h[1]); localStorage.setItem("cop:visited", JSON.stringify(v)); } } } catch (e) { /* private notes only; absent storage is fine */ }
     document.body.classList.toggle("ishome", !h[0] || h[0] === "main" || h[0] === "toc");
-    document.querySelectorAll(".bk-worlds a").forEach((a) => { const t = (a.getAttribute("href") || "").replace(/^#\//, "").split("/")[0], on = (h[0] === t) || (t === "benoist" && /^(benoist|sheet|country|city|plate|place|places)$/.test(h[0])) || (t === "gallery" && /^(gallery|art|halls|hall|showcase|albums|album|authors|author|exhibitions|exhibit|exwork|table|guess)$/.test(h[0])) || (t === "inside" && /^(inside|story)$/.test(h[0])) || (t === "cabinet" && /^(cabinet|walk|journeys|journey|techniques)$/.test(h[0])); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelectorAll(".bk-worlds a").forEach((a) => { const t = (a.getAttribute("href") || "").replace(/^#\//, "").split("/")[0], on = (h[0] === t) || (t === "benoist" && /^(benoist|sheet|country|city|plate|place|places)$/.test(h[0])) || (t === "gallery" && /^(gallery|art|halls|hall|showcase|albums|album|authors|author|exhibitions|exhibit|exwork|table|guess)$/.test(h[0])) || (t === "time" && /^time$/.test(h[0])) || (t === "inside" && /^(inside|story|lost)$/.test(h[0])) || (t === "cabinet" && /^(cabinet|walk|journeys|journey|techniques)$/.test(h[0])); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (h[0] !== "main" && h[0] !== "toc") window.scrollTo(0, 0);
     $app.focus({ preventScroll: true });
   }

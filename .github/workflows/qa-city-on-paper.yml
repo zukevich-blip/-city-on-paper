@@ -96,7 +96,7 @@ jobs:
           python-version: '3.12'
       - name: Install Playwright
         run: |
-          npm install --no-save playwright@1.56.1
+          npm install --no-save playwright@1.56.1 axe-core@4.10.2
           npx playwright install --with-deps chromium
       - name: Serve local museum
         run: |
@@ -126,6 +126,8 @@ jobs:
           node tests/browser/qa_angles.js http://127.0.0.1:8765/book/
           node tests/browser/qa_cabinet.js http://127.0.0.1:8765/book/
           node tests/browser/qa_museum.js http://127.0.0.1:8765/book/
+          node tests/browser/qa_immersive.js http://127.0.0.1:8765/book/
+          node tests/browser/qa_a11y.js http://127.0.0.1:8765/book/
           node tests/browser/qa_gallery.js http://127.0.0.1:8765/book/
           node --check tests/browser/qa_first_impression.js
           node tests/browser/qa_first_impression.js http://127.0.0.1:8765/ /tmp/city-on-paper-screens

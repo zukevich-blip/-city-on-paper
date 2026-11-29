@@ -20,7 +20,7 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     await shot("40-authors");
     await page.goto(base + "#/author/felix-benoist", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".gmasonry .gt");
     check(`${v.name}: Félix page lists his works and names the other Benoist separately`, (await page.locator(".gmasonry .gt").count()) >= 40 && /Гийом-Филипп Бенуа, учитывается отдельно/.test(await page.locator(".page-enter").innerText()));
-    await page.goto(base + "#/author/ukhtomsky", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".gmasonry .gt");
+    await page.goto(base + "#/author/ukhtomsky", { waitUntil: "domcontentloaded" }); await page.waitForFunction(() => /Ухтомск/.test(document.querySelector(".chead h1")?.textContent || ""));
     check(`${v.name}: Ukhtomsky page carries Wikidata dates with a source link`, (await page.locator('a[href*="wikidata.org"]').count()) === 1 && /1818/.test(await page.locator(".chead").innerText()));
     check(`${v.name}: author pictures open`, await loaded(".gmasonry .gt img")); check(`${v.name}: no horizontal scroll (author)`, await noScroll()); await shot("41-author");
     await page.goto(base + "#/journeys", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".exhall");

@@ -1,0 +1,177 @@
+{
+ "madeleine": {
+  "lat": 48.8701338,
+  "lon": 2.3245425,
+  "query": "Église de la Madeleine, Paris",
+  "display": "Église de la Madeleine, Place de la Madeleine, Quartier de la Madeleine, Paris 8e Arrondissement, Paris, Île-de-France, France métropolitaine, 75008, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=%C3%89glise%20de%20la%20Madeleine%2C%20Paris"
+ },
+ "madeleine-interior": {
+  "lat": 48.8701338,
+  "lon": 2.3245425,
+  "query": "Église de la Madeleine, Paris",
+  "display": "Église de la Madeleine, Place de la Madeleine, Quartier de la Madeleine, Paris 8e Arrondissement, Paris, Île-de-France, France métropolitaine, 75008, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=%C3%89glise%20de%20la%20Madeleine%2C%20Paris"
+ },
+ "notre-dame": {
+  "lat": 48.8529371,
+  "lon": 2.3500501,
+  "query": "Cathédrale Notre-Dame de Paris",
+  "display": "Cathédrale Notre-Dame de Paris, 6, Parvis Notre-Dame - Place Jean-Paul II, Quartier Les Îles, Paris 4e Arrondissement, Paris, Île-de-France, France métropolitai",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Cath%C3%A9drale%20Notre-Dame%20de%20Paris"
+ },
+ "tuileries": {
+  "lat": 48.8635662,
+  "lon": 2.3269552,
+  "query": "Jardin des Tuileries, Paris",
+  "display": "Jardin des Tuileries, 113, Paris, Île-de-France, France métropolitaine, 75001, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Jardin%20des%20Tuileries%2C%20Paris"
+ },
+ "pantheon": {
+  "lat": 48.8461947,
+  "lon": 2.3460507,
+  "query": "Panthéon, Paris",
+  "display": "Panthéon, Place du Panthéon, Quartier de la Sorbonne, Paris 5e Arrondissement, Paris, Île-de-France, France métropolitaine, 75005, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Panth%C3%A9on%2C%20Paris"
+ },
+ "luxembourg": {
+  "lat": 48.8485422,
+  "lon": 2.3377753,
+  "query": "Palais du Luxembourg, Paris",
+  "display": "Palais du Luxembourg, Cour d'Honneur, Quartier de l'Odéon, Paris 6e Arrondissement, Paris, Île-de-France, France métropolitaine, 75006, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Palais%20du%20Luxembourg%2C%20Paris"
+ },
+ "saint-sulpice": {
+  "lat": 48.8509871,
+  "lon": 2.3348702,
+  "query": "Église Saint-Sulpice, Paris",
+  "display": "Église Saint-Sulpice, 2, Rue Palatine, Quartier de l'Odéon, Paris 6e Arrondissement, Paris, Île-de-France, France métropolitaine, 75006, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=%C3%89glise%20Saint-Sulpice%2C%20Paris"
+ },
+ "bourse": {
+  "lat": 48.8691395,
+  "lon": 2.3413674,
+  "query": "Palais Brongniart, Paris",
+  "display": "Palais Brongniart, Place de la Bourse, Vivienne, Paris 2e Arrondissement, Paris, Île-de-France, France métropolitaine, 75002, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Palais%20Brongniart%2C%20Paris"
+ },
+ "hotel-de-ville": {
+  "lat": 48.8564263,
+  "lon": 2.3525276,
+  "query": "Hôtel de Ville, Paris",
+  "display": "Hôtel de ville, 4, Place de l'Hôtel de Ville, Quartier Saint-Merri, Paris 4e Arrondissement, Paris, Île-de-France, France métropolitaine, 75004, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=H%C3%B4tel%20de%20Ville%2C%20Paris"
+ },
+ "porte-saint-denis": {
+  "lat": 48.8697934,
+  "lon": 2.3526863,
+  "query": "Porte Saint-Denis, Paris",
+  "display": "Porte Saint-Denis, Boulevard Saint-Denis, Quartier de la Porte-Saint-Denis, Paris 10e Arrondissement, Paris, Île-de-France, France métropolitaine, 75010, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Porte%20Saint-Denis%2C%20Paris"
+ },
+ "bastille": {
+  "lat": 48.8531711,
+  "lon": 2.3691387,
+  "query": "Colonne de Juillet, Paris",
+  "display": "Colonne de Juillet, Place de la Bastille, Quartier de l'Arsenal, Paris 4e Arrondissement, Paris, Île-de-France, France métropolitaine, 75004, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Colonne%20de%20Juillet%2C%20Paris"
+ },
+ "innocents": {
+  "lat": 48.8606384,
+  "lon": 2.3480231,
+  "query": "Fontaine des Innocents, Paris",
+  "display": "Fontaine des Innocents, Place Joachim du Bellay, Quartier Les Halles, Paris 1er Arrondissement, Paris, Île-de-France, France métropolitaine, 75001, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Fontaine%20des%20Innocents%2C%20Paris"
+ },
+ "chateau-eau": {
+  "lat": 48.8675421,
+  "lon": 2.3639583,
+  "query": "Place de la République, Paris",
+  "display": "Place de la République, Quartier de la Folie-Méricourt, Paris 11e Arrondissement, Paris, Île-de-France, France métropolitaine, 75011, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Place%20de%20la%20R%C3%A9publique%2C%20Paris"
+ },
+ "rivoli": {
+  "lat": 48.8607569,
+  "lon": 2.3413962,
+  "query": "Rue de Rivoli, Paris",
+  "display": "Rue de Rivoli, Quartier Les Halles, Paris 1er Arrondissement, Paris, Île-de-France, France métropolitaine, 75001, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Rue%20de%20Rivoli%2C%20Paris"
+ },
+ "vendome": {
+  "lat": 48.8674726,
+  "lon": 2.3294382,
+  "query": "Colonne Vendôme, Paris",
+  "display": "Colonne Vendôme, Place Vendôme, Quartier Vendôme, Paris 1er Arrondissement, Paris, Île-de-France, France métropolitaine, 75001, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Colonne%20Vend%C3%B4me%2C%20Paris"
+ },
+ "pont-royal": {
+  "lat": 48.8601202,
+  "lon": 2.3299164,
+  "query": "Pont Royal, Paris",
+  "display": "Pont Royal, Saint-Germain-l'Auxerrois, Paris 1er Arrondissement, Paris, Île-de-France, France métropolitaine, 75001, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Pont%20Royal%2C%20Paris"
+ },
+ "eiffel": {
+  "lat": 48.8582599,
+  "lon": 2.2945006,
+  "query": "Tour Eiffel, Paris",
+  "display": "Tour Eiffel, 5, Avenue Anatole France, Quartier du Gros-Caillou, Paris 7e Arrondissement, Paris, Île-de-France, France métropolitaine, 75007, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Tour%20Eiffel%2C%20Paris"
+ },
+ "ponte-vecchio": {
+  "lat": 43.7680307,
+  "lon": 11.2531614,
+  "query": "Ponte Vecchio, Firenze",
+  "display": "Ponte Vecchio, Lungarno degli Acciaioli, Oltrarno, Quartiere 1, Firenze, Toscana, 50123, Italia",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Ponte%20Vecchio%2C%20Firenze"
+ },
+ "san-francesco-di-paola": {
+  "lat": 40.8355986,
+  "lon": 14.2473359,
+  "query": "Basilica di San Francesco di Paola, Napoli",
+  "display": "Basilica di San Francesco di Paola, Piazza Carolina, San Ferdinando, Municipalità 1, Napoli, Campania, 80132, Italia",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Basilica%20di%20San%20Francesco%20di%20Paola%2C%20Napoli"
+ },
+ "taj-mahal": {
+  "lat": 27.1750075,
+  "lon": 78.0421013,
+  "query": "Taj Mahal, Agra",
+  "display": "Taj Mahal, Taj East Gate Road, Taj Ganj, Agra, Uttar Pradesh, 282004, India",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Taj%20Mahal%2C%20Agra"
+ },
+ "palais-royal": {
+  "lat": 48.8649078,
+  "lon": 2.3377594,
+  "query": "Jardin du Palais-Royal, Paris",
+  "display": "Jardin du Palais Royal, Paris 1er Arrondissement, Paris, Île-de-France, France métropolitaine, 75001, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Jardin%20du%20Palais-Royal%2C%20Paris"
+ },
+ "statue-of-liberty": {
+  "lat": 40.6892532,
+  "lon": -74.0445482,
+  "query": "Statue of Liberty, New York",
+  "display": "Statue of Liberty, Flagpole Plaza, Manhattan Community Board 1, Manhattan, New York County, New York, 10004, United States",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Statue%20of%20Liberty%2C%20New%20York"
+ },
+ "great-sphinx": {
+  "lat": 29.9752811,
+  "lon": 31.1375124,
+  "query": "Sphinx, Giza, Egypt",
+  "display": "أبو الهول, شارع ابو الهول السياحي, نزلة البطران, الجيزة, 12125, مصر",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Sphinx%2C%20Giza%2C%20Egypt"
+ },
+ "louvre-colonnade": {
+  "lat": 48.8611473,
+  "lon": 2.3380277,
+  "query": "Musée du Louvre, Paris",
+  "display": "Musée du Louvre, Rue de Rivoli, Saint-Germain-l'Auxerrois, Paris 1er Arrondissement, Paris, Île-de-France, France métropolitaine, 75001, France",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Mus%C3%A9e%20du%20Louvre%2C%20Paris"
+ },
+ "pantheon-rome": {
+  "lat": 41.898616,
+  "lon": 12.4768334,
+  "query": "Pantheon, Rome, Italy",
+  "display": "Pantheon, Piazza della Rotonda, Colonna, Municipio Roma I, Roma, Roma Capitale, Lazio, 00186, Italia",
+  "source": "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Pantheon%2C%20Rome%2C%20Italy"
+ }
+}
