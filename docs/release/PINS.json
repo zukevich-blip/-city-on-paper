@@ -1,0 +1,7 @@
+{
+  "note": "History of published pins, newest first. `guard_branch` keeps the commit reachable; an artifact lives 14 days, so a rollback after its expiry first re-runs the QA workflow on the guard branch (see ROLLBACK.md).",
+  "pins": [
+    {"name": "museum-live-20261129", "ref": "6466637a3af306ee78c969ee89bea485e85c00e9", "qa_run": 46271964975, "artifact_id": 15314044568, "artifact_expires": "2026-12-13", "published": "2026-11-29", "guard_branch": "rollback/museum-live-20261129", "what": "Benoist sheet page with OpenSeadragon viewer, My collection, safe collection import, Codex catalogue shards and visual search"},
+    {"name": "museum-live-20261123", "ref": "2bcccaee54e97c58708d7e282e3019addd304627", "qa_run": 45086255623, "artifact_id": 14779359731, "artifact_expires": "2026-12-07", "published": "2026-11-23", "guard_branch": "rollback/museum-live-20261123", "what": "Benoist postcard invitation, book, compare, atlases (previous live version)"}
+  ]
+}
