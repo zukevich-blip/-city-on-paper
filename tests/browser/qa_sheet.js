@@ -1,0 +1,63 @@
+// Страница листа: просмотрщик, этикетка из четырёх сущностей, путь из пяти шагов, «Моя коллекция» (экспорт/импорт, без сети).
+// Usage: node tests/browser/qa_sheet.js http://127.0.0.1:8765/book/ [shots-dir]
+const { chromium } = require("playwright");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const [, , base, shots] = process.argv;
+if (!base) throw Error("Usage: qa_sheet.js <url of book/> [dir]");
+if (shots) fs.mkdirSync(shots, { recursive: true });
+const results = [];
+const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ? "PASS" : "FAIL"} ${name} ${detail}`); };
+(async () => {
+  const browser = await chromium.launch();
+  for (const v of [{ name: "iphone-390", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, { name: "ipad-820", viewport: { width: 820, height: 1180 }, hasTouch: true }, { name: "desktop-1280", viewport: { width: 1280, height: 900 } }]) {
+    const ctx = await browser.newContext({ ...v, acceptDownloads: true }), page = await ctx.newPage(), errs = [], external = [];
+    page.on("pageerror", (e) => errs.push(String(e)));
+    page.on("request", (r) => { const u = r.url(); if (!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(u)) external.push(u); });
+    await page.route(/tile\.openstreetmap|raw\.githubusercontent|nominatim|panoramax|commons\.wikimedia/, (r) => r.abort());
+    const shot = async (n) => { if (shots) await page.screenshot({ path: `${shots}/${v.name}-${n}.png` }); };
+    const noScroll = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+    await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".lsv-four");
+    await page.waitForFunction(() => window.__osd && window.__osd.world.getItemCount() === 1, null, { timeout: 15000 });
+    check(`${v.name}: viewer is OpenSeadragon on a dark frame with controls outside the picture`, (await page.locator("#lsvStage canvas").count()) >= 1 && (await page.locator(".lsv-bar button").count()) === 5 && (await page.locator(".lsv-bar button").first().evaluate((e) => e.getBoundingClientRect().height)) >= 43);
+    const z0 = await page.evaluate(() => window.__osd.viewport.getZoom()); await page.locator("#lsvIn").click(); await page.waitForTimeout(800);
+    const z1 = await page.evaluate(() => window.__osd.viewport.getZoom()); await page.locator("#lsv100").click(); await page.waitForTimeout(800);
+    const z2 = await page.evaluate(() => window.__osd.viewport.getZoom()); await page.locator("#lsvHome").click(); await page.waitForTimeout(800);
+    check(`${v.name}: zoom in, 100 % and whole sheet work`, z1 > z0 && z2 !== z1 && Math.abs((await page.evaluate(() => window.__osd.viewport.getZoom())) - z0) < 0.05 * z0 + 0.01, `${z0}/${z1}/${z2}`);
+    const four = await page.locator(".lsv-four").innerText();
+    check(`${v.name}: label names copy, work, edition, state and size and says unknown plainly`, /экземпляр/i.test(four) && /произведение/i.test(four) && /издание/i.test(four) && /состояние оттиска/i.test(four) && /не указано в источниках/.test(four) && /не указан: ждём сверку/.test(four));
+    check(`${v.name}: five steps, first selected, panels in tab roles`, (await page.locator(".spine-t").count()) === 5 && (await page.locator('.spine-t[aria-selected="true"]').getAttribute("data-step")) === "list" && (await page.locator('.sp[role="tabpanel"]:not([hidden])').count()) === 1);
+    await page.locator("#st-list").focus(); await page.keyboard.press("ArrowRight");
+    check(`${v.name}: arrow key moves to the next step, URL follows, only that panel is visible`, (await page.evaluate(() => location.hash)).endsWith("/sheet/parismusees-320291945/stand") && (await page.locator("#sp-stand").isVisible()) && !(await page.locator("#sp-list").isVisible()));
+    check(`${v.name}: step «Точка стояния» says it is an estimate, not a measurement`, /оценка, а не измерение/.test(await page.locator("#sp-stand").innerText()));
+    await page.locator("#st-then").click(); check(`${v.name}: «Тогда и сейчас» shows the comparison`, (await page.locator("#sp-then .cmpframe").count()) === 1 && (await page.locator("#sp-then").isVisible()));
+    await page.locator("#st-around").click(); await page.waitForSelector("#placemap", { state: "visible" }); check(`${v.name}: «Вокруг» shows the map`, await page.locator("#placemap").isVisible());
+    await page.goto(base + "#/sheet/parismusees-320295651/inside", { waitUntil: "domcontentloaded" }); await page.waitForSelector("#sp-inside:not([hidden])");
+    check(`${v.name}: a deep link opens the «Внутри» step directly`, await page.locator("#sp-inside").isVisible());
+    check(`${v.name}: no horizontal scroll`, await noScroll()); await shot("70-sheet");
+    // my collection
+    await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".mine-btn");
+    await page.locator('.mine-btn[data-st="have"]').click(); check(`${v.name}: «Есть у меня» is remembered on the page`, (await page.locator('.mine-btn[data-st="have"]').getAttribute("aria-pressed")) === "true");
+    await page.goto(base + "#/mine", { waitUntil: "domcontentloaded" }); await page.waitForSelector("#mForm");
+    check(`${v.name}: collection lists the marked sheet and the Jersey counter is a known 0 of 20`, /1/.test(await page.locator(".stats dd").first().innerText()) && /0 из 20/.test(await page.locator(".stats").innerText()) && /состав неизвестен/.test(await page.locator(".stats").innerText()));
+    await page.fill('#mForm [name="title"]', "Colonne de la place Vendome"); await page.fill('#mForm [name="series"]', "Vues de Paris"); await page.fill('#mForm [name="plate"]', "7"); await page.selectOption('#mForm [name="state"]', "до подписи"); await page.fill('#mForm [name="h"]', "245"); await page.fill('#mForm [name="w"]', "320"); await page.fill('#mForm [name="note"]', "куплен на ярмарке, секретная цена 123");
+    await page.locator('#mForm button[type="submit"]').click(); await page.waitForSelector(".mlink");
+    check(`${v.name}: a free entry gets a neutral «possible match» to confirm, never an automatic one`, /Возможное совпадение/.test(await page.locator(".cwlist").innerText()) && /Это тот же лист/.test(await page.locator(".cwlist").innerText()));
+    await page.locator(".mlink").first().click(); check(`${v.name}: confirming links it to our sheet`, (await page.locator('.cwlist a[href^="#/sheet/"]').count()) >= 2);
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.locator("#mExport").click()]); const f = path.join(os.tmpdir(), "cop-" + Date.now() + ".json"); await dl.saveAs(f);
+    const exp = JSON.parse(fs.readFileSync(f, "utf8"));
+    check(`${v.name}: export is a plain JSON file with both entries and the visitor's own fields`, exp.v === 1 && exp.items.length === 2 && exp.items.some((x) => x.state === "до подписи" && x.h === 245 && /секретная цена/.test(x.note)));
+    await page.locator("#mClear").click().catch(() => {}); page.once("dialog", (d) => d.accept()); await page.locator("#mClear").click(); await page.waitForFunction(() => /Очищено/.test(document.querySelector('[role="status"]').textContent));
+    await page.setInputFiles("#mImport", f); await page.waitForFunction(() => /Загружено: новых 2/.test(document.querySelector('[role="status"]').textContent));
+    check(`${v.name}: import brings the collection back without loss`, (await page.locator(".cwlist li").count()) === 2);
+    fs.writeFileSync(f, "{not json"); await page.setInputFiles("#mImport", f); await page.waitForFunction(() => /не похож/.test(document.querySelector('[role="status"]').textContent));
+    check(`${v.name}: a broken file is refused with a message, the collection stays`, (await page.locator(".cwlist li").count()) === 2);
+    check(`${v.name}: nothing the visitor typed went over the network (only local files were requested)`, external.length === 0 || external.every((u) => !/секретная|123|Vendome/i.test(decodeURIComponent(u))), external.slice(0, 3).join(","));
+    check(`${v.name}: no page errors`, errs.length === 0, errs.join(" | ")); await shot("71-mine");
+    await ctx.close();
+  }
+  await browser.close();
+  const bad = results.filter((r) => !r).length;
+  console.log(`${results.length - bad}/${results.length} passed`); process.exit(bad ? 1 : 0);
+})();

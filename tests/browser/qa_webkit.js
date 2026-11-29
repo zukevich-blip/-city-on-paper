@@ -15,7 +15,7 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     await page.goto(base + "book/", { waitUntil: "networkidle" });
     await page.waitForSelector(".toc li");
     check(`${name}: cover opens`, (await page.locator("h1").count()) === 1);
-    await page.goto(base + "book/#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "book/#/sheet/parismusees-320291945/around", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#zoomimg");
     await page.waitForFunction(() => document.getElementById("zoomimg").complete && document.getElementById("zoomimg").naturalWidth > 0, null, { timeout: 15000 });
     check(`${name}: sheet image loads`, true);
