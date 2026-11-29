@@ -389,7 +389,8 @@
       <div class="plates">${kin.map((x) => `<a class="pl" href="#/sheet/${esc(x.id)}"><img src="${esc(x.image)}" alt="" loading="lazy" width="400"><span class="t">${esc(cut(x.title.split(" / ")[0], 40))}</span><span class="s">${esc(x.holder)}</span></a>`).join("")}</div>`;
   }
   const placeForSheet = (sh) => D.places.find((x) => (x.related_sheet_ids || []).includes(sh.id)) || null;
-  function viewSheet(id) {
+  function viewSheet(arg) {
+    const [id, stepRaw] = String(arg || "").split("/"); const step = window.CoPBook.SHEET_STEPS.includes(stepRaw) ? stepRaw : "list";
     const i = D.sheets.findIndex((x) => x.id === id), sh = D.sheets[i];
     if (!sh) return notFound();
     const prev = D.sheets[i - 1], next = D.sheets[i + 1];
@@ -401,23 +402,27 @@
     const more = (sh.impressions || []).map((m) => `<a href="${esc(safe(m.record_url))}" target="_blank" rel="noopener">${esc(m.accession)}</a>`).join(", ");
     $app.innerHTML = `<div class="page-enter plate">
       <section class="chead"><p class="eyebrow">Лист ${i + 1} из ${D.sheets.length} · ${esc(sh.holder)}</p><h1>${esc(title)}</h1></section>
-      <figure class="lt-sheet"><div class="zoomwrap" id="zoomwrap" tabindex="0" aria-label="Лист крупно. Прокручивайте, чтобы рассмотреть детали"><img id="zoomimg" src="${esc(sh.image)}" alt="${esc(sh.title)}" width="1280"></div>
-        <div class="lt-tool zoomctl"><label for="zoomrange"><span class="lt-legend">Увеличение</span> <b id="zoomval">100%</b></label><input id="zoomrange" type="range" min="100" max="300" step="10" value="100"></div>
-        ${deepControls}
-        <details class="lt-tool lens"><summary>Рассмотреть иначе: контраст, тени, контур</summary><div class="lensrow" role="group" aria-label="Как рассмотреть лист">${[["orig", "Оригинал"], ["contrast", "Контраст"], ["shadow", "Тени"], ["edges", "Контур"]].map(([k, t]) => `<button type="button" class="btn ghost lensbtn" data-lens="${k}" aria-pressed="${k === "orig"}">${t}</button>`).join("")}</div><p class="small">Только показ на экране: файл не меняется. Это не научный снимок и не «реставрация».</p></details>
-        <figcaption class="lt-imprint"><span class="l">${esc(sh.holder)}</span><span class="c">${esc(sh.rights)}</span><span class="r">${esc(sh.accession)}</span></figcaption></figure>
+      ${window.CoPBook.sheetViewer(sh)}
+      <div id="lsvLabel"></div>
+      ${window.CoPBook.sheetSteps(sh.id, step)}
+      <div class="sp" id="sp-list" role="tabpanel" aria-labelledby="st-list">
       <h2>Кто сделал лист</h2><ul class="facts-list">${who}</ul>
       <h2>Что известно</h2><dl class="facts"><dt>Техника</dt><dd>${esc(sh.technique || "в записи не указана")}</dd><dt>Права</dt><dd><a href="${esc(safe(sh.rights_url))}" target="_blank" rel="noopener">${esc(sh.rights)}</a></dd>
         <dt>Оригинал</dt><dd><a href="${esc(safe(sh.record_url))}" target="_blank" rel="noopener">карточка в собрании ↗</a></dd>${more ? `<dt>Другие экземпляры</dt><dd>${more}</dd>` : ""}</dl>
-      ${insideOutside(sh)}
-      ${pl ? `<h2>История места</h2><p><a class="btn ghost" href="#/place/${esc(pl.id)}">${esc(pl.name_ru)}: что стояло, что изменилось →</a></p>` : ""}
-      ${placeSection(D.sp[sh.id])}
-      ${compareSection(D.sp[sh.id])}
-      ${D.sp[sh.id] && D.sp[sh.id].place && Number.isFinite(D.sp[sh.id].place.lat) ? '<div id="anglesBox" class="anglesearch"></div>' : ""}
+${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История места: ${esc(pl.name_ru)} →</a></p>` : ""}</div>
+      <div class="sp" id="sp-stand" role="tabpanel" aria-labelledby="st-stand" hidden><h2>Точка стояния</h2><p class="small">Где стоял художник, мы не измеряли. Ниже: ближайшие современные снимки, направление которых близко к виду листа. Это оценка, а не измерение.</p>${D.sp[sh.id] && D.sp[sh.id].place && Number.isFinite(D.sp[sh.id].place.lat) ? '<div id="anglesBox" class="anglesearch"></div>' : '<p class="small">Для этого листа место не определено, искать ракурс не по чему.</p>'}</div>
+      <div class="sp" id="sp-then" role="tabpanel" aria-labelledby="st-then" hidden>${compareSection(D.sp[sh.id])}</div>
+      <div class="sp" id="sp-around" role="tabpanel" aria-labelledby="st-around" hidden><h2>Вокруг</h2>${placeSection(D.sp[sh.id])}<p class="btn-row"><a class="btn ghost" href="#/layers">Старые атласы на карте</a></p></div>
+      <div class="sp" id="sp-inside" role="tabpanel" aria-labelledby="st-inside" hidden><h2>Внутри</h2>${insideOutside(sh)}</div>
       ${dock(next ? { href: "#/sheet/" + next.id, t: cut(next.title.split(" / ")[0], 26), small: "Следующий лист" } : { href: "#/benoist", t: "Все листы Бенуа" }, prev ? { href: "#/sheet/" + prev.id, t: cut(prev.title.split(" / ")[0], 22) } : { href: "#/benoist", t: "Листы Бенуа" })}</div>`;
-    const range = document.getElementById("zoomrange"), im = document.getElementById("zoomimg"), val = document.getElementById("zoomval");
-    range.addEventListener("input", () => { im.style.width = range.value + "%"; val.textContent = range.value + "%"; });
-    wireLens(im); wireDeepZoom(sh.image, sh.title);
+    window.CoPBook.sheetViewerMount(sh);
+    const label = document.getElementById("lsvLabel");
+    window.CoPBook.sheetModel().then((M) => {
+      if (!label.isConnected) return;
+      label.innerHTML = window.CoPBook.sheetLabel(sh, M["bs-" + sh.id], window.CoPBook.mineToggle ? window.CoPBook.mineToggle("bs-" + sh.id) : "");
+      if (window.CoPBook.mineWire) window.CoPBook.mineWire();
+    });
+    window.CoPBook.sheetSpineWire(sh.id, step);
     mountPlace(D.sp[sh.id]); wireAngles(D.sp[sh.id]);
     const pe = D.sp[sh.id] && D.sp[sh.id].place;
     if (pe && Number.isFinite(pe.lat) && window.CoPBook && window.CoPBook.mountAngles) window.CoPBook.mountAngles(document.getElementById("anglesBox"), { lat: pe.lat, lon: pe.lon, title, image: sh.image, basis: "OpenStreetMap Nominatim, приблизительно" });
@@ -900,9 +905,10 @@
   { const sk = document.querySelector("a.skip"); if (sk) document.body.prepend(sk); } // the skip link is the first thing a keyboard user reaches, before the shared museum bar
 
   // ---------- router
-  const standalone = /^(gallery|art|table|guess|showcase|halls|hall)$/;
+  const standalone = /^(gallery|art|table|guess|showcase|halls|hall|mine)$/;
   let bookLoading;
   function route() {
+    window.CoPBook.sheetViewerUnmount?.();
     const h = location.hash.replace(/^#\/?/, "").split("/");
     if (!D && !standalone.test(h[0])) {
       if (bookLoading) return;

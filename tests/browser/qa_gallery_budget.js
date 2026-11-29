@@ -44,7 +44,7 @@ const { chromium, webkit, devices } = require("playwright");
       assert.equal(new URL(page.url()).hash, "#/art/bs-" + id);
       assert.equal(await alias.locator(".attrib a").getAttribute("href"), "#/author/philippe-benoist");
       await alias.locator(`a[href="#/sheet/${id}"]`).first().click();
-      await page.locator(".plate:not(.artpage) #zoomimg").waitFor();
+      await page.locator(".plate:not(.artpage) #lsvStage").waitFor();
       assert.equal(new URL(page.url()).hash, "#/sheet/" + id);
       console.log(`${name}: ${bytes} catalogue bytes, one request, pagination, lazy similar results and Benoist links passed`);
       await page.close();

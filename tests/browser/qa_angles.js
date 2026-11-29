@@ -19,7 +19,7 @@ const PX = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4
     await page.route(/api\.panoramax\.xyz\/api\/search/, (r) => r.abort());
     await page.route(/commons\.wikimedia\.org\/w\/api\.php/, (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(/geosearch/.test(r.request().url()) ? { query: { geosearch: [{ pageid: 7, title: "File:Test.jpg", lat: 48.8531, lon: 2.3502 }] } } : { query: { pages: { 7: { title: "File:Test.jpg", imageinfo: [{ thumburl: "https://px.test/c.png", url: "https://px.test/c.png", descriptionurl: "https://commons.wikimedia.org/wiki/File:Test.jpg", extmetadata: { Artist: { value: "<b>Tester</b>" }, LicenseShortName: { value: "CC BY-SA 4.0" }, DateTimeOriginal: { value: "2024-05-05" } } }] } } } }) }));
     await page.route("https://px.test/**", (r) => r.fulfill({ status: 200, contentType: "image/png", body: PX }));
-    await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "#/sheet/parismusees-320291945/stand", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#angGo");
     check(`${v.name}: angle search offers radius, search and own photo, and says coordinates are approximate`, (await page.locator("#angR").count()) === 1 && (await page.locator(".angup").count()) === 1 && /приблизительные/.test(await page.locator(".anglesearch").innerText()));
     await page.locator("#angGo").click();

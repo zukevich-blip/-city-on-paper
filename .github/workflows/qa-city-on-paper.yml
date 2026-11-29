@@ -128,6 +128,7 @@ jobs:
           node tests/browser/qa_museum.js http://127.0.0.1:8765/book/
           node tests/browser/qa_immersive.js http://127.0.0.1:8765/book/
           node tests/browser/qa_layers.js http://127.0.0.1:8765/book/
+          node tests/browser/qa_sheet.js http://127.0.0.1:8765/book/
           node tests/browser/qa_a11y.js http://127.0.0.1:8765/book/
           node tests/browser/qa_gallery.js http://127.0.0.1:8765/book/
           node tests/browser/qa_gallery_budget.js http://127.0.0.1:8765/book/
