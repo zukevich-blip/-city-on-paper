@@ -126,6 +126,8 @@ jobs:
           node tests/browser/qa_angles.js http://127.0.0.1:8765/book/
           node tests/browser/qa_cabinet.js http://127.0.0.1:8765/book/
           node tests/browser/qa_gallery.js http://127.0.0.1:8765/book/
+          node tests/browser/qa_gallery_budget.js http://127.0.0.1:8765/book/
+          node tests/browser/qa_spatial.js http://127.0.0.1:8765/book/ chromium
           node --check tests/browser/qa_first_impression.js
           node tests/browser/qa_first_impression.js http://127.0.0.1:8765/ /tmp/city-on-paper-screens
           node --check eras/viewpoint-atlas.js
@@ -372,7 +374,10 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/city-http.log 2>&1 &
           sleep 3
       - name: WebKit smoke test
-        run: node tests/browser/qa_webkit.js http://127.0.0.1:8765/
+        run: |
+          node tests/browser/qa_webkit.js http://127.0.0.1:8765/
+          node tests/browser/qa_gallery_budget.js http://127.0.0.1:8765/book/ webkit
+          node tests/browser/qa_spatial.js http://127.0.0.1:8765/book/ webkit
 
   publish-pages:
     name: Publish source-checked museum preview (GitHub Pages)
