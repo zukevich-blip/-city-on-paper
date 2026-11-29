@@ -3,12 +3,13 @@
 const { chromium } = require("playwright");
 const fs = require("fs");
 const [, , base, outDir] = process.argv;
-const viewports = [
+const ALL_VIEWPORTS = [
   { name: "iphone-375", width: 375, height: 812, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
   { name: "iphone-390", width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
   { name: "ipad-820", width: 820, height: 1180, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
   { name: "desktop-1440", width: 1440, height: 900, deviceScaleFactor: 1 },
 ];
+const viewports = process.env.QA_VIEWPORTS ? ALL_VIEWPORTS.filter(v => process.env.QA_VIEWPORTS.split(",").includes(v.name)) : ALL_VIEWPORTS;
 const { pairs: PAIRS, journey: JOURNEY } = require("../../poc/compare/pairs/index.json");
 const origin = new URL(base).origin;
 const results = [];

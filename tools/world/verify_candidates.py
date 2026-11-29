@@ -36,11 +36,11 @@ def get(url: str, tries: int = 6, head: bool = False):
     for k in range(tries):
         req = urllib.request.Request(url, headers={"User-Agent": UA}, method="HEAD" if head else "GET")
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=25) as r:
                 return r.status, (b"" if head else r.read())
         except urllib.error.HTTPError as e:
             if e.code in (429, 503) and k < tries - 1:
-                time.sleep(float(e.headers.get("Retry-After") or 2 * (k + 1)))
+                time.sleep(min(20.0, float(e.headers.get("Retry-After") or 2 * (k + 1))))
                 continue
             return e.code, b""
         except Exception:
@@ -140,8 +140,8 @@ def assess(rec: dict, page: dict | None, fund: dict) -> dict:
         dup.append("title identical to fund work")
     # image availability
     thumb = ii.get("thumburl") or ii.get("url")
-    st, _ = get(thumb, head=True) if thumb else (0, b"")
-    time.sleep(0.6)
+    st, _ = get(thumb, tries=4, head=True) if thumb else (0, b"")
+    time.sleep(2.0)
     r.update({
         "file": title, "file_url": file_url, "licence": lic or None, "usage_terms": terms or None,
         "restrictions": restr or None, "licence_class": lic_class,
