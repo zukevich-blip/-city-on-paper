@@ -1,0 +1,441 @@
+{
+  "generatedAt": "2026-11-29T12:37:24.738Z",
+  "totalDeferredResolved": 43,
+  "verdictCounts": {
+    "KEEP_DEFERRED_SURNAME_ONLY": 2,
+    "CONFIRMED_PHILIPPE_BENOIST": 23,
+    "CONFIRMED_FELIX_BENOIST": 5,
+    "REJECTED_HOMONYM_ANTOINE_BENOIST_18C": 2,
+    "REJECTED_HOMONYM_MADAME_BENOIST": 1,
+    "REJECTED_HOMONYM_GUILLAUME_PHILIPPE_BENOIST_18C": 1,
+    "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST": 9
+  },
+  "resolvedDeferred": [
+    {
+      "oldId": "va-O1153808",
+      "title": "H Beard Print Collection",
+      "verdict": "KEEP_DEFERRED_SURNAME_ONLY",
+      "verifiedArtist": "Benoist (artist); Benoist (lithographers)",
+      "reason": "В каталоге V&A указана только фамилия \"Benoist\" без имени (нужна проверка по подписи оригинала).",
+      "evidenceUrl": "https://collections.vam.ac.uk/item/O1153808"
+    },
+    {
+      "oldId": "va-O1153807",
+      "title": "H Beard Print Collection",
+      "verdict": "KEEP_DEFERRED_SURNAME_ONLY",
+      "verifiedArtist": "Benoist (artist)",
+      "reason": "В каталоге V&A указана только фамилия \"Benoist\" без имени (нужна проверка по подписи оригинала).",
+      "evidenceUrl": "https://collections.vam.ac.uk/item/O1153807"
+    },
+    {
+      "oldId": "wm-v3-15757515",
+      "commonsPageId": 15757515,
+      "title": "Frond, Benoist - Antigo Colégio dos Jesuítas em Salvador, Bahia.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Frond,_Benoist_-_Antigo_Col%C3%A9gio_dos_Jesu%C3%ADtas_em_Salvador,_Bahia.jpg"
+    },
+    {
+      "oldId": "wm-v3-84985287",
+      "commonsPageId": 84985287,
+      "title": "Zicht op Napels vanaf de haven van Mergellina Naples. Vue générale prise de Mergellina Napoli. Veduta generale presa da Mergellina (titel op object) Monumenten in Italië (serietitel) L'Italie monumentale et artistique, RP-P-1908-253.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Zicht_op_Napels_vanaf_de_haven_van_Mergellina_Naples._Vue_g%C3%A9n%C3%A9rale_prise_de_Mergellina_Napoli._Veduta_generale_presa_da_Mergellina_(titel_op_object)_Monumenten_in_Itali%C3%AB_(serietitel)_L%27Italie_monumentale_et_artistique,_RP-P-1908-253.jpg"
+    },
+    {
+      "oldId": "wm-v3-133246105",
+      "commonsPageId": 133246105,
+      "title": "Paris dans sa splendeur. Cour du Louvre. Paris Musées 20230618124507.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._Cour_du_Louvre._Paris_Mus%C3%A9es_20230618124507.jpg"
+    },
+    {
+      "oldId": "wm-v3-84985338",
+      "commonsPageId": 84985338,
+      "title": "Zicht op de Villa Poggio Reale met bomenlaan in Napels Naples. Jardin Royal Napoli. Villa Reale (titel op object) Monumenten in Italië (serietitel) L'Italie monumentale et artistique (serietitel), RP-P-1908-251.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Zicht_op_de_Villa_Poggio_Reale_met_bomenlaan_in_Napels_Naples._Jardin_Royal_Napoli._Villa_Reale_(titel_op_object)_Monumenten_in_Itali%C3%AB_(serietitel)_L%27Italie_monumentale_et_artistique_(serietitel),_RP-P-1908-251.jpg"
+    },
+    {
+      "oldId": "wm-v3-84956242",
+      "commonsPageId": 84956242,
+      "title": "Gezicht op de Église Saint-Étienne te Elbeuf Eglise St. Etienne à Elbeuf vue Nord-Est (titel op object), RP-P-2015-26-1643.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_%C3%89glise_Saint-%C3%89tienne_te_Elbeuf_Eglise_St._Etienne_%C3%A0_Elbeuf_vue_Nord-Est_(titel_op_object),_RP-P-2015-26-1643.jpg"
+    },
+    {
+      "oldId": "wm-v3-84959614",
+      "commonsPageId": 84959614,
+      "title": "Interieur van de Bibliothèque du conservatoire des arts et métiers Bibliothèque du conservatoire des arts et métiers (ancien refectoire de l'abbaye St Martin des Champs) (titel op object), RP-P-2015-26-1660.jpg",
+      "verdict": "CONFIRMED_FELIX_BENOIST",
+      "verifiedArtist": "Félix Benoist (1818–1896)",
+      "reason": "Авторство Félix Benoist прямо подтверждено в описании файла и категориях оригинала (Rijksmuseum, Nantes et la Loire-Inférieure, 1848–1860).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Interieur_van_de_Biblioth%C3%A8que_du_conservatoire_des_arts_et_m%C3%A9tiers_Biblioth%C3%A8que_du_conservatoire_des_arts_et_m%C3%A9tiers_(ancien_refectoire_de_l%27abbaye_St_Martin_des_Champs)_(titel_op_object),_RP-P-2015-26-1660.jpg"
+    },
+    {
+      "oldId": "vam-v3-O672864",
+      "title": "A New Book of Different Trophies",
+      "verdict": "REJECTED_HOMONYM_ANTOINE_BENOIST_18C",
+      "verifiedArtist": "Vivarès, François (designer); Antoine Benoist (printmaker); Vivarès, François (publisher)",
+      "reason": "Автор — Antoine Benoist (1721–1770), гравёр XVIII века (не Филипп/Феликс Бенуа).",
+      "evidenceUrl": "https://collections.vam.ac.uk/item/O672864"
+    },
+    {
+      "oldId": "vam-v3-O576725",
+      "title": "Print",
+      "verdict": "REJECTED_HOMONYM_MADAME_BENOIST",
+      "verifiedArtist": "Rossin (engraver); Leymerie (Madame) (fashion designer); Madame Benoist (fashion designer); Madame Dasse (milliner)",
+      "reason": "Автор — Madame Benoist (модельер), не Филипп/Феликс Бенуа.",
+      "evidenceUrl": "https://collections.vam.ac.uk/item/O576725"
+    },
+    {
+      "oldId": "vam-v3-O621412",
+      "title": "The Four Elements",
+      "verdict": "REJECTED_HOMONYM_ANTOINE_BENOIST_18C",
+      "verifiedArtist": "Daniel Dodd (designer); Mason, James (printmaker); A. Benoist (printmaker); Vivarès, François (publisher)",
+      "reason": "Автор — Antoine Benoist (1721–1770), гравёр XVIII века (не Филипп/Феликс Бенуа).",
+      "evidenceUrl": "https://collections.vam.ac.uk/item/O621412"
+    },
+    {
+      "oldId": "gc-benoist-15758378",
+      "commonsPageId": 15758378,
+      "title": "Frond, Benoist - Passeio Público, Salvador, Bahia.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Frond,_Benoist_-_Passeio_P%C3%BAblico,_Salvador,_Bahia.jpg"
+    },
+    {
+      "oldId": "gc-benoist-30008765",
+      "commonsPageId": 30008765,
+      "title": "Chateau des Tuileries, côté du carrousel, ca. 1833-39.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_des_Tuileries,_c%C3%B4t%C3%A9_du_carrousel,_ca._1833-39.jpg"
+    },
+    {
+      "oldId": "gc-benoist-30009085",
+      "commonsPageId": 30009085,
+      "title": "Chateau des Tuileries, côté du carrousel, ca. 1833-39 II.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_des_Tuileries,_c%C3%B4t%C3%A9_du_carrousel,_ca._1833-39_II.jpg"
+    },
+    {
+      "oldId": "gc-benoist-51555688",
+      "commonsPageId": 51555688,
+      "title": "Cloister of the Colegio de San Gregorio in Valladolid 1850 Jenaro Pérez Villaamil.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Cloister_of_the_Colegio_de_San_Gregorio_in_Valladolid_1850_Jenaro_P%C3%A9rez_Villaamil.jpg"
+    },
+    {
+      "oldId": "gc-benoist-51557367",
+      "commonsPageId": 51557367,
+      "title": "Details of the cloister of S. Gregorio in Valladolid 1850 Villaamil Benois tBayot.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Details_of_the_cloister_of_S._Gregorio_in_Valladolid_1850_Villaamil_Benois_tBayot.jpg"
+    },
+    {
+      "oldId": "gc-benoist-62317596",
+      "commonsPageId": 62317596,
+      "title": "Barthélemy Mercier (1734-1799), abbé de Saint-Léger de Soissons (1767-).jpg",
+      "verdict": "REJECTED_HOMONYM_GUILLAUME_PHILIPPE_BENOIST_18C",
+      "verifiedArtist": "Guillaume-Philippe Benoist (1725–1770)",
+      "reason": "Однофамилец XVIII века (гравёр Guillaume-Philippe Benoist, 1725–1770). Исключён из канона XIX века.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Barth%C3%A9lemy_Mercier_(1734-1799),_abb%C3%A9_de_Saint-L%C3%A9ger_de_Soissons_(1767-).jpg"
+    },
+    {
+      "oldId": "gc-benoist-63790649",
+      "commonsPageId": 63790649,
+      "title": "Colonne Vendôme vue de la rue de Castiglione.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Colonne_Vend%C3%B4me_vue_de_la_rue_de_Castiglione.jpg"
+    },
+    {
+      "oldId": "gc-benoist-66371617",
+      "commonsPageId": 66371617,
+      "title": "Chateau des Tuileries, côté du carrousel Palace of the Tuileries, side of the carrousel - - dessiné d'apre nature et lith- par Ph. Benoist ; figures par A. Bayot ; lith. de Gihaut frères LCCN2013650023.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_des_Tuileries,_c%C3%B4t%C3%A9_du_carrousel_Palace_of_the_Tuileries,_side_of_the_carrousel_-_-_dessin%C3%A9_d%27apre_nature_et_lith-_par_Ph._Benoist_;_figures_par_A._Bayot_;_lith._de_Gihaut_fr%C3%A8res_LCCN2013650023.jpg"
+    },
+    {
+      "oldId": "gc-benoist-67326348",
+      "commonsPageId": 67326348,
+      "title": "1844, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 2, Antigua al lado de la de Visagra.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:1844,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_2,_Antigua_al_lado_de_la_de_Visagra.jpg"
+    },
+    {
+      "oldId": "gc-benoist-67326439",
+      "commonsPageId": 67326439,
+      "title": "1844, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 2, Antigua al lado de la de Visagra (cropped).jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:1844,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_2,_Antigua_al_lado_de_la_de_Visagra_(cropped).jpg"
+    },
+    {
+      "oldId": "gc-benoist-67337342",
+      "commonsPageId": 67337342,
+      "title": "1844, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 2, Puerta del Hospital de Santa Cruz en Toledo.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:1844,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_2,_Puerta_del_Hospital_de_Santa_Cruz_en_Toledo.jpg"
+    },
+    {
+      "oldId": "gc-benoist-67382073",
+      "commonsPageId": 67382073,
+      "title": "1844, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 2, Vista interior de la puerta de Santa Catalina en la catedral de Toledo.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:1844,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_2,_Vista_interior_de_la_puerta_de_Santa_Catalina_en_la_catedral_de_Toledo.jpg"
+    },
+    {
+      "oldId": "gc-benoist-67417238",
+      "commonsPageId": 67417238,
+      "title": "1842, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 1, Escalera del Hospital de Santa Cruz en Toledo.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:1842,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_1,_Escalera_del_Hospital_de_Santa_Cruz_en_Toledo.jpg"
+    },
+    {
+      "oldId": "gc-benoist-67432439",
+      "commonsPageId": 67432439,
+      "title": "1842, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 1, Claustro del Colegio de San Gregorio en Valladolid.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:1842,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_1,_Claustro_del_Colegio_de_San_Gregorio_en_Valladolid.jpg"
+    },
+    {
+      "oldId": "gc-benoist-67432490",
+      "commonsPageId": 67432490,
+      "title": "1842, España artística y monumental, vistas y descripción de los sitios y monumentos más notables de españa, vol 1, Detalles del claustro del Colegio de San Gregorio en Valladolid.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:1842,_Espa%C3%B1a_art%C3%ADstica_y_monumental,_vistas_y_descripci%C3%B3n_de_los_sitios_y_monumentos_m%C3%A1s_notables_de_espa%C3%B1a,_vol_1,_Detalles_del_claustro_del_Colegio_de_San_Gregorio_en_Valladolid.jpg"
+    },
+    {
+      "oldId": "gc-benoist-74574655",
+      "commonsPageId": 74574655,
+      "title": "6. Rio de Janeiro da Ilha das Cobras.jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:6._Rio_de_Janeiro_da_Ilha_das_Cobras.jpg"
+    },
+    {
+      "oldId": "gc-benoist-90321968",
+      "commonsPageId": 90321968,
+      "title": "Entrée du Palais Episcopal, & Porche latéral du nord de la Cathédrale de Chartres (BM 1982,U.398).jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_du_Palais_Episcopal,_%26_Porche_lat%C3%A9ral_du_nord_de_la_Cath%C3%A9drale_de_Chartres_(BM_1982,U.398).jpg"
+    },
+    {
+      "oldId": "gc-benoist-90371940",
+      "commonsPageId": 90371940,
+      "title": "Cathédrale de Chartres - Clôture du Choeur (BM 1949,0316.23).jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_de_Chartres_-_Cl%C3%B4ture_du_Choeur_(BM_1949,0316.23).jpg"
+    },
+    {
+      "oldId": "gc-benoist-95261326",
+      "commonsPageId": 95261326,
+      "title": "Brama Slawkowska w Krakowie 1846 (93132986).jpg",
+      "verdict": "CONFIRMED_PHILIPPE_BENOIST",
+      "verifiedArtist": "Philippe Benoist (1813–ca. 1905)",
+      "reason": "Авторство Philippe Benoist прямо подтверждено в музейном/библиографическом описании файла на Commons (в т. ч. серии España artística y monumental, Brazil Pitoresco, Rijksmuseum, British Museum, Musée Carnavalet).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Brama_Slawkowska_w_Krakowie_1846_(93132986).jpg"
+    },
+    {
+      "oldId": "gc-benoist-3574891",
+      "commonsPageId": 3574891,
+      "title": "Benois Triumphal Gate 1848.jpg",
+      "verdict": "CONFIRMED_FELIX_BENOIST",
+      "verifiedArtist": "Félix Benoist (1818–1896)",
+      "reason": "Авторство Félix Benoist прямо подтверждено в описании файла и категориях оригинала (Rijksmuseum, Nantes et la Loire-Inférieure, 1848–1860).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Benois_Triumphal_Gate_1848.jpg"
+    },
+    {
+      "oldId": "gc-benoist-12111246",
+      "commonsPageId": 12111246,
+      "title": "Chateau Clisson au XIXe.jpg",
+      "verdict": "CONFIRMED_FELIX_BENOIST",
+      "verifiedArtist": "Félix Benoist (1818–1896)",
+      "reason": "Авторство Félix Benoist прямо подтверждено в описании файла и категориях оригинала (Rijksmuseum, Nantes et la Loire-Inférieure, 1848–1860).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_Clisson_au_XIXe.jpg"
+    },
+    {
+      "oldId": "gc-benoist-25044320",
+      "commonsPageId": 25044320,
+      "title": "Chateau chateaubriant 1850.jpg",
+      "verdict": "CONFIRMED_FELIX_BENOIST",
+      "verifiedArtist": "Félix Benoist (1818–1896)",
+      "reason": "Авторство Félix Benoist прямо подтверждено в описании файла и категориях оригинала (Rijksmuseum, Nantes et la Loire-Inférieure, 1848–1860).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_chateaubriant_1850.jpg"
+    },
+    {
+      "oldId": "gc-benoist-104224098",
+      "commonsPageId": 104224098,
+      "title": "La rivière d'Erdre et le château de la Gascherie.png",
+      "verdict": "CONFIRMED_FELIX_BENOIST",
+      "verifiedArtist": "Félix Benoist (1818–1896)",
+      "reason": "Авторство Félix Benoist прямо подтверждено в описании файла и категориях оригинала (Rijksmuseum, Nantes et la Loire-Inférieure, 1848–1860).",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:La_rivi%C3%A8re_d%27Erdre_et_le_ch%C3%A2teau_de_la_Gascherie.png"
+    },
+    {
+      "oldId": "gc-benoist-42312226",
+      "commonsPageId": 42312226,
+      "title": "PLANCHE 20.jpg",
+      "verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+      "verifiedArtist": "Chapuis del. Extrait de \"Paris dans sa splendeur\".",
+      "reason": "Лист относится к альбомам Charpentier (Paris dans sa splendeur / La Bretagne contemporaine), но выполнен другим художником серии (Bayot, Cicéri, Chapuy, Fichot или Lalaisse), без подтверждённого участия Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:PLANCHE_20.jpg"
+    },
+    {
+      "oldId": "gc-benoist-130828800",
+      "commonsPageId": 130828800,
+      "title": "PRISE DE LA BASTILLE 14 juillet 1789, G.27792.jpg",
+      "verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+      "verifiedArtist": "Lalaisse, François Hippolyte (Nancy, en 1812 - Paris, en 1884), dessinateur",
+      "reason": "Лист относится к альбомам Charpentier (Paris dans sa splendeur / La Bretagne contemporaine), но выполнен другим художником серии (Bayot, Cicéri, Chapuy, Fichot или Lalaisse), без подтверждённого участия Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:PRISE_DE_LA_BASTILLE_14_juillet_1789,_G.27792.jpg"
+    },
+    {
+      "oldId": "gc-benoist-131857468",
+      "commonsPageId": 131857468,
+      "title": "Paris dans sa splendeur - Histoire.Mgneur Affre, Archevêque de Paris, blessé mortellementSur la barricade du Faubourg , G.23339.jpg",
+      "verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+      "verifiedArtist": "Bayot, A., dessinateur-lithographe",
+      "reason": "Лист относится к альбомам Charpentier (Paris dans sa splendeur / La Bretagne contemporaine), но выполнен другим художником серии (Bayot, Cicéri, Chapuy, Fichot или Lalaisse), без подтверждённого участия Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_-_Histoire.Mgneur_Affre,_Archev%C3%AAque_de_Paris,_bless%C3%A9_mortellementSur_la_barricade_du_Faubourg_,_G.23339.jpg"
+    },
+    {
+      "oldId": "gc-benoist-137103814",
+      "commonsPageId": 137103814,
+      "title": "Eglise Ste Clotilde. G.25283.jpg",
+      "verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+      "verifiedArtist": "Fichot, Michel Charles (Troyes, 06–06–1817 - Paris, 07–07–1903), dessinateur-lithographe",
+      "reason": "Лист относится к альбомам Charpentier (Paris dans sa splendeur / La Bretagne contemporaine), но выполнен другим художником серии (Bayot, Cicéri, Chapuy, Fichot или Lalaisse), без подтверждённого участия Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Eglise_Ste_Clotilde._G.25283.jpg"
+    },
+    {
+      "oldId": "gc-benoist-139310177",
+      "commonsPageId": 139310177,
+      "title": "Tournoi célébré le 29 juin 1559, G.41115.jpg",
+      "verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+      "verifiedArtist": "Bayot, A., dessinateur-lithographe",
+      "reason": "Лист относится к альбомам Charpentier (Paris dans sa splendeur / La Bretagne contemporaine), но выполнен другим художником серии (Bayot, Cicéri, Chapuy, Fichot или Lalaisse), без подтверждённого участия Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Tournoi_c%C3%A9l%C3%A9br%C3%A9_le_29_juin_1559,_G.41115.jpg"
+    },
+    {
+      "oldId": "gc-benoist-139972170",
+      "commonsPageId": 139972170,
+      "title": "Paris dans sa splendeur Champ de Mars et Ecole Militaire Vue prise du Trocadéro, G.25181 (1 of 2).jpg",
+      "verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+      "verifiedArtist": "Ciceri, Eugène (Paris, 23–01–1813 - en 1890), dessinateur-lithographe",
+      "reason": "Лист относится к альбомам Charpentier (Paris dans sa splendeur / La Bretagne contemporaine), но выполнен другим художником серии (Bayot, Cicéri, Chapuy, Fichot или Lalaisse), без подтверждённого участия Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Champ_de_Mars_et_Ecole_Militaire_Vue_prise_du_Trocad%C3%A9ro,_G.25181_(1_of_2).jpg"
+    },
+    {
+      "oldId": "gc-benoist-139972178",
+      "commonsPageId": 139972178,
+      "title": "Paris dans sa splendeur Champ de Mars et Ecole Militaire Vue prise du Trocadéro, G.25181 (2 of 2).jpg",
+      "verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+      "verifiedArtist": "Ciceri, Eugène (Paris, 23–01–1813 - en 1890), dessinateur-lithographe",
+      "reason": "Лист относится к альбомам Charpentier (Paris dans sa splendeur / La Bretagne contemporaine), но выполнен другим художником серии (Bayot, Cicéri, Chapuy, Fichot или Lalaisse), без подтверждённого участия Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur_Champ_de_Mars_et_Ecole_Militaire_Vue_prise_du_Trocad%C3%A9ro,_G.25181_(2_of_2).jpg"
+    },
+    {
+      "oldId": "gc-benoist-139972244",
+      "commonsPageId": 139972244,
+      "title": "Paris dans sa splendeur. Musée d'artillerie. G.30722.jpg",
+      "verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+      "verifiedArtist": "Bayot, A., dessinateur-lithographe",
+      "reason": "Лист относится к альбомам Charpentier (Paris dans sa splendeur / La Bretagne contemporaine), но выполнен другим художником серии (Bayot, Cicéri, Chapuy, Fichot или Lalaisse), без подтверждённого участия Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Paris_dans_sa_splendeur._Mus%C3%A9e_d%27artillerie._G.30722.jpg"
+    },
+    {
+      "oldId": "gc-benoist-67327072",
+      "commonsPageId": 67327072,
+      "title": "Saint-Pol-de-Léon Coupe goémon Sainte-Anne.jpg",
+      "verdict": "CONFIRMED_COAUTHOR_ALBUM_NOT_BENOIST",
+      "verifiedArtist": "François Hippolyte Lalaisse (1810-1884)",
+      "reason": "Лист относится к альбомам Charpentier (Paris dans sa splendeur / La Bretagne contemporaine), но выполнен другим художником серии (Bayot, Cicéri, Chapuy, Fichot или Lalaisse), без подтверждённого участия Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Saint-Pol-de-L%C3%A9on_Coupe_go%C3%A9mon_Sainte-Anne.jpg"
+    }
+  ],
+  "oldBenoist203ErrorsFixed": [
+    {
+      "oldId": "wm-v3-451530",
+      "title": "Jean-Philippe Rameau, detail (1771)",
+      "errorType": "HOMONYM_18C_LEAKED_INTO_CANON",
+      "resolution": "EXCLUDE — Guillaume-Philippe Benoist (1725–1770), гравёр XVIII века, не Филипп Бенуа (1813–1905).",
+      "evidenceUrl": "https://commons.wikimedia.org/?curid=451530"
+    },
+    {
+      "oldId": "gc-benoist-113411749",
+      "title": "Games at Vauxhall: Playing at Cricket (1743)",
+      "errorType": "HOMONYM_18C_LEAKED_INTO_CANON",
+      "resolution": "EXCLUDE — Guillaume-Philippe Benoist (1725–1770), гравюра 1743 г. по Ф. Хейману, не Филипп Бенуа.",
+      "evidenceUrl": "https://commons.wikimedia.org/?curid=113411749"
+    },
+    {
+      "oldId": "wm-v3-93025052",
+      "title": "Décorations de théâtre, Robert le diable, 3e acte",
+      "errorType": "UPLOADER_RESTORER_AS_ARTIST",
+      "resolution": "FIX ARTIST — заменить имя реставратора Commons \"Adam Cuerden\" на реальных авторов: Pierre-Luc-Charles Cicéri, Eugène Cicéri, Philippe Benoist, Adolphe Bayot.",
+      "evidenceUrl": "https://commons.wikimedia.org/?curid=93025052"
+    },
+    {
+      "oldId": "wm-v3-27558997 … wm-v3-27559211 (16 листов)",
+      "title": "Album de l'Île de Jersey (1870)",
+      "errorType": "UPLOADER_AS_ARTIST",
+      "resolution": "FIX ARTIST — заменить ник загрузчика Commons \"Man vyi\" на Félix Benoist (рисунок), Ph. Benoist / E. Cicéri / Sabatier / Bayot (литография), Henri Charpentier (издатель, 1870).",
+      "evidenceUrl": "https://commons.wikimedia.org/?curid=27558997"
+    },
+    {
+      "oldId": "wm-v3-133122735",
+      "title": "Paris dans sa splendeur. 51. Parc de Monceaux (La Naumachie)",
+      "errorType": "PARSED_TIMESTAMP_AS_YEAR",
+      "resolution": "FIX DATE — ошибочный год \"1512\" (извлечён из штампа файла 20230615122131) заменить на 1861 (издание Paris dans sa splendeur).",
+      "evidenceUrl": "https://commons.wikimedia.org/?curid=133122735"
+    },
+    {
+      "oldId": "wm-v3-139972191",
+      "title": "Paris dans sa splendeur — École Militaire, G.25178",
+      "errorType": "BIRTH_YEAR_AS_WORK_YEAR",
+      "resolution": "FIX DATE — год рождения художника \"1813\" заменить на 1861 (публикация Paris dans sa splendeur).",
+      "evidenceUrl": "https://commons.wikimedia.org/?curid=139972191"
+    }
+  ]
+}

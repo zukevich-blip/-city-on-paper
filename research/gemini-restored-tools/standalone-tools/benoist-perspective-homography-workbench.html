@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benoist Deep Atlas — Автономная лаборатория перспективы, гомографии и лупы (0 ₽)</title>
+  <style>
+    :root {
+      --paper: #FBF9F5;
+      --stone: #F3EFE8;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --line: #D6CEBE;
+      --accent: #9A3412;
+      --forest: #14532D;
+      --cobalt: #1E3A8A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
+    }
+    header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--line);
+      background: var(--stone);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 4px;
+    }
+    h1 { margin: 0; font-size: 24px; font-weight: 600; }
+    .sub { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; color: var(--muted); margin: 4px 0 0; max-width: 760px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      align-items: center;
+    }
+    button, select, label.file-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: var(--stone);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    button:hover:not(.active), label.file-btn:hover { border-color: var(--ink); }
+    input[type="file"] { display: none; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 20px;
+      padding: 20px 28px;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+    @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+    .stage-wrap {
+      position: relative;
+      background: #E8E2D7;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      user-select: none;
+      min-height: 480px;
+    }
+    .stage-wrap img#baseImg {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+    svg#overlaySvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .loupe {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      pointer-events: none;
+      display: none;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      background-repeat: no-repeat;
+      z-index: 20;
+    }
+    .panel {
+      background: var(--stone);
+      border: 1px solid var(--line);
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel h2 {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      margin: 0 0 4px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .metric {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+    }
+    .metric strong { color: var(--accent); display: block; margin-bottom: 3px; text-transform: uppercase; font-size: 10px; }
+    .warn {
+      border-left: 3px solid var(--accent);
+      background: var(--paper);
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #44403C;
+    }
+    .slider-row { display: flex; flex-direction: column; gap: 4px; }
+    .slider-row input { width: 100%; accent-color: var(--accent); }
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      display: none;
+    }
+    .compare-layer img { width: 100%; height: 100%; object-fit: fill; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="kicker">BENOIST DEEP ATLAS · STANDALONE ZERO-BUILD TOOL · 0 ₽</p>
+      <h1>Лаборатория перспективы, гомографии и лупы для литографий Бенуа</h1>
+      <p class="sub">
+        Автономный инструмент без зависимостей и сборки (HTML5 + SVG + Canvas). Измеряет точки схода (VP1 / VP2) и высоту горизонта, рассчитывает 4-точечную проективную гомографию (матрица 8×8) и даёт лупу до 8× для чтения подписей на камне.
+      </p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button id="btnPerspective" class="active" type="button">1. Перспектива и точки схода</button>
+    <button id="btnHomography" type="button">2. Гомография 4 точек</button>
+    <button id="btnLoupe" type="button">3. Лупа подписей (до 8×)</button>
+
+    <select id="presetSelect" aria-label="Выбор эталонной литографии Бенуа">
+      <option value="madeleine">La Madeleine (Ph. Benoist · LoC LCCN2016652452)</option>
+      <option value="louvre">Colonnade du Louvre (Ph. Benoist · Carnavalet CC0)</option>
+      <option value="sainte-chapelle">La Sainte-Chapelle, 1849 (Ph. Benoist · Carnavalet CC0)</option>
+      <option value="opera">Nouvel Opéra Garnier (Ph. Benoist · Carnavalet CC0)</option>
+    </select>
+
+    <label class="file-btn">
+      Загрузить свой лист…
+      <input id="baseUpload" type="file" accept="image/*" />
+    </label>
+    <label class="file-btn" id="overlayUploadWrap" style="display:none;">
+      Загрузить фото / план для гомографии…
+      <input id="overlayUpload" type="file" accept="image/*" />
+    </label>
+    <button id="btnReset" type="button">Сбросить линии</button>
+  </div>
+
+  <main>
+    <div class="stage-wrap" id="stageWrap">
+      <img id="baseImg" alt="Литография Бенуа" referrerpolicy="no-referrer" />
+      <div class="compare-layer" id="compareLayer"><img id="overlayImg" alt="Слой сравнения" referrerpolicy="no-referrer" /></div>
+      <svg id="overlaySvg" viewBox="0 0 1000 720" preserveAspectRatio="none"></svg>
+      <div class="loupe" id="loupe"></div>
+    </div>
+
+    <aside class="panel">
+      <div>
+        <h2 id="panelTitle">Анализ перспективы (2 пары ортогоналей)</h2>
+        <p id="panelHelp" style="margin:0;color:var(--muted);">
+          Перетаскивайте 8 опорных узлов (красные — левый фасад, синие — правый фасад). Инструмент вычислит пересечения VP1 / VP2 и наклон линии горизонта.
+        </p>
+      </div>
+
+      <div id="perspectiveMetrics">
+        <div class="metric"><strong>VP1 (левый сход)</strong><span id="outVp1">—</span></div>
+        <div class="metric" style="margin-top:8px;"><strong>VP2 (правый сход)</strong><span id="outVp2">—</span></div>
+        <div class="metric" style="margin-top:8px;"><strong>Линия горизонта (h/H от низа)</strong><span id="outHorizon">—</span></div>
+        <div class="metric" style="margin-top:8px;"><strong>Наклон горизонта</strong><span id="outTilt">—</span></div>
+      </div>
+
+      <div id="homographyControls" style="display:none;">
+        <div class="slider-row">
+          <label>Прозрачность наложения: <span id="opacityVal">55%</span></label>
+          <input id="opacitySlider" type="range" min="0" max="100" value="55" />
+        </div>
+        <div class="metric" style="margin-top:10px;"><strong>Матрица 3D-гомографии (8×8)</strong><span id="outMatrix">Перетащите 4 зелёных угла на листе</span></div>
+      </div>
+
+      <div id="loupeControls" style="display:none;">
+        <div class="slider-row">
+          <label>Увеличение лупы: <span id="zoomVal">4×</span></label>
+          <input id="zoomSlider" type="range" min="2" max="8" step="0.5" value="4" />
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;margin-top:8px;cursor:pointer;">
+          <input id="rakingToggle" type="checkbox" />
+          Усиленный контраст (чтение стёртых подписей / лисьих пятен)
+        </label>
+      </div>
+
+      <div class="warn" id="epistemicNote">
+        <strong>Методологическое предупреждение:</strong> расчётная линия горизонта и точки схода отражают <em>геометрию рисунка</em>. Художники XIX века нередко корректировали перспективу и высоту горизонта; расчётная точка наблюдения является гипотезой с указанным радиусом неопределённости, а не установленным историческим фактом.
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const PRESETS = {
+      madeleine: {
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Paris._La_Madeleine_-_Ph._Benoist_del._%3B_Imp._Lemercier%2C_Paris._LCCN2016652452.jpg/1280px-Paris._La_Madeleine_-_Ph._Benoist_del._%3B_Imp._Lemercier%2C_Paris._LCCN2016652452.jpg',
+        overlay: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Andriveau-Goujon%2C_plan_de_Paris_1860_-_Rocbo.jpg/1280px-Andriveau-Goujon%2C_plan_de_Paris_1860_-_Rocbo.jpg',
+        lines: [
+          { x1: 420, y1: 235, x2: 200, y2: 430, c: '#9A3412' },
+          { x1: 420, y1: 505, x2: 200, y2: 515, c: '#9A3412' },
+          { x1: 470, y1: 235, x2: 740, y2: 420, c: '#1E3A8A' },
+          { x1: 470, y1: 505, x2: 740, y2: 518, c: '#1E3A8A' },
+        ]
+      },
+      louvre: {
+        img: 'https://apicollections.parismusees.paris.fr/sites/default/files/styles/4k/collections/atoms/images/CAR/aze_cargtop028690_001.jpg',
+        overlay: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Andriveau-Goujon%2C_plan_de_Paris_1860_-_Rocbo.jpg/1280px-Andriveau-Goujon%2C_plan_de_Paris_1860_-_Rocbo.jpg',
+        lines: [
+          { x1: 820, y1: 210, x2: 250, y2: 445, c: '#9A3412' },
+          { x1: 820, y1: 530, x2: 250, y2: 515, c: '#9A3412' },
+          { x1: 550, y1: 300, x2: 880, y2: 425, c: '#1E3A8A' },
+          { x1: 550, y1: 515, x2: 880, y2: 510, c: '#1E3A8A' },
+        ]
+      },
+      'sainte-chapelle': {
+        img: 'https://apicollections.parismusees.paris.fr/sites/default/files/styles/4k/collections/atoms/images/CAR/aze_cargtop028376_001.jpg',
+        overlay: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Andriveau-Goujon%2C_plan_de_Paris_1860_-_Rocbo.jpg/1280px-Andriveau-Goujon%2C_plan_de_Paris_1860_-_Rocbo.jpg',
+        lines: [
+          { x1: 180, y1: 180, x2: 460, y2: 440, c: '#9A3412' },
+          { x1: 180, y1: 620, x2: 460, y2: 495, c: '#9A3412' },
+          { x1: 820, y1: 180, x2: 540, y2: 440, c: '#1E3A8A' },
+          { x1: 820, y1: 620, x2: 540, y2: 495, c: '#1E3A8A' },
+        ]
+      },
+      opera: {
+        img: 'https://apicollections.parismusees.paris.fr/sites/default/files/styles/4k/collections/atoms/images/CAR/aze_cargtop028833_001.jpg',
+        overlay: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Atlas_administratif_des_20_arrondissements_de_la_ville_de_Paris%2C_1868_-_Composite_map%2C_20_arrondissements_-_David_Rumsey.jpg/1280px-Atlas_administratif_des_20_arrondissements_de_la_ville_de_Paris%2C_1868_-_Composite_map%2C_20_arrondissements_-_David_Rumsey.jpg',
+        lines: [
+          { x1: 160, y1: 240, x2: 460, y2: 430, c: '#9A3412' },
+          { x1: 160, y1: 560, x2: 460, y2: 480, c: '#9A3412' },
+          { x1: 840, y1: 240, x2: 540, y2: 430, c: '#1E3A8A' },
+          { x1: 840, y1: 560, x2: 540, y2: 480, c: '#1E3A8A' },
+        ]
+      }
+    };
+
+    let mode = 'perspective';
+    let lines = JSON.parse(JSON.stringify(PRESETS.madeleine.lines));
+    let quad = [
+      { x: 180, y: 140 },
+      { x: 820, y: 140 },
+      { x: 840, y: 580 },
+      { x: 160, y: 580 }
+    ];
+    let dragTarget = null;
+
+    const baseImg = document.getElementById('baseImg');
+    const overlayImg = document.getElementById('overlayImg');
+    const compareLayer = document.getElementById('compareLayer');
+    const svg = document.getElementById('overlaySvg');
+    const stageWrap = document.getElementById('stageWrap');
+    const loupe = document.getElementById('loupe');
+
+    function intersect(l1, l2) {
+      const a1 = l1.y2 - l1.y1, b1 = l1.x1 - l1.x2, c1 = a1 * l1.x1 + b1 * l1.y1;
+      const a2 = l2.y2 - l2.y1, b2 = l2.x1 - l2.x2, c2 = a2 * l2.x1 + b2 * l2.y1;
+      const det = a1 * b2 - a2 * b1;
+      if (Math.abs(det) < 1e-4) return null;
+      return { x: (b2 * c1 - b1 * c2) / det, y: (a1 * c2 - a2 * c1) / det };
+    }
+
+    function solve8x8(A, b) {
+      const n = 8;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let i = 0; i < n; i++) {
+        let maxR = i;
+        for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[maxR][i])) maxR = r;
+        [M[i], M[maxR]] = [M[maxR], M[i]];
+        const piv = M[i][i];
+        if (Math.abs(piv) < 1e-10) return null;
+        for (let c = i; c <= n; c++) M[i][c] /= piv;
+        for (let r = 0; r < n; r++) {
+          if (r === i) continue;
+          const f = M[r][i];
+          for (let c = i; c <= n; c++) M[r][c] -= f * M[i][c];
+        }
+      }
+      return M.map((r) => r[n]);
+    }
+
+    function applyHomography() {
+      const w = stageWrap.clientWidth || 1000;
+      const h = stageWrap.clientHeight || 720;
+      const src = [[0,0],[w,0],[w,h],[0,h]];
+      const dst = quad.map((p) => [(p.x / 1000) * w, (p.y / 720) * h]);
+      const A = [], b = [];
+      for (let i = 0; i < 4; i++) {
+        const [x, y] = src[i], [u, v] = dst[i];
+        A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+        A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+      }
+      const H = solve8x8(A, b);
+      if (!H) return;
+      const m3d = `matrix3d(${H[0]},${H[3]},0,${H[6]},${H[1]},${H[4]},0,${H[7]},0,0,1,0,${H[2]},${H[5]},0,1)`;
+      compareLayer.style.transform = m3d;
+      document.getElementById('outMatrix').textContent = `h00=${H[0].toFixed(3)} h01=${H[1].toFixed(3)} tx=${H[2].toFixed(1)}px | h10=${H[3].toFixed(3)} h11=${H[4].toFixed(3)} ty=${H[5].toFixed(1)}px`;
+    }
+
+    function render() {
+      svg.innerHTML = '';
+      if (mode === 'perspective') {
+        compareLayer.style.display = 'none';
+        const vp1 = intersect(lines[0], lines[1]);
+        const vp2 = intersect(lines[2], lines[3]);
+        if (vp1 && vp2) {
+          const hLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          hLine.setAttribute('x1', String(vp1.x)); hLine.setAttribute('y1', String(vp1.y));
+          hLine.setAttribute('x2', String(vp2.x)); hLine.setAttribute('y2', String(vp2.y));
+          hLine.setAttribute('stroke', '#14532D'); hLine.setAttribute('stroke-width', '2.5');
+          hLine.setAttribute('stroke-dasharray', '8 5');
+          svg.appendChild(hLine);
+          const avgY = (vp1.y + vp2.y) / 2;
+          const hRatio = Math.max(0, Math.min(1, 1 - avgY / 720));
+          const tilt = (Math.atan2(vp2.y - vp1.y, vp2.x - vp1.x) * 180) / Math.PI;
+          document.getElementById('outVp1').textContent = `x=${(vp1.x/10).toFixed(1)}%, y=${(vp1.y/7.2).toFixed(1)}%`;
+          document.getElementById('outVp2').textContent = `x=${(vp2.x/10).toFixed(1)}%, y=${(vp2.y/7.2).toFixed(1)}%`;
+          document.getElementById('outHorizon').textContent = `${(hRatio*100).toFixed(1)}% от нижнего края`;
+          document.getElementById('outTilt').textContent = `${tilt.toFixed(2)}°`;
+        }
+        lines.forEach((l, idx) => {
+          const vp = idx < 2 ? vp1 : vp2;
+          if (vp) {
+            const ext = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            ext.setAttribute('x1', l.x1); ext.setAttribute('y1', l.y1);
+            ext.setAttribute('x2', vp.x); ext.setAttribute('y2', vp.y);
+            ext.setAttribute('stroke', l.c); ext.setAttribute('stroke-width', '1.4'); ext.setAttribute('opacity', '0.55');
+            svg.appendChild(ext);
+          }
+          const el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          el.setAttribute('x1', l.x1); el.setAttribute('y1', l.y1);
+          el.setAttribute('x2', l.x2); el.setAttribute('y2', l.y2);
+          el.setAttribute('stroke', l.c); el.setAttribute('stroke-width', '3');
+          svg.appendChild(el);
+          [['x1','y1'],['x2','y2']].forEach(([kx, ky]) => {
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', l[kx]); c.setAttribute('cy', l[ky]); c.setAttribute('r', '8');
+            c.setAttribute('fill', '#FBF9F5'); c.setAttribute('stroke', l.c); c.setAttribute('stroke-width', '2.5');
+            c.style.cursor = 'grab';
+            c.addEventListener('pointerdown', (e) => { e.stopPropagation(); dragTarget = { type: 'line', idx, kx, ky }; });
+            svg.appendChild(c);
+          });
+        });
+      } else if (mode === 'homography') {
+        compareLayer.style.display = 'block';
+        compareLayer.style.opacity = String(Number(document.getElementById('opacitySlider').value) / 100);
+        applyHomography();
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', quad.map((p) => `${p.x},${p.y}`).join(' '));
+        poly.setAttribute('fill', 'none'); poly.setAttribute('stroke', '#14532D'); poly.setAttribute('stroke-width', '2.5');
+        svg.appendChild(poly);
+        quad.forEach((p, idx) => {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', '10');
+          c.setAttribute('fill', '#14532D'); c.setAttribute('stroke', '#FBF9F5'); c.setAttribute('stroke-width', '2');
+          c.style.cursor = 'grab';
+          c.addEventListener('pointerdown', (e) => { e.stopPropagation(); dragTarget = { type: 'quad', idx }; });
+          svg.appendChild(c);
+        });
+      } else {
+        compareLayer.style.display = 'none';
+      }
+    }
+
+    function toSvgCoords(e) {
+      const rect = svg.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.min(1000, ((e.clientX - rect.left) / rect.width) * 1000)),
+        y: Math.max(0, Math.min(720, ((e.clientY - rect.top) / rect.height) * 720)),
+      };
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (dragTarget) {
+        const pt = toSvgCoords(e);
+        if (dragTarget.type === 'line') {
+          lines[dragTarget.idx][dragTarget.kx] = pt.x;
+          lines[dragTarget.idx][dragTarget.ky] = pt.y;
+        } else if (dragTarget.type === 'quad') {
+          quad[dragTarget.idx] = pt;
+        }
+        render();
+      }
+      if (mode === 'loupe') {
+        const rect = stageWrap.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x >= 0 && y >= 0 && x <= rect.width && y <= rect.height) {
+          const z = Number(document.getElementById('zoomSlider').value);
+          loupe.style.display = 'block';
+          loupe.style.left = `${x - 105}px`;
+          loupe.style.top = `${y - 105}px`;
+          loupe.style.backgroundImage = `url("${baseImg.src}")`;
+          loupe.style.backgroundSize = `${rect.width * z}px ${rect.height * z}px`;
+          loupe.style.backgroundPosition = `${-(x * z - 105)}px ${-(y * z - 105)}px`;
+          loupe.style.filter = document.getElementById('rakingToggle').checked ? 'contrast(1.48) saturate(1.15)' : 'none';
+        } else {
+          loupe.style.display = 'none';
+        }
+      }
+    });
+    window.addEventListener('pointerup', () => { dragTarget = null; });
+
+    function setMode(m) {
+      mode = m;
+      loupe.style.display = 'none';
+      ['btnPerspective','btnHomography','btnLoupe'].forEach((id) => document.getElementById(id).classList.remove('active'));
+      document.getElementById(m === 'perspective' ? 'btnPerspective' : m === 'homography' ? 'btnHomography' : 'btnLoupe').classList.add('active');
+      document.getElementById('perspectiveMetrics').style.display = m === 'perspective' ? 'block' : 'none';
+      document.getElementById('homographyControls').style.display = m === 'homography' ? 'block' : 'none';
+      document.getElementById('overlayUploadWrap').style.display = m === 'homography' ? 'inline-block' : 'none';
+      document.getElementById('loupeControls').style.display = m === 'loupe' ? 'block' : 'none';
+      document.getElementById('panelTitle').textContent =
+        m === 'perspective' ? 'Анализ перспективы (2 пары ортогоналей)' :
+        m === 'homography' ? 'Проективная гомография 4 точек (8×8)' :
+        'Музейная лупа подписей и бумаги (до 8×)';
+      render();
+    }
+
+    function loadPreset(key) {
+      const p = PRESETS[key] || PRESETS.madeleine;
+      baseImg.src = p.img;
+      overlayImg.src = p.overlay;
+      lines = JSON.parse(JSON.stringify(p.lines));
+      render();
+    }
+
+    document.getElementById('btnPerspective').onclick = () => setMode('perspective');
+    document.getElementById('btnHomography').onclick = () => setMode('homography');
+    document.getElementById('btnLoupe').onclick = () => setMode('loupe');
+    document.getElementById('presetSelect').onchange = (e) => loadPreset(e.target.value);
+    document.getElementById('btnReset').onclick = () => loadPreset(document.getElementById('presetSelect').value);
+    document.getElementById('opacitySlider').oninput = (e) => {
+      document.getElementById('opacityVal').textContent = `${e.target.value}%`;
+      render();
+    };
+    document.getElementById('zoomSlider').oninput = (e) => {
+      document.getElementById('zoomVal').textContent = `${e.target.value}×`;
+    };
+    document.getElementById('baseUpload').onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (f) { baseImg.src = URL.createObjectURL(f); render(); }
+    };
+    document.getElementById('overlayUpload').onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (f) { overlayImg.src = URL.createObjectURL(f); render(); }
+    };
+    window.addEventListener('resize', render);
+
+    loadPreset('madeleine');
+  </script>
+</body>
+</html>

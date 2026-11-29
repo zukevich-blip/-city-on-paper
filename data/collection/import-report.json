@@ -1,0 +1,30 @@
+{
+ "records": 290,
+ "enriched_works": 68,
+ "works_with_conflicting_claims": 0,
+ "candidates_clean": 14,
+ "quarantined": 39,
+ "claims_needing_source_review": 0,
+ "reasons": [
+  [
+   "fund_id_copy_mismatch",
+   22
+  ],
+  [
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision",
+   9
+  ],
+  [
+   "duplicate_of_fund",
+   5
+  ],
+  [
+   "no_open_licence_marker",
+   2
+  ],
+  [
+   "aspect_mismatch_with_our_image_0.60",
+   1
+  ]
+ ]
+}

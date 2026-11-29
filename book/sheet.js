@@ -7,7 +7,7 @@
   B.sheetViewerUnmount = () => disposeViewer?.();
   const model = () => M || (M = fetch("sheet-model.json").then((r) => r.json()).then((d) => d.works).catch(() => ({})));
   const STEPS = [["list", "Лист"], ["stand", "Точка стояния"], ["then", "Тогда и сейчас"], ["around", "Вокруг"], ["inside", "Внутри"]];
-  const BASIS = { sheet: "лист целиком", image: "изображение", plate: "оттиск с доски" };
+  const BASIS = { sheet: "лист целиком", image: "изображение (оттиск, «Oeuvre»)", plate: "оттиск с доски", mount: "музейный монтаж, подложка" };
   const mm = (m) => `${m.height_mm} × ${m.width_mm} мм (${BASIS[m.basis] || "что измерено, не указано"}, <a href="${E(B.safe(m.source_url))}" target="_blank" rel="noopener">${E(m.source_name)} ↗</a>)`;
   const src = (o) => (o && o.source_url ? ` <a href="${E(B.safe(o.source_url))}" target="_blank" rel="noopener">источник ↗</a>` : "");
 
@@ -55,6 +55,7 @@
         <dt>Произведение</dt><dd>${E([w.series && `серия «${w.series}»`, w.plate_no && `№ ${w.plate_no} (по названию записи)`, w.technique, w.date_text && `дата: ${w.date_text}`].filter(Boolean).join(" · ") || "серия, номер и дата в записи не указаны")}</dd>
         <dt>Издание</dt><dd>${ed.conflict ? "источники расходятся: " + ed.claims.map((c) => E([c.publisher, c.printer, c.issue].filter(Boolean).join(", ")) + " (" + E(c.source_name) + ")").join("; ") : ed.publishers.length || ed.printers.length ? E([ed.publishers.length && "издатель: " + ed.publishers.join(", "), ed.printers.length && "печатник: " + ed.printers.join(", "), ed.issue && "выпуск: " + ed.issue].filter(Boolean).join("; ")) + src(ed) : "издатель и печатник в записи с ролью не названы"}</dd>
         <dt>Состояние оттиска</dt><dd>${st.conflict ? "источники расходятся: " + st.claims.map((c) => E(c.label) + " (" + E(c.source_name) + ")").join("; ") : st.label ? E(st.label) + src(st) : "не указано в источниках"}</dd>
+        <dt>Надписи на листе</dt><dd>${(w.inscriptions || []).length ? w.inscriptions.map((i) => E(i.text) + " (" + E(i.source_name) + ")").join("<br>") : "не указаны в источниках"}</dd>
         <dt>Размер</dt><dd>${ph.measurements.length ? ph.measurements.map(mm).join("<br>") + (ph.conflict.length ? "<br><b>Источники расходятся для: " + ph.conflict.map((b) => E(BASIS[b] || b)).join(", ") + ".</b>" : "") : "не указан: ждём сверку с каталогом"}</dd></dl>
       ${mine}</section>`;
   };

@@ -69,6 +69,8 @@ def enrich(e: dict, x: dict) -> None:
             e["work"][{"series": "series_basis", "plate_no": "plate_basis", "date": "date_basis"}[slot]] = "источник: " + cs[0]["source_name"]
         elif cs and slot in e["work"]["conflicts"]:
             e["work"].setdefault("claims", {})[slot] = [{"value": c["value"], **src(c)} for c in cs]
+    ins = [c for c in (x.get("work") or {}).get("inscription", []) if public(c)]
+    e["work"]["inscriptions"] = [{"text": c["value"], **src(c)} for c in ins]
     e["refs"] = [{"ref": c["ref"], **src(c)} for c in x.get("refs", []) if public(c)]
 
 

@@ -1,0 +1,3306 @@
+{
+ "bs-parismusees-320289563": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 433.0,
+     "width_mm": 600.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289563/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 502.0,
+     "width_mm": 702.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289563/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Joseph Daziaro (Paris / Moscou / Saint-Pétersbourg)",
+    "printer": "Imprimerie Lemercier & Cie (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289563/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris / Boulevart des Italiens (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289563/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320289583": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 375.0,
+     "width_mm": 485.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289583/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 502.0,
+     "width_mm": 652.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289583/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289583/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris. / (11) / Views of Paris / Le Boulevart des Italiens. / The Boulevart des Italiens. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289583/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320291945": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 574.0,
+     "width_mm": 405.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291945/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 645.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291945/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291945/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris./ (26)/ Views of Paris./ Notre-Dame./ Cathédrale de Paris./ Notre-Dame/ Paris' Cathedral. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291945/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320290399": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 418.0,
+     "width_mm": 570.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290399/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290399/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris / Galerie d'Orléans, au Palais Royal. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290399/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320288755": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 412.0,
+     "width_mm": 544.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288755/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 490.0,
+     "width_mm": 650.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288755/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "work": {
+   "inscription": [
+    {
+     "value": "(Vues de Paris) / Le Louvre achevé et la Nouvelle rue de Rivoli (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288755/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320292326": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 415.0,
+     "width_mm": 575.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292326/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292326/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues du Panthéon. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292326/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320292157": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 521.0,
+     "width_mm": 369.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292157/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 702.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292157/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292157/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris. (7) / Views of Paris. / Colonne de la place Vendôme. Colomn of the Place Vendome. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292157/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320150715": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 427.0,
+     "width_mm": 552.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320150715/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "work": {
+   "inscription": [
+    {
+     "value": "Vue générale des Expositions, prise du côté de l'annexe. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320150715/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320290066": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 652.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290066/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 650.0,
+     "width_mm": 496.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290066/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": null,
+    "printer": "Imprimerie Thierry Frères (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290066/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "La Sainte Chapelle de Paris / Inaugurée pour la Cérémonie de l'Institution de la Magistrature (3 Novembre 1849). (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290066/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320291197": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 410.0,
+     "width_mm": 547.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291197/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 498.0,
+     "width_mm": 650.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291197/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291197/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Palais du Luxembourg. / Côté jardin. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291197/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "gm-parismusees-320288773": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 432.0,
+     "width_mm": 542.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288773/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 502.0,
+     "width_mm": 653.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288773/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "work": {
+   "inscription": [
+    {
+     "value": "(Vues de Paris) / Le Louvre achevé et la Nouvelle rue de Rivoli (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288773/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320294285": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 415.0,
+     "width_mm": 570.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294285/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 515.0,
+     "width_mm": 660.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294285/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294285/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris // Le Château d'Eau / Marché aux Fleurs (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294285/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320290954": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 397.0,
+     "width_mm": 575.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290954/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 500.0,
+     "width_mm": 650.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290954/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290954/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris. / Eglise St Sulpice. Eglise St Etienne du Mont. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290954/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320291211": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 404.0,
+     "width_mm": 497.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291211/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 450.0,
+     "width_mm": 545.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291211/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291211/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris / Rue de Rivoli / Ministères des Finances et de la Marine. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291211/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320291262": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 394.0,
+     "width_mm": 573.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291262/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 498.0,
+     "width_mm": 650.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291262/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291262/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris / (9) / Views of Paris / Bourse et Tribunal de Commerce. / The Bourse and Tribunal of Commerce. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291262/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-200009791": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 328.0,
+     "width_mm": 448.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/200009791/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 400.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/200009791/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/200009791/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "La Halle et la fontaine des innocents. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/200009791/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320175609": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 274.0,
+     "width_mm": 378.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320175609/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 328.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320175609/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320175609/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris dans sa splendeur. - Histoire. / Grand carrousel sous Louis XIV, (5 et 6 juin 1662) / d'après une gravure de cette époque",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320175609/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320262846": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 308.0,
+     "width_mm": 450.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320262846/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 322.0,
+     "width_mm": 483.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320262846/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320262846/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Colonne de Juillet. / sur la place de la Bastille. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320262846/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320050912": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 321.0,
+     "width_mm": 488.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320050912/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320050912/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris dans sa splendeur// Eglise St Sulpice et fontaine de la place St Sulpice (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320050912/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320074413": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 315.0,
+     "width_mm": 453.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320074413/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "work": {
+   "inscription": [
+    {
+     "value": "Square du Temple (1881) (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320074413/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320175628": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 324.0,
+     "width_mm": 486.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320175628/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 328.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320175628/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320175628/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris dans sa splendeur. - Histoire. / Grand carrousel sous Louis XIV, (5 et 6 juin 1662) / d'après une gravure de cette époque (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320175628/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320150835": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 384.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320150835/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320150835/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Distribution des récompenses aux Exposants au Palais de l'Industrie (15 Novembre 1855). (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320150835/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320209544": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 570.0,
+     "width_mm": 799.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320209544/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": null,
+    "printer": "Imprimerie Lemercier & Cie (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320209544/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Départ de S.A. la Reine d'Angleterre de Paris le 27 août 1855. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320209544/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320286237": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 572.0,
+     "width_mm": 401.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320286237/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 654.0,
+     "width_mm": 505.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320286237/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320286237/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Promenade dans Paris et ses environs / dessinée d'après nature et lithographiée par Jacottet et Benoist (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320286237/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320298071": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 510.0,
+     "width_mm": 1095.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320298071/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Goupil & Vibert / Goupil & Cie (Paris)",
+    "printer": "Imprimerie Lemercier & Cie (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320298071/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Palais de l'Industrie aux Champs Élysées à Paris / Construit, conformément au decret du 8 mars 1853 par M. Viel arch. d'après les plans et dessins de MM. Cendrier arch. Lorentz et Barrault, ingén. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320298071/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320298080": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 585.0,
+     "width_mm": 845.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320298080/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Goupil & Vibert / Goupil & Cie (Paris)",
+    "printer": "Imprimerie Lemercier & Cie (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320298080/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vue officielle à vol d'oiseau de l'Exposition universelle de 1867. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320298080/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320298085": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 710.0,
+     "width_mm": 966.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320298085/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Goupil & Vibert / Goupil & Cie (Paris)",
+    "printer": "Imprimerie Lemercier & Cie (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320298085/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vue officielle à vol d'oiseau de l'Exposition universelle de 1867. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320298085/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320299869": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 419.0,
+     "width_mm": 573.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320299869/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 645.0,
+     "width_mm": 495.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320299869/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320299869/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris. / Paris, pris du pont Royal. / Views of Paris. / Paris, from the Royal bridge. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320299869/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320295651": {
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295651/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "La Madeleine. / The Madeleine (Church). // Vues de Paris. / (6.) / Views of Paris. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295651/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320295653": {
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295653/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Intérieur de La Madeleine. / Interior of the Church of he Madeleine // Vues de Paris. / (42.) / Views of Paris. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295653/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320295656": {
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295656/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Intérieur de La Madeleine. / Interior of the Church of he Madeleine // Vues de Paris. / (42.) / Views of Paris. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295656/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320290166": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 420.0,
+     "width_mm": 574.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290166/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 495.0,
+     "width_mm": 653.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290166/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290166/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Chateau des Tuileries / Côté du Carrousel (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290166/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320290537": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 491.0,
+     "width_mm": 642.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290537/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 503.0,
+     "width_mm": 657.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290537/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290537/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Les grands aspects du nouveau Paris. // Hôtel-de-Ville / Préfecture de la Seine - Vue prise de la rue de Rivoli. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290537/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320290060": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 638.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290060/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": null,
+    "printer": "Imprimerie Thierry Frères (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290060/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "La Sainte Chapelle de Paris / Inaugurée pour la Cérémonie de l'Institution de la Magistrature (3 Novembre 1849). (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290060/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320290108": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 488.0,
+     "width_mm": 641.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290108/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 504.0,
+     "width_mm": 653.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290108/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": null,
+    "printer": "Imprimerie Thierry Frères (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290108/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vue de la halle centrale de Paris. // Projet présenté à S.M. L'empeureur Napoléon III, / Par Charles Duval, architecte. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290108/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320288930": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 318.0,
+     "width_mm": 491.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288930/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 550.0,
+     "width_mm": 699.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288930/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288930/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris dans sa splendeur. // Cour du Louvre. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288930/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320290069": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 554.0,
+     "width_mm": 434.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290069/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 650.0,
+     "width_mm": 505.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290069/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": null,
+    "printer": "Imprimerie Thierry Frères (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290069/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "La Sainte Chapelle de Paris / Inaugurée pour la Cérémonie de l'Institution de la Magistrature (3 Novembre 1849). (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290069/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320288694": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 405.0,
+     "width_mm": 537.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288694/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 500.0,
+     "width_mm": 650.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288694/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": null,
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288694/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vue prise au-dessus du Rond-Point des Champs-Elysées",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288694/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320289145": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 490.0,
+     "width_mm": 644.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289145/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 548.0,
+     "width_mm": 700.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289145/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289145/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Place et Fontaine du Châtelet / Pont au Change. Théâtre du Châtelet et Théâtre Lyrique. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289145/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320289156": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 392.0,
+     "width_mm": 474.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289156/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 494.0,
+     "width_mm": 655.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289156/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": null,
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289156/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Fontaine du Châtelet / Fontaine Richelieu. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289156/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320295200": {
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295200/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "La Madeleine. / The Madeleine (Church). // Vues de Paris. / (6.) / Views of Paris. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295200/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320293074": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 498.0,
+     "width_mm": 685.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293074/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "work": {
+   "inscription": [
+    {
+     "value": "Vue générale des expositions / Prise du côté de l'annexe. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293074/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320293136": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 342.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293136/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293136/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Cirque de l'Impératrice / aux Champs-Elysées. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293136/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320293288": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 492.0,
+     "width_mm": 642.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293288/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 492.0,
+     "width_mm": 650.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293288/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293288/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Les grands aspects du nouveau Paris / Nouvel Opéra. / Façade principale sur le Boulevard des Capucines. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293288/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320293500": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 324.0,
+     "width_mm": 490.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293500/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 499.0,
+     "width_mm": 650.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293500/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293500/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Colonne de Juillet sur la place de la Bastille / Vues de Paris N° 19 (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293500/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320293678": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 350.0,
+     "width_mm": 452.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293678/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 515.0,
+     "width_mm": 650.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293678/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "work": {
+   "inscription": [
+    {
+     "value": "Eglise Saint-Laurent / avec sa nouvelle façade et la Gare du Chemin de fer de l'Est (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293678/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320293393": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 299.0,
+     "width_mm": 630.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293393/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 328.0,
+     "width_mm": 503.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293393/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Goupil & Vibert / Goupil & Cie (Paris)",
+    "printer": "Imprimerie Lemercier & Cie (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293393/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Palais de l'Industrie aux Champs Elysées. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293393/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320293396": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 400.0,
+     "width_mm": 568.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293396/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 515.0,
+     "width_mm": 660.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293396/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293396/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris // Les Boulevards Saint-Denis et Saint-Martin (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293396/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320293399": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 299.0,
+     "width_mm": 630.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293399/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 507.0,
+     "width_mm": 708.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293399/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Goupil & Vibert / Goupil & Cie (Paris)",
+    "printer": "Imprimerie Lemercier & Cie (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293399/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Palais de l'Industrie aux Champs-Elysées. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293399/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320289470": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 383.0,
+     "width_mm": 574.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289470/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 504.0,
+     "width_mm": 652.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289470/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289470/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris. // La halle et la fontaine des Innocens. [sic] (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289470/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320289647": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 420.0,
+     "width_mm": 572.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289647/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289647/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Château des Tuileries. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320289647/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320292523": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 642.0,
+     "width_mm": 491.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292523/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 670.0,
+     "width_mm": 516.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292523/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292523/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Les grands aspects du nouveau Paris / Nouvelle église de la Trinité / Chaussée d'Antin. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292523/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320292527": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 395.0,
+     "width_mm": 573.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292527/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 500.0,
+     "width_mm": 653.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292527/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292527/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues des Palais d'Orçay / et de la Légion d'honneur (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292527/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320292536": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 420.0,
+     "width_mm": 573.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292536/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 500.0,
+     "width_mm": 653.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292536/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292536/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues des Palais d'Orçay / et de la Légion d'honneur (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292536/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320292641": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 570.0,
+     "width_mm": 420.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292641/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292641/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Vues de Paris / 8 / Eglise Notre Dame de Lorette. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292641/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320292491": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 400.0,
+     "width_mm": 572.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292491/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 510.0,
+     "width_mm": 655.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292491/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292491/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Place de la Concorde. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320292491/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320294429": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 482.0,
+     "width_mm": 640.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294429/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 530.0,
+     "width_mm": 720.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294429/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294429/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Les Grands Aspects du Nouveau Paris/ Nouvelle Eglise St. Augustin./ Boulevard Malesherbes. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294429/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320290970": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 574.0,
+     "width_mm": 397.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290970/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 655.0,
+     "width_mm": 495.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290970/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": "Imprimerie Auguste Bry (Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290970/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Intérieur de l' Eglise de St Etienne du Mont (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320290970/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320291273": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 415.0,
+     "width_mm": 570.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291273/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 496.0,
+     "width_mm": 654.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291273/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Gihaut Frères (Paris)",
+    "printer": null,
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291273/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Palais du Luxembourg. / Côté du jardin. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320291273/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320288322": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 309.0,
+     "width_mm": 464.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288322/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 323.0,
+     "width_mm": 500.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288322/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288322/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris et ses ruines. / Square des Buttes Chaumont. / Vue du lac, des grottes et du grand rocher avec le Temple de la Sibylle. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320288322/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320272359": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 323.0,
+     "width_mm": 487.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320272359/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 326.0,
+     "width_mm": 498.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320272359/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320272359/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris dans sa splendeur / Ecole Militaire / Façade sur la Place de Fontenoy (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320272359/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320274915": {
+  "physical": {
+   "mount": [
+    {
+     "height_mm": 327.0,
+     "width_mm": 480.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320274915/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320274915/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris dans sa grandeur - Histoire. /Distribuition des aigles au Champ de Mars / (5 décembre 1804) / 84 (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320274915/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320089731": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 305.0,
+     "width_mm": 414.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320089731/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320089731/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Exposition universelle de 1867. Vue générale du Champs de Mars, prise à vol d'oiseau du côté de la porte Rapp. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320089731/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320150228": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 385.0,
+     "width_mm": 558.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320150228/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris en 1860. Vue prise à vol d'oiseau au dessus du Rond-point des Ch. Elysées. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320150228/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320150718": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 372.0,
+     "width_mm": 559.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320150718/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "work": {
+   "inscription": [
+    {
+     "value": "Palais de l'Industrie. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320150718/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320295801": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 490.0,
+     "width_mm": 645.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295801/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 540.0,
+     "width_mm": 685.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295801/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295801/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Les Buttes Chaumont / Vue générale à vol d'oiseau, du nouveau square, prise du dessus du lac. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320295801/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320293986": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 492.0,
+     "width_mm": 642.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293986/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 500.0,
+     "width_mm": 650.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293986/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293986/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Les Grands Aspects du Nouveau Paris./ Parc de Monceaux/ Vue générale, à vol d'oiseau, prise du côté du Boulevard Malesherbes. (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320293986/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ },
+ "bs-parismusees-320294396": {
+  "physical": {
+   "image": [
+    {
+     "height_mm": 322.0,
+     "width_mm": 492.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294396/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 500.0,
+     "width_mm": 645.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294396/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "edition": [
+   {
+    "publisher": "Henri Charpentier (Nantes / Paris)",
+    "printer": "Henri Charpentier (Nantes / Paris)",
+    "issue": null,
+    "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294396/manifest",
+    "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+    "source_credibility": "unverified_field",
+    "needs_review": true,
+    "confidence": null,
+    "file": "flat.json"
+   }
+  ],
+  "work": {
+   "inscription": [
+    {
+     "value": "Paris dans sa splendeur./ 51./ Parc de Monceaux./ (La Naumachie) (Titre inscrit (lettre))",
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320294396/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ]
+  },
+  "conflicts": []
+ }
+}

@@ -6,7 +6,7 @@ Reading: a directory, a .json/.jsonl file or a .zip. A ZIP is read in memory onl
 members, more than 200 members, > 20 MB per member, > 60 MB in total or a compression ratio above 100 are refused.
 Checks per record: URL FORMAT (https + host) is kept apart from SOURCE CREDIBILITY (institutional / community / dealer / unknown; unknown and dealer claims are kept
 but marked needs_review and never reach the public model until a person lists the host in data/collection/source-review.json); fund_id must match the museum COPY
-(accession, record URL or holder, at least one identifier, no contradiction); size (mm, 40-1200, aspect vs our image, basis sheet/image/plate); person (Guillaume-Philippe,
+(accession, record URL or holder, at least one identifier, no contradiction); size (mm, 40-1200, aspect vs our image, basis sheet/image/plate/mount: a museum MOUNT (montage/support) is not the sheet); person (Guillaume-Philippe,
 bare «Benoist»); date 1830-1905; duplicates; rights: restricted licences (CC BY-NC, CC BY-ND, «all rights reserved») are never accepted automatically.
 Several sources and CONFLICTING statements are all kept (claims list per slot with a conflict flag); nothing is overwritten silently.
 Usage: python -m tools.world.import_collection <dir|file|zip> [--out data/collection]"""
@@ -25,11 +25,11 @@ sys.path.insert(0, str(ROOT))
 from tools.world.attribution import benoist_person  # noqa: E402
 
 KEYS_ID = ("fund_id", "target_id", "work_id", "id")
-BASIS = {"sheet": "sheet", "feuille": "sheet", "blatt": "sheet", "image": "image", "à vue": "image", "subject": "image", "plate": "plate", "cuvette": "plate", "plattenrand": "plate", "platemark": "plate"}
+BASIS = {"mount": "mount", "montage": "mount", "support": "mount", "mounted": "mount", "sheet": "sheet", "feuille": "sheet", "blatt": "sheet", "image": "image", "à vue": "image", "subject": "image", "plate": "plate", "cuvette": "plate", "plattenrand": "plate", "platemark": "plate"}
 OPEN = re.compile(r"cc0|public domain|domaine public|no known|pdm|cc[ -]by(?![ -](nc|nd))|open access|etalab|licence ouverte", re.I)
 RESTRICTED = re.compile(r"\bnc\b|non[- ]?commercial|\bnd\b|no[- ]?deriv|all rights reserved|tous droits|©", re.I)
 INSTITUTIONAL = ("parismuseescollections.paris.fr", "rijksmuseum.nl", "loc.gov", "gallica.bnf.fr", "bnf.fr", "artic.edu", "metmuseum.org", "nga.gov", "clevelandart.org", "vam.ac.uk",
-                 "digi.ub.uni-heidelberg.de", "europeana.eu", "archive.org", "yale.edu", "britishmuseum.org", "carnavalet.paris.fr", "museums.fivecolleges.edu", "collections.si.edu", "bl.uk", "rmn.fr", "culture.gouv.fr", "bildindex.de")
+                 "digi.ub.uni-heidelberg.de", "parismusees.paris.fr", "europeana.eu", "archive.org", "yale.edu", "britishmuseum.org", "carnavalet.paris.fr", "museums.fivecolleges.edu", "collections.si.edu", "bl.uk", "rmn.fr", "culture.gouv.fr", "bildindex.de")
 COMMUNITY = ("commons.wikimedia.org", "wikimedia.org", "wikidata.org", "wikipedia.org")
 DEALER = ("ebay.", "christies.com", "sothebys.com", "invaluable.com", "liveauctioneers.com", "artnet.com", "1stdibs.com", "etsy.com", "drouot.com", "bonhams.com", "catawiki.com", "abebooks.", "rubylane.com")
 LIMITS = {"members": 200, "member_bytes": 20_000_000, "total_bytes": 60_000_000, "ratio": 100}
@@ -134,24 +134,42 @@ def year_of(s) -> int | None:
     return int(m[1]) if m else None
 
 
+GENERIC = {"musee", "museum", "museums", "collection", "collections", "library", "bibliotheque", "histoire", "open", "archive", "de", "la", "of", "the", "and", "via", "print", "prints"}
+
+
+def holder_tokens(s: str) -> set[str]:
+    return {t for t in norm(s).split() if len(t) > 2 and t not in GENERIC}
+
+
+def url_key(u: str) -> str:
+    """The same record page is often written with or without www. and a language segment."""
+    u = re.sub(r"^https?://(www\.)?", "", (u or "").strip().rstrip("/").lower())
+    return re.sub(r"/(fr|de|en|nl|it|es)/", "/", u, count=1)
+
+
+def acc_key(a: str) -> str:
+    return norm(a).replace("node ", "").replace("parismusees ", "").strip()
+
+
 def copy_matches(target: dict, r: dict) -> list[str]:
-    """Reasons the record does not describe THIS museum copy ([] = confirmed by at least one identifier and contradicted by none)."""
-    why, hit = [], 0
-    acc = norm(str(r.get("accession") or "")).replace("node ", "")
+    """Reasons the record does not describe THIS museum copy ([] = confirmed by at least one identifier and contradicted by none).
+    A matching ACCESSION makes a differently written record URL (slug vs node page) only a note; a matching URL does not excuse a contradicting accession."""
+    why, hit, acc_ok = [], 0, False
+    acc = acc_key(str(r.get("accession") or ""))
     if acc:
         hit += 1
-        if acc != norm(target["n"]).replace("node ", ""):
+        acc_ok = acc == acc_key(target["n"])
+        if not acc_ok:
             why.append("fund_id_copy_mismatch:accession")
-    ru = str(r.get("record_url") or r.get("object_url") or "").rstrip("/")
+    ru = str(r.get("record_url") or r.get("object_url") or "")
     if ru:
         hit += 1
-        if ru != target["u"].rstrip("/"):
+        if url_key(ru) != url_key(target["u"]) and not acc_ok:
             why.append("fund_id_copy_mismatch:record_url")
     hold = norm(str(r.get("holder") or ""))
     if hold:
         hit += 1
-        th = norm(target["m"])
-        if not (hold in th or th in hold):
+        if not holder_tokens(hold) & holder_tokens(norm(target["m"])):  # the same institution named differently is fine; a different one is not
             why.append("fund_id_copy_mismatch:holder")
     if not hit:
         why.append("fund_id_copy_not_confirmed_no_accession_record_url_or_holder")
@@ -205,7 +223,7 @@ def run(src: Path, out: Path) -> dict:
             why.append("dimension_basis_missing_sheet_image_or_plate")
         if h and w and target and target["w"] and target["h"]:
             ratio = (h / w) / (target["h"] / target["w"])
-            if not 0.75 <= ratio <= 1.33 and basis != "sheet":
+            if not 0.75 <= ratio <= 1.33 and basis not in ("sheet", "mount"):
                 why.append(f"aspect_mismatch_with_our_image_{ratio:.2f}")
         y = year_of(r.get("date") or r.get("date_text"))
         if (r.get("date") or r.get("date_text")) and (y is None or not 1830 <= y <= 1905):
@@ -230,14 +248,14 @@ def run(src: Path, out: Path) -> dict:
             cands.append({"record": rec, "person": person, "year": y, "url_format_ok": fmt, "source_credibility": cred, "needs_review": cred in ("unknown", "dealer")})
             continue
         e = acc.setdefault(tid, {})
-        claim = {"source_url": url, "source_name": str(r.get("source_name") or r.get("holder") or r.get("source")), "source_credibility": cred, "needs_review": cred in ("unknown", "dealer"), "confidence": r.get("confidence"), "file": r["_file"]}
+        claim = {"source_url": url, "source_name": str(r.get("source_name") or r.get("holder") or r.get("source")), "source_credibility": "unverified_field" if r.get("unverified_field") else cred, "needs_review": cred in ("unknown", "dealer") or bool(r.get("unverified_field")), "confidence": r.get("confidence"), "file": r["_file"]}
         if h and w:
             e.setdefault("physical", {}).setdefault(basis, []).append({"height_mm": h, "width_mm": w, **claim})
         if r.get("state") or r.get("impression_state"):
             e.setdefault("state", []).append({"label": str(r.get("state") or r.get("impression_state")), **claim})
         if r.get("publisher") or r.get("printer") or r.get("edition"):
             e.setdefault("edition", []).append({"publisher": r.get("publisher"), "printer": r.get("printer"), "issue": r.get("edition"), **claim})
-        for slot, val in (("series", r.get("series")), ("plate_no", r.get("plate_no")), ("date", r.get("date"))):
+        for slot, val in (("series", r.get("series")), ("plate_no", r.get("plate_no")), ("date", r.get("date")), ("inscription", r.get("inscription"))):
             if val not in (None, ""):
                 e.setdefault("work", {}).setdefault(slot, []).append({"value": val, **claim})
         if r.get("catalogue_refs") or r.get("refs"):
@@ -262,7 +280,7 @@ def run(src: Path, out: Path) -> dict:
     (out / "quarantine.json").write_text(json.dumps(quar, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "candidates.json").write_text(json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
     rep = {"records": len(recs), "enriched_works": len(acc), "works_with_conflicting_claims": conflicts, "candidates_clean": len(cands), "quarantined": len(quar),
-           "claims_needing_source_review": sum(1 for e in acc.values() for ms in (e.get("physical") or {}).values() for c in ms if c["needs_review"]) + sum(1 for e in acc.values() for c in e.get("state", []) if c["needs_review"]),
+           "claims_needing_source_review": sum(1 for e in acc.values() for c in [*(c for ms in (e.get("physical") or {}).values() for c in ms), *e.get("state", []), *e.get("edition", []), *(c for v in (e.get("work") or {}).values() for c in v)] if c.get("needs_review")),
            "reasons": Counter(x.split(":")[0] for q in quar for x in q["reasons"]).most_common()}
     (out / "import-report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     return rep

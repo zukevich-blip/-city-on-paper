@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-11-29T13:38:32.114Z",
+  "claudeComparisonCommit": "4dd681ca",
+  "tools": [
+    {
+      "toolId": "tool-01-perspective-homography-workbench",
+      "name": "Benoist Perspective, Vanishing-Point & 4-Point Homography Workbench (Standalone Zero-Build)",
+      "statusInClaude4dd681ca": "ОТСУТСТВУЕТ (у Claude только офлайн-скрипты Python OpenCV и статическая световая таблица без интерактивной перспективы)",
+      "fileInPackage": "standalone-tools/benoist-perspective-homography-workbench.html",
+      "reactSource": "src/lab/BenoistDeepAtlasTab.tsx",
+      "dependencies": "0 зависимостей (чистый HTML5 Canvas + SVG + ES6 JavaScript, работает локально и на GitHub Pages)",
+      "capabilities": [
+        "Интерактивное построение линий схода (VP1 / VP2) и автоматический расчёт линии горизонта (h/H) прямо поверх 4K-литографий Бенуа",
+        "Интерактивный 4-точечный решатель проективной гомографии (8×8 матрица в браузере, 0 ₽) для совмещения литографии с современным фото или историческим планом",
+        "Лупа до 8× с режимом контраста/косого света для чтения мелких подписей (Ph. Benoist del., Imp. Lemercier) и оценки состояния бумаги"
+      ]
+    },
+    {
+      "toolId": "tool-02-lab-homography-inspector",
+      "name": "LabHomographyInspector (4-точечная проективная сшивка с контролем невязки)",
+      "statusInClaude4dd681ca": "ОТСУТСТВУЕТ в браузерном UI Claude",
+      "fileInPackage": "restored-src/LabHomographyInspector.tsx",
+      "reactSource": "src/lab/LabHomographyInspector.tsx",
+      "dependencies": "React + lucide-react (легко портируется через React Island Bridge)",
+      "capabilities": [
+        "Выбор 4+ опорных архитектурных точек, расчёт матрицы гомографии, шторка и прозрачность наложения на реальных памятниках (Колоннада Лувра и др.)"
+      ]
+    },
+    {
+      "toolId": "tool-03-lab-modern-viewpoint",
+      "name": "LabModernViewpoint (Panoramax STAC + Wikimedia Geosearch + dHash/Sobel)",
+      "statusInClaude4dd681ca": "ЧАСТИЧНО (у Claude только статический panoramax.json; нет живого браузерного поиска, клиентского Sobel/dHash и разделения 3 сущностей)",
+      "fileInPackage": "restored-src/LabModernViewpoint.tsx",
+      "reactSource": "src/lab/LabModernViewpoint.tsx",
+      "dependencies": "React + открытые API Panoramax / Wikimedia Commons (0 ₽)",
+      "capabilities": [
+        "Живой поиск уличных снимков по координатам памятника, структурная оценка совпадения (dHash + Sobel) и строгое разделение: здание ≠ позиция художника ≠ GPS камеры"
+      ]
+    },
+    {
+      "toolId": "tool-04-lab-iiif-viewer",
+      "name": "LabIiifViewer (OpenSeadragon IIIF 2.0 Deep Zoom для 4K-литографий)",
+      "statusInClaude4dd681ca": "ОТСУТСТВУЕТ интерактивный IIIF-просмотрщик с пирамидой тайлов",
+      "fileInPackage": "restored-src/LabIiifViewer.tsx",
+      "reactSource": "src/lab/LabIiifViewer.tsx",
+      "dependencies": "openseadragon (или CDN на GitHub Pages)",
+      "capabilities": [
+        "Плавное увеличение 4K-сканов Musée Carnavalet и 93-МП мастер-сканов LoC без тормозов для чтения подписей и штриховки камня"
+      ]
+    },
+    {
+      "toolId": "tool-05-lab-archive-search",
+      "name": "LabArchiveSearch (Живой мульти-поиск изданий и состояний по 6 музеям мира)",
+      "statusInClaude4dd681ca": "ОТСУТСТВУЕТ в интерфейсе Claude",
+      "fileInPackage": "restored-src/LabArchiveSearch.tsx",
+      "reactSource": "src/lab/LabArchiveSearch.tsx",
+      "dependencies": "React + 6 открытых API (CMA, V&A v2, Rijksmuseum, Met v1.1, AIC, Commons)",
+      "capabilities": [
+        "Мгновенный поиск парных оттисков и других изданий одного и того же вида Бенуа для выявления состояний (états)"
+      ]
+    },
+    {
+      "toolId": "tool-06-compare-lab",
+      "name": "CompareLab (Шторка / Наложение / Сравнение со своим фото без отправки на сервер)",
+      "statusInClaude4dd681ca": "Упрощён в статическом прототипе Claude; нет локальной загрузки фото коллекционера с зумом и панорамированием",
+      "fileInPackage": "restored-src/CompareLab.tsx",
+      "reactSource": "src/components/CompareLab.tsx",
+      "dependencies": "React + lucide-react",
+      "capabilities": [
+        "Позволяет коллекционеру загрузить фото собственного бумажного листа из личной коллекции и наложить его на музейный эталон Carnavalet прямо в браузере (100% приватно)"
+      ]
+    }
+  ]
+}
