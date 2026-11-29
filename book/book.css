@@ -357,3 +357,16 @@ body.showmode .dock,body.showmode .museum-nav,body.showmode header,body.showmode
 .hslide img{object-fit:contain}.gk{opacity:.75;font-size:11px}
 .exhall img{opacity:.92}.exhall .cap{background:linear-gradient(transparent 45%,#1d1c19ee)}
 .scene{min-height:0}.scene .eyebrow{margin-top:0}
+/* five worlds, cabinet, walk */
+.bk-worlds{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:4px 0;font:600 12px var(--lt-sans);-webkit-overflow-scrolling:touch}
+.bk-worlds a{padding:6px 10px;border:1px solid var(--lt-sepia,#c9b393);text-decoration:none;color:inherit;border-radius:2px}
+.bk-worlds a:hover,.bk-worlds a:focus-visible{background:#1c1917;color:#fbf5e4}
+.ridgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:12px 0}
+.riddle{margin:0;border:1px solid var(--lt-sepia,#c9b393);background:#fbf9f5}
+.rzoom{aspect-ratio:16/10;background-size:320%;background-repeat:no-repeat;background-color:#e9dfc9}
+.riddle figcaption{padding:10px 12px;display:flex;flex-direction:column;gap:8px}.rans b{font:400 20px var(--lt-serif)}.rans p{margin:4px 0;font-size:14px}
+.palette{display:grid;gap:8px;margin:10px 0}.pal{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center}.pal .pl{font:600 12px var(--lt-sans)}
+.ps{display:flex;height:34px;border:1px solid #0002}.ps i{flex:1}
+.gmasonry.rare{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;column-count:auto}
+.wlist{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.wpt{display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--lt-sepia,#c9b393);text-decoration:none;color:inherit;white-space:nowrap}
+.wpt.on{background:#1c1917;color:#fbf5e4}.wpt b{font:700 13px var(--lt-sans)}

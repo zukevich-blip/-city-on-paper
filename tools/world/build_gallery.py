@@ -168,7 +168,7 @@ def main() -> int:
     print("archive v3 candidates:", len(sel3))
     def url3(w):
         u = w["imageUrl"]
-        u = re.sub(r"/\d+px-", "/1000px-", u) if "thumb.wikimedia.org" in u else u
+        u = re.sub(r"/\d+px-", "/960px-", u) if "thumb.wikimedia.org" in u else u
         return u
     with ThreadPoolExecutor(6) as ex:
         got3 = list(ex.map(lambda t: fetch(url3(t[1]), GIMG / (re.sub(r"[^A-Za-z0-9_-]", "-", t[1]["id"]) + ".jpg"), max_side=1000, quality=78), sel3))
@@ -183,12 +183,45 @@ def main() -> int:
         who, basis = person(w.get("artist"), title)
         is_ben = bool(who) and basis == "named_in_credit_or_title"
         artist = (who or w.get("artist") or "автор не указан")[:90]
+        if basis.startswith("excluded_other_person_guillaume"):
+            artist = "Guillaume Philippe Benoist, другое лицо (имя в записи не указано: не Филипп и не Феликс Бенуа)"
         if re.fullmatch(r"Benoist\.?", artist.strip()):
             artist = "Benoist (имя в записи не указано: не Филипп и не Феликс без проверки)"
         add({"id": ("bx-" if is_ben else "oa-") + rid, "t": title, "to": title, "a": artist, "ak": "benoist" if is_ben else artist, "d": w.get("dateText"), "k": kk, "kr": kr,
              "c": CITY_FIX.get(w.get("city"), w.get("city")) or city, "set": "benoist" if is_ben else "open", "m": w["sourceInstitution"].split(" (")[0][:60], "n": str(w.get("callNumber") or w["id"])[:60],
              "u": w["pageUrl"].replace("http://", "https://"), "r": ("Нет известных ограничений на воспроизведение (LoC)" if "No known" in (w.get("rights") or "") else (w.get("rights") or "")[:60]),
              "src": GIMG / (rid + ".jpg"), "link": None, "img_key": "v3:" + rid, "src_tag": tag, "iiif": iiif_base(w["imageUrl"])})
+    # 6. GPT/Gemini master registry (array B): only what passed tools/world/gpt_master_gate.py (Benoist named in the credit; no Guillaume-Philippe)
+    gm = ROOT / "data/research/benoist/gpt-master/accepted.json"
+    if gm.exists():
+        acc = json.loads(gm.read_text(encoding="utf-8"))["records"]
+        def urlg(r):
+            u = r["image_url"]
+            m = re.match(r"https://upload\.wikimedia\.org/wikipedia/commons/(\w/\w\w)/([^?]+)", u)
+            if m:  # full original -> pre-rendered 960 px thumbnail (originals are rate-limited and huge); Wikimedia has standard widths only
+                return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{m[1]}/{m[2]}/960px-{m[2]}"
+            return re.sub(r"/\d+px-", "/960px-", u) if "thumb.wikimedia.org" in u else u
+        import time
+        def getg(r):
+            for k in range(5):
+                g = fetch(urlg(r), GIMG / (r["id"] + ".jpg"), max_side=1000, quality=78, tries=1)
+                if g:
+                    return g
+                time.sleep(4 * (k + 1))  # Wikimedia answers 429 to bursts
+            return None
+        with ThreadPoolExecutor(2) as ex:
+            gotg = list(ex.map(getg, acc))
+        for r, got in zip(acc, gotg, strict=True):
+            if not got:
+                print("no image:", r["id"])
+                continue
+            _, kind, kind_ru = classify(r["title"], None)
+            rights = "CC0 (Париж Музеи)" if "CC0" in r["rights"] and "Paris" in r["holder"] else ("CC BY-SA 4.0 (Commons)" if "SA" in r["rights"] else "Public domain (по странице Commons, не перепроверено)")
+            if r["id"].startswith("gm-parismusees"):
+                rights = "CC0 (Paris Musées)"
+            add({"id": r["id"], "t": r["title"].split(" / ")[0][:120], "to": r["title"][:200], "a": r["who"], "ak": "benoist", "d": str(r["year"]) if r.get("year") else None, "k": kind, "kr": kind_ru,
+                 "c": r["city"], "set": "benoist", "m": r["holder"].split(" · ")[0], "n": r["src_id"], "u": r["record_url"].replace("http://", "https://"), "r": rights,
+                 "src": GIMG / (r["id"] + ".jpg"), "link": None, "img_key": "gm:" + r["id"]})
     out = []
     for it in items:
         src = it.pop("src")
@@ -209,6 +242,10 @@ def main() -> int:
             it["k"], it["kr"] = "panorama", "Панорама"
         out.append(it)
     (BOOK / "gallery.json").write_text(json.dumps({"version": 1, "rule": "rights from the museum's open-data statement; titles in Russian only where a translation exists, original title always kept", "count": len(out), "works": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    keep = {w["i"] for w in out} | {w["th"] for w in out}
+    for f in [*GIMG.glob("*.jpg"), *(GIMG / "t").glob("*.jpg")]:  # downloads of records that are no longer in the fund
+        if f.relative_to(BOOK).as_posix() not in keep:
+            f.unlink()
     from collections import Counter
     print(len(out), Counter(i["set"] for i in out), Counter(i["c"] for i in out).most_common(8), Counter(i["k"] for i in out))
     return 0

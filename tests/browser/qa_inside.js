@@ -33,7 +33,7 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     await page.goto(base + "#/inside/sainte-chapelle", { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".insec");
     const txt = await page.locator(".inside").innerText();
-    check(`${v.name}: Sainte-Chapelle says plainly what is missing (plan, section, photo today) and has no door`, /Плана в открытых собраниях пока не найдено/.test(txt) && /Современного снимка/.test(txt) && (await page.locator("#doorStage").count()) === 0); await shot("23-sainte-chapelle");
+    check(`${v.name}: Sainte-Chapelle lists what is missing, shows no empty plan/section/today blocks and has no door`, /чего не хватает/i.test(txt) && !(await page.locator("#plan, #section, #today").count()) && (await page.locator("#doorStage").count()) === 0); await shot("23-sainte-chapelle");
     await page.goto(base + "#/inside/pantheon-paris", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#section");
     await page.locator("#section").scrollIntoViewIfNeeded(); await loaded("#section img");

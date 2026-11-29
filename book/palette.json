@@ -1,0 +1,73 @@
+{
+ "note": "measured from thumbnails of the fund's own works by their stated date; works without a year are not counted",
+ "eras": [
+  {
+   "label": "до 1800",
+   "n": 70,
+   "swatches": [
+    "#665b4e",
+    "#a29584",
+    "#beb3a1",
+    "#d2c1ab",
+    "#ded2be",
+    "#ece4d2"
+   ],
+   "sample": [
+    "ex-nga-105983",
+    "ex-nga-208175",
+    "ex-nga-103816"
+   ]
+  },
+  {
+   "label": "1800–1849",
+   "n": 70,
+   "swatches": [
+    "#6d6250",
+    "#a99c85",
+    "#bfb9a7",
+    "#d3c3a7",
+    "#dbd4be",
+    "#ebe8d8"
+   ],
+   "sample": [
+    "ex-nga-110664",
+    "oa-met-357845",
+    "oa-met-358445"
+   ]
+  },
+  {
+   "label": "1850–1879",
+   "n": 70,
+   "swatches": [
+    "#66574a",
+    "#a89882",
+    "#cbbca3",
+    "#decbaf",
+    "#ebdfcc",
+    "#faf3e6"
+   ],
+   "sample": [
+    "al-p001",
+    "al-p004",
+    "al-p007"
+   ]
+  },
+  {
+   "label": "1880–1914",
+   "n": 70,
+   "swatches": [
+    "#3a3126",
+    "#615a4b",
+    "#806c54",
+    "#a39782",
+    "#c7c2b0",
+    "#e8e6d6"
+   ],
+   "sample": [
+    "oa-cleveland-168892",
+    "oa-loc-2017660925",
+    "oa-loc-2017660946"
+   ]
+  }
+ ]
+}
