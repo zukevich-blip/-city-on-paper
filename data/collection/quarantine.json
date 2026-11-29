@@ -277,6 +277,46 @@
  },
  {
   "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris._La_Madeleine_-_Ph._Benoist_del._;_Imp._Lemercier,_Paris._LCCN2016652452.jpg",
+   "source_name": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "holder": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "accession": "LCCN2016652452",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris._La_Madeleine_-_Ph._Benoist_del._;_Imp._Lemercier,_Paris._LCCN2016652452.jpg",
+   "gemini_id": "cm-66386036",
+   "tier": "flagship_primary_museum",
+   "title": "Paris. La Madeleine - Ph. Benoist del. ; Imp. Lemercier, Paris. LCCN2016652452",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist; Adolphe Bayot; Louis-Julien Jacottet; Imprimerie Lemercier; Gihaut Frères",
+   "rights": "Public domain",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:cv-66386036"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Paris._Jardin_du_Palais_Royal_-_Ph._Benoist_del._;_Imp._Lemercier,_R_de_Seine_57,_Paris._LCCN2016652451.jpg",
+   "source_name": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "holder": "Library of Congress (Prints & Photographs Division, via Commons)",
+   "accession": "LCCN2016652451",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Paris._Jardin_du_Palais_Royal_-_Ph._Benoist_del._;_Imp._Lemercier,_R_de_Seine_57,_Paris._LCCN2016652451.jpg",
+   "gemini_id": "cm-66386025",
+   "tier": "flagship_primary_museum",
+   "title": "Paris. Jardin du Palais Royal - Ph. Benoist del. ; Imp. Lemercier, R de Seine 57, Paris. LCCN2016652451",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist; Adolphe Bayot; Louis-Julien Jacottet; Imprimerie Lemercier; Gihaut Frères",
+   "rights": "Public domain",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:cv-66386025"
+  ]
+ },
+ {
+  "record": {
    "source_url": "https://commons.wikimedia.org/wiki/File:Vue_officielle_a_vol_d%27oiseau_de_l%27exposition_universelle_de_1867_-_Eug._Cic%C3%A9ri_et_Ph._Benoist_del_%26_lith._;_imp._Lemercier_%26_Cie.,_Paris._LCCN00652015.jpg",
    "source_name": "Library of Congress (Prints & Photographs Division, via Commons)",
    "holder": "Library of Congress (Prints & Photographs Division, via Commons)",

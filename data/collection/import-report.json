@@ -2,9 +2,9 @@
  "records": 290,
  "enriched_works": 68,
  "works_with_conflicting_claims": 0,
- "candidates_clean": 14,
- "quarantined": 39,
- "claims_needing_source_review": 0,
+ "candidates_clean": 12,
+ "quarantined": 41,
+ "claims_needing_source_review": 60,
  "reasons": [
   [
    "fund_id_copy_mismatch",
@@ -16,7 +16,7 @@
   ],
   [
    "duplicate_of_fund",
-   5
+   7
   ],
   [
    "no_open_licence_marker",

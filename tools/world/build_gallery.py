@@ -241,7 +241,7 @@ def main() -> int:
                 print("no image:", r["id"])
                 continue
             _, kind, kind_ru = classify(r["title"], None)
-            add({"id": r["id"], "t": r["title"][:120], "to": r["title"][:200], "a": r["artist_credit"][:90] if r["who"].split()[-1] in r["artist_credit"] else r["who"], "ak": "benoist", "d": None,
+            add({"id": r["id"], "t": r["title"][:120], "to": r["title"][:200], "a": r["artist_credit"][:200] if r["who"].split()[-1] in r["artist_credit"] else r["who"], "ak": "benoist", "d": None,
                  "k": kind, "kr": kind_ru, "c": classify(r["title"], None)[0], "set": "benoist", "m": r["holder"].split(" · ")[0], "n": r["src_id"][:60],
                  "u": r["record_url"], "r": r["rights"], "src": dest, "link": None, "img_key": "cv:" + r["id"]})
     out = []

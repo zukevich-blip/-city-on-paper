@@ -23,6 +23,37 @@ def title_of(file: str) -> str:
     return re.sub(r"\s+", " ", t.replace("_", " ")).strip()
 
 
+ROLE_LABELS = {"print made by": "литограф", "lithographed by": "литограф", "after": "автор оригинала", "drawn by": "рисовальщик",
+               "published by": "издатель", "printed by": "печатник", "engraved by": "гравёр"}
+ROLE_RX = re.compile(r"\b(print made by|lithographed by|drawn by|published by|printed by|engraved by|after)\s*:\s*", re.I)
+
+
+def artist_pieces(artist: str) -> str:
+    """Commons Artist field -> the `a;b (role)` form tools.world.attribution.pieces() understands. Roles are only taken from labels the file itself carries."""
+    a = re.sub(r"\s+", " ", artist).strip()
+    parts = ROLE_RX.split(a)
+    if len(parts) > 2:  # ['', 'Print made by', 'Name ', 'After', 'Name ...']
+        out = []
+        for lab, name in zip(parts[1::2], parts[2::2], strict=False):
+            name = name.strip(" ;,")
+            if name:
+                out.append(f"{name} ({ROLE_LABELS[lab.lower()]})")
+        return "; ".join(out)
+    if " / " in a:
+        return "; ".join(x.strip() for x in a.split(" / ") if x.strip())
+    segs = [x.strip() for x in a.split(",")]
+    if len(segs) >= 2 and not re.search(r"\d", a) and all(len(x.split()) >= 2 for x in segs):
+        return "; ".join(segs)
+    return a
+
+
+def rights_of(x: dict) -> str:
+    """LoC items are 'no known restrictions', not a licence of the museum: say so; the Commons tag is quoted beside it."""
+    if "LCCN" in x["file"] or "Library of Congress" in (x.get("credit") or ""):
+        return f"Нет известных ограничений на воспроизведение (Library of Congress); на Commons: {x['licence']}"
+    return f"{x['licence']} (Commons, проверено по метаданным файла)"
+
+
 def main() -> int:
     v = json.loads(SRC.read_text(encoding="utf-8"))
     recs = []
@@ -34,11 +65,11 @@ def main() -> int:
         artist = re.sub(r"\s+", " ", x.get("author_field") or "")
         recs.append({
             "id": f"cv-{x['pageid']}", "src_id": x["file"].replace("File:", ""), "title": title_of(x["file"]),
-            "artist_credit": artist[:120] or who, "who": who,
+            "artist_credit": artist_pieces(artist)[:200] or who, "who": who,
             "basis": "named_in_commons_file_metadata", "city": None, "year": None,
             "holder": "Wikimedia Commons" + (f" · {credit}" if credit else ""),
             "record_url": x["file_url"], "image_url": x["thumb_url"],
-            "rights": f"{x['licence']} (Commons, проверено по метаданным файла)", "licence": x["licence"],
+            "rights": rights_of(x), "licence": x["licence"],
             "flags": x.get("flags", []), "verified_on": v["checked_on"], "sha1": x["sha1"],
         })
     OUT.parent.mkdir(parents=True, exist_ok=True)
