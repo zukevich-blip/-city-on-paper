@@ -417,3 +417,13 @@ body.ishome .bk-worlds{display:none!important}
 .lsv-stage img{background:none}.lsv-stage img[hidden]{display:none}
 .mine-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mine-btn[aria-pressed=true]{background:#1c1917;color:#fbf5e4}
 .mform{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:10px 0}.mform label{display:flex;flex-direction:column;gap:4px;font:600 13px var(--lt-sans)}.mform input,.mform select,.mform textarea{min-height:44px;padding:6px 8px;border:1px solid var(--lt-sepia,#c9b393);font:400 15px var(--lt-sans);background:#fff}.mform button{min-height:44px;align-self:end}
+
+/* v1.2 library */
+.lib-nocover{display:grid;place-items:center;min-height:140px;background:var(--lt-wash);font:italic 13px var(--lt-serif);color:var(--lt-ink-2)}
+.lib-tocl{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.lib-tocl li{min-height:44px;display:flex;align-items:center;border:1px solid var(--lt-rule);background:var(--lt-paper-2)}
+.lib-tocl a{display:block;width:100%;padding:8px 10px;color:inherit;text-decoration:none;font:14px/1.35 var(--lt-sans)}
+.lib-tocl .n{font-weight:600;margin-right:6px}
+.lib-tocl .lib-gap{padding:8px 10px;color:var(--lt-ink-2);font:italic 13px var(--lt-sans);background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(120,100,70,.12) 6px 7px)}
+.lib-roles{margin:8px 0}
+.libreader .thumbrail .th2 span{display:block;font:11px var(--lt-sans);text-align:center}
