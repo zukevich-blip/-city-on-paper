@@ -42,7 +42,11 @@ def test_committed_enrichment_is_reproducible_and_reaches_the_page_model_only_wh
     for fid, e in committed.items():
         shown = M[fid]["physical"]["measurements"]
         assert len(shown) == sum(len(v) for v in (e.get("physical") or {}).values()), fid  # every institutional size is shown with its source
-        assert M[fid]["edition"]["publishers"] == [] or all(c["source_credibility"] != "unverified_field" for c in e["edition"]), fid
+        # a publisher may be shown only when the museum's own record names it with that role; an unverified Gemini claim never reaches the page
+        recorded = {c["name"] for c in M[fid]["work"]["creators"] if c["role"]}
+        unverified = {c.get("publisher") for c in e.get("edition", []) if c["source_credibility"] == "unverified_field" and c.get("publisher")}
+        assert set(M[fid]["edition"]["publishers"]) <= recorded | {c["publisher"] for c in e.get("edition", []) if c["source_credibility"] != "unverified_field" and c.get("publisher")}, fid
+        assert not ((unverified & set(M[fid]["edition"]["publishers"])) - recorded), fid
 
 
 def test_deferred_resolution_is_a_review_table_that_changes_nothing():

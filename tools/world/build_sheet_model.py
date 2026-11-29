@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BOOK = ROOT / "book"
 ENR = ROOT / "data/collection/enrichment.json"
 SERIES_RX = re.compile(r"^(?P<series>[^()/]*?)\.?\s*\((?P<n>\d{1,3})\.?\)")
-PUB = re.compile(r"[ée]diteur|publisher|verlag", re.I)
-PRN = re.compile(r"imprimeur|printer|druck", re.I)
+PUB = re.compile(r"[ée]diteur|publisher|verlag|издат", re.I)
+PRN = re.compile(r"imprimeur|printer|druck|печатн", re.I)
 
 
 def series_plate(title_original: str | None) -> tuple[str | None, int | None]:
