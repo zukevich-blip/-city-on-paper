@@ -1,0 +1,84 @@
+{
+ "source": "Universitätsbibliothek Heidelberg IIIF manifests",
+ "licence": "Public Domain Mark 1.0 (manifest license field)",
+ "volumes": {
+  "1": {
+   "canvases": 337,
+   "metadata_author": [
+    "Audiganne, Armand; Benoist, Philippe [Ill.]"
+   ],
+   "covers": [
+    {
+     "label": "Переплёт (обложка)",
+     "original_label": "Einband",
+     "canvas": "0001",
+     "viewer": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0001",
+     "s": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00000_a.jpg",
+     "w": 3724,
+     "h": 5366
+    },
+    {
+     "label": "Титульный лист",
+     "original_label": "Titelblatt",
+     "canvas": "0009",
+     "viewer": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0009",
+     "s": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00000_i.jpg",
+     "w": 2898,
+     "h": 4566
+    },
+    {
+     "label": "Переплёт (обложка)",
+     "original_label": "Einband",
+     "canvas": "0336",
+     "viewer": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0336",
+     "s": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3Abn.jpg",
+     "w": 3658,
+     "h": 5332
+    }
+   ]
+  },
+  "2": {
+   "canvases": 303,
+   "metadata_author": [
+    "Audiganne, Armand; Benoist, Philippe [Ill.]"
+   ],
+   "covers": [
+    {
+     "label": "Шмуцтитул",
+     "original_label": "Schmutztitel",
+     "canvas": "0007",
+     "viewer": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0007",
+     "s": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A0000000_g.jpg",
+     "w": 2878,
+     "h": 4623
+    },
+    {
+     "label": "Титульный лист",
+     "original_label": "Titelblatt",
+     "canvas": "0009",
+     "viewer": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0009",
+     "s": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A0000000_i.jpg",
+     "w": 2878,
+     "h": 4623
+    }
+   ]
+  },
+  "3": {
+   "canvases": 273,
+   "metadata_author": [
+    "Audiganne, Armand; Benoist, Philippe [Ill.]"
+   ],
+   "covers": [
+    {
+     "label": "Титульный лист",
+     "original_label": "Titelblatt",
+     "canvas": "0009",
+     "viewer": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0009",
+     "s": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_i.jpg",
+     "w": 2896,
+     "h": 4558
+    }
+   ]
+  }
+ }
+}

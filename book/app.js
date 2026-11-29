@@ -178,7 +178,7 @@
         ? `<a class="feat pairc" role="listitem" href="../poc/compare/?journey=1#${esc(pair.id)}"><img src="../poc/compare/pairs/${esc(pair.image)}" alt="" loading="lazy"><span class="cap"><span class="where">${esc(pair.city)} · тогда и сейчас</span><b>${esc(pair.name)}</b><span class="hook">${esc(hook || "")}</span></span></a>`
         : `<a class="feat" role="listitem" href="${plateLink(p)}">${img(p.image, p.title, "", 600)}<span class="cap"><span class="where">${esc(D.cities.get(p.city).name)}${p.date ? " · " + esc(p.date) : ""}</span><b>${esc(p.title)}</b><span class="hook">${esc(hook || "")}</span></span></a>`).join("")}</div>` : '<span id="main"></span>'}
       <a class="theme" href="#/exhibitions"><span class="lt-small">Залы</span><b>Выставки</b><span>Рим, Венеция, исчезнувший Париж: сорок с лишним работ Пиранези, Каналетто, Мерьона и других, все открыты музеями.</span></a>
-      <a class="theme" href="#/albums"><span class="lt-small">Книги целиком</span><b>Исторические альбомы</b><span>«Paris dans sa splendeur» (1861): 71 планша в порядке издания, с обложкой и ссылкой на страницу библиотеки.</span></a>
+      <a class="theme" href="#/library"><span class="lt-small">Книги целиком</span><b>Библиотека Бенуа</b><span>Альбомы Шарпантье постранично: Nice et Savoie, Paris dans sa splendeur, Jersey, Bretagne. Авторство показано отдельно от принадлежности к альбому.</span></a>
       <a class="theme" href="#/benoist"><span class="lt-small">Тема издания</span><b>Листы Бенуа</b><span>Как читать подпись литографии, где есть листы Филиппа и Феликса Бенуа и как сравнить их с фото сегодня.</span></a>
       <a class="theme" href="#/catalog"><span class="lt-small">Реестр</span><b>Собрание</b><span>Все найденные листы Бенуа по авторам, сериям, странам и городам: сколько найдено, сколько проверено и сколько можно показать.</span></a>
       <a class="theme" href="#/timeline"><span class="lt-small">По годам</span><b>Хронология</b><span>Листы от 1790-х до 1880-х: двигайте ползунки и смотрите, что печатали в каждое десятилетие.</span></a>
@@ -909,7 +909,7 @@ ${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История ме
   { const sk = document.querySelector("a.skip"); if (sk) document.body.prepend(sk); } // the skip link is the first thing a keyboard user reaches, before the shared museum bar
 
   // ---------- router
-  const standalone = /^(gallery|art|table|guess|showcase|halls|hall|mine)$/;
+  const standalone = /^(gallery|art|table|guess|showcase|halls|hall|mine|library)$/;
   let bookLoading;
   function route() {
     window.CoPBook.sheetViewerUnmount?.();

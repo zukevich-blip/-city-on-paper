@@ -23,7 +23,7 @@
       if (!wrap.isConnected) return;
       wrap.classList.add("deep");
       v = OSD({ element: wrap, showNavigationControl: false, showNavigator: window.innerWidth >= 900, navigatorPosition: "BOTTOM_RIGHT", navigatorSizeRatio: 0.16, drawer: "canvas", placeholderFillStyle: "#2b2722", visibilityRatio: 1, minZoomImageRatio: 0.9, maxZoomPixelRatio: 3,
-        gestureSettingsTouch: { pinchToZoom: true, clickToZoom: false, dblClickToZoom: true }, gestureSettingsMouse: { scrollToZoom: true, clickToZoom: false, dblClickToZoom: true }, tileSources: { type: "image", url: sh.image } });
+        gestureSettingsTouch: { pinchToZoom: true, clickToZoom: false, dblClickToZoom: true }, gestureSettingsMouse: { scrollToZoom: true, clickToZoom: false, dblClickToZoom: true }, tileSources: sh.tileSource || { type: "image", url: sh.image } });
       v.addHandler("open-failed", () => { note.textContent = "Просмотр вблизи не открылся; лист показан целиком."; wrap.classList.remove("deep"); });
       v.addHandler("open", () => { img.style.display = "none"; });
       const z = (f) => { v.viewport.zoomBy(f); v.viewport.applyConstraints(); };

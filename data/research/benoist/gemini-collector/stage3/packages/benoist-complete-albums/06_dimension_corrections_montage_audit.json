@@ -1,0 +1,1307 @@
+{
+  "auditDate": "2026-11-29T15:18:30.504Z",
+  "auditedSourceFile": "packages/benoist-grand-collector/stage-01/01_flagship_catalogue_raisonne_stage1.json",
+  "stage1PreservedUntouched": true,
+  "summary": {
+    "totalStage1RecordsAudited": 111,
+    "criticalMontageAsSheetFixed": 49,
+    "oeuvreRelabeledToSheetOrWork": 19,
+    "totalRecordsCorrected": 68,
+    "recordsUnchangedClean": 43
+  },
+  "methodologyNote": "По стандартам каталогизации графики Paris Musées (Musée Carnavalet) поле «Montage» / «Montage du musée» обозначает вторичный музейный картон-паспарту, на который наклеен оттиск («Estampe fixée sur un montage»), и НИКОГДА не является размером листа («Feuille»). Поле «Oeuvre» обозначает габариты самого оттиска/листа. Данный патч полностью устраняет ошибку Этапа 1 без перезаписи архивного ZIP Этапа 1.",
+  "corrections": [
+    {
+      "recordId": "parismusees-320289563",
+      "title": "Paris / Boulevart des Italiens",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "433 × 600 mm (H × L)",
+        "sheetSizeMm": "502 × 702 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "433 × 600 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "502 × 702 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 43.3 cm ; Oeuvre - Largeur 60 cm ; Montage - Hauteur 50.2 cm ; Montage - Largeur 70.2 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320289563/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320289583",
+      "title": "Vues de Paris. / (11) / Views of Paris / Le Boulevart des Italiens. / The Boulevart des Italiens.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "375 × 485 mm (H × L)",
+        "sheetSizeMm": "502 × 652 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "375 × 485 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "502 × 652 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 37.5 cm ; Oeuvre - Largeur 48.5 cm ; Montage - Hauteur 50.2 cm ; Montage - Largeur 65.2 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320289583/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320291945",
+      "title": "Vues de Paris./ (26)/ Views of Paris./ Notre-Dame./ Cathédrale de Paris./ Notre-Dame/ Paris' Cathedral.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "574 × 405 mm (H × L)",
+        "sheetSizeMm": "645 × 500 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "574 × 405 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "645 × 500 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 57.4 cm ; Oeuvre - Largeur 40.5 cm ; Montage - Hauteur 64.5 cm ; Montage - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320291945/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320290399",
+      "title": "Vues de Paris / Galerie d'Orléans, au Palais Royal.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "418 × 570 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "418 × 570 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 41.8 cm ; Oeuvre - Largeur 57 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320290399/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320288755",
+      "title": "(Vues de Paris) / Le Louvre achevé et la Nouvelle rue de Rivoli",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "412 × 544 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "412 × 544 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "490 × 650 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 41.2 cm ; Oeuvre - Largeur 54.4 cm ; Montage - Hauteur 49 cm ; Montage - Largeur 65",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320288755/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320292326",
+      "title": "Vues du Panthéon.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "415 × 575 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "415 × 575 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 41.5 cm ; Oeuvre - Largeur 57.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320292326/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320292157",
+      "title": "Vues de Paris. (7) / Views of Paris. / Colonne de la place Vendôme. Colomn of the Place Vendome.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "521 × 369 mm (H × L)",
+        "sheetSizeMm": "702 × 500 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "521 × 369 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "702 × 500 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 52.1 cm ; Oeuvre - Largeur 36.9 cm ; Montage - Hauteur 70.2 cm ; Montage - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320292157/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320150715",
+      "title": "Vue générale des Expositions, prise du côté de l'annexe.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "427 × 552 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "427 × 552 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 42.7 cm ; Oeuvre - Largeur 55.2 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320150715/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320290066",
+      "title": "La Sainte Chapelle de Paris / Inaugurée pour la Cérémonie de l'Institution de la Magistrature (3 Novembre 1849).",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "652 × 500 mm (H × L)",
+        "sheetSizeMm": "650 × 496 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "652 × 500 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "650 × 496 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 65.2 cm ; Oeuvre - Largeur 50 cm ; Montage - Hauteur 65 cm ; Montage - Largeur 49.6 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320290066/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320291197",
+      "title": "Palais du Luxembourg. / Côté jardin.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "410 × 547 mm (H × L)",
+        "sheetSizeMm": "498 × 650 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "410 × 547 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "498 × 650 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 41 cm ; Oeuvre - Largeur 54.7 cm ; Montage - Hauteur 49.8 cm ; Montage - Largeur 65 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320291197/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320288773",
+      "title": "(Vues de Paris) / Le Louvre achevé et la Nouvelle rue de Rivoli",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "432 × 542 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "432 × 542 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "502 × 653 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 43.2 cm ; Oeuvre - Largeur 54.2 cm ; Montage - Hauteur 50.2 cm ; Montage - Largeur 65.3",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320288773/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320294285",
+      "title": "Vues de Paris // Le Château d'Eau / Marché aux Fleurs",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "415 × 570 mm (H × L)",
+        "sheetSizeMm": "515 × 660 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "415 × 570 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "515 × 660 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 41.5 cm ; Oeuvre - Largeur 57 cm ; Montage - Hauteur 51.5 cm ; Montage - Largeur 66 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320294285/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320290954",
+      "title": "Vues de Paris. / Eglise St Sulpice. Eglise St Etienne du Mont.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "397 × 575 mm (H × L)",
+        "sheetSizeMm": "500 × 650 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "397 × 575 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "500 × 650 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 39.7 cm ; Oeuvre - Largeur 57.5 cm ; Montage - Hauteur 50 cm ; Montage - Largeur 65 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320290954/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320291211",
+      "title": "Vues de Paris / Rue de Rivoli / Ministères des Finances et de la Marine.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "404 × 497 mm (H × L)",
+        "sheetSizeMm": "450 × 545 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "404 × 497 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "450 × 545 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 40.4 cm ; Oeuvre - Largeur 49.7 cm ; Montage - Hauteur 45 cm ; Montage - Largeur 54.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320291211/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320291262",
+      "title": "Vues de Paris / (9) / Views of Paris / Bourse et Tribunal de Commerce. / The Bourse and Tribunal of Commerce.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "394 × 573 mm (H × L)",
+        "sheetSizeMm": "498 × 650 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "394 × 573 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "498 × 650 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 39.4 cm ; Oeuvre - Largeur 57.3 cm ; Montage - Hauteur 49.8 cm ; Montage - Largeur 65 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320291262/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-200009791",
+      "title": "La Halle et la fontaine des innocents.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "328 × 448 mm (H × L)",
+        "sheetSizeMm": "400 × 500 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "328 × 448 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "400 × 500 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 32.8 cm ; Oeuvre - Largeur 44.8 cm ; Montage - Hauteur 40 cm ; Montage - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/200009791/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320175609",
+      "title": "Paris dans sa splendeur. - Histoire. / Grand carrousel sous Louis XIV, (5 et 6 juin 1662) / d'après une gravure de cette époque",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "274 × 378 mm (H × L)",
+        "sheetSizeMm": "328 × 500 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "274 × 378 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "328 × 500 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 27.4 cm ; Oeuvre - Largeur 37.8 cm ; Montage - Hauteur 32.8 cm ; Montage - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320175609/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320262846",
+      "title": "Colonne de Juillet. / sur la place de la Bastille.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "308 × 450 mm (H × L)",
+        "sheetSizeMm": "322 × 483 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "308 × 450 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "322 × 483 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 30.8 cm ; Oeuvre - Largeur 45 cm ; Montage - Hauteur 32.2 cm ; Montage - Largeur 48.3 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320262846/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320050912",
+      "title": "Paris dans sa splendeur// Eglise St Sulpice et fontaine de la place St Sulpice",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "321 × 488 mm (H × L)",
+        "sheetSizeMm": "326 × 525 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "321 × 488 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "326 × 525 mm (H × L)",
+        "mountMeasuredAs": "Montage du musée (museum cardboard mount)",
+        "rawDimensions": "Oeuvre - Hauteur 32.1 cm ; Oeuvre - Largeur 48.8 cm ; Montage du musée - Hauteur 32.6 cm ; Montage du musée - Largeur 52.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320050912/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320074413",
+      "title": "Square du Temple (1881)",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "315 × 453 mm (H × L)",
+        "sheetSizeMm": "325 × 497 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "315 × 453 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "325 × 497 mm (H × L)",
+        "mountMeasuredAs": "Montage du musée (museum cardboard mount)",
+        "rawDimensions": "Oeuvre - Hauteur 31.5 cm ; Oeuvre - Largeur 45.3 cm ; Montage du musée - Hauteur 32.5 cm ; Montage du musée - Largeur 49.7 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320074413/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320175628",
+      "title": "Paris dans sa splendeur. - Histoire. / Grand carrousel sous Louis XIV, (5 et 6 juin 1662) / d'après une gravure de cette époque",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "324 × 486 mm (H × L)",
+        "sheetSizeMm": "328 × 500 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "324 × 486 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "328 × 500 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 32.4 cm ; Oeuvre - Largeur 48.6 cm ; Montage - Hauteur 32.8 cm ; Montage - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320175628/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320150835",
+      "title": "Distribution des récompenses aux Exposants au Palais de l'Industrie (15 Novembre 1855).",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "384 × 500 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "384 × 500 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 38.4 cm ; Oeuvre - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320150835/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320209544",
+      "title": "Départ de S.A. la Reine d'Angleterre de Paris le 27 août 1855.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "570 × 799 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "570 × 799 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 57 cm ; Oeuvre - Largeur 79.9 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320209544/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320286237",
+      "title": "Promenade dans Paris et ses environs / dessinée d'après nature et lithographiée par Jacottet et Benoist",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "572 × 401 mm (H × L)",
+        "sheetSizeMm": "654 × 505 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "572 × 401 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "654 × 505 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 57.2 cm ; Oeuvre - Largeur 40.1 cm ; Montage - Hauteur 65.4 cm ; Montage - Largeur 50.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320286237/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320298071",
+      "title": "Palais de l'Industrie aux Champs Élysées à Paris / Construit, conformément au decret du 8 mars 1853 par M. Viel arch. d'après les plans et dessins de MM. Cendrier arch. Lorentz et Barrault, ingén.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "510 × 1095 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "510 × 1095 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 51 cm ; Oeuvre - Largeur 109.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320298071/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320298080",
+      "title": "Vue officielle à vol d'oiseau de l'Exposition universelle de 1867.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "585 × 845 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "585 × 845 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 58.5 cm ; Oeuvre - Largeur 84.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320298080/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320298085",
+      "title": "Vue officielle à vol d'oiseau de l'Exposition universelle de 1867.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "710 × 966 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "710 × 966 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 71 cm ; Oeuvre - Largeur 96.6 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320298085/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320299869",
+      "title": "Vues de Paris. / Paris, pris du pont Royal. / Views of Paris. / Paris, from the Royal bridge.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "419 × 573 mm (H × L)",
+        "sheetSizeMm": "645 × 495 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "419 × 573 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "645 × 495 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 41.9 cm ; Oeuvre - Largeur 57.3 cm ; Montage - Hauteur 64.5 cm ; Montage - Largeur 49.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320299869/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320295651",
+      "title": "La Madeleine. / The Madeleine (Church). // Vues de Paris. / (6.) / Views of Paris.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": null,
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": null,
+        "sheetOrWorkMeasuredAs": null,
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Hauteur 41.8 cm ; Oeuvre - Largeur 57.3 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320295651/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320295653",
+      "title": "Intérieur de La Madeleine. / Interior of the Church of he Madeleine // Vues de Paris. / (42.) / Views of Paris.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": null,
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": null,
+        "sheetOrWorkMeasuredAs": null,
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Hauteur 35.5 cm ; Oeuvre - Largeur 44 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320295653/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320295656",
+      "title": "Intérieur de La Madeleine. / Interior of the Church of he Madeleine // Vues de Paris. / (42.) / Views of Paris.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": null,
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": null,
+        "sheetOrWorkMeasuredAs": null,
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Hauteur 41.6 cm ; Oeuvre - Largeur 57.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320295656/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320290166",
+      "title": "Chateau des Tuileries / Côté du Carrousel",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "420 × 574 mm (H × L)",
+        "sheetSizeMm": "495 × 653 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "420 × 574 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "495 × 653 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 42 cm ; Oeuvre - Largeur 57.4 cm ; Montage - Hauteur 49.5 cm ; Montage - Largeur 65.3 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320290166/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320290537",
+      "title": "Les grands aspects du nouveau Paris. // Hôtel-de-Ville / Préfecture de la Seine - Vue prise de la rue de Rivoli.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "491 × 642 mm (H × L)",
+        "sheetSizeMm": "503 × 657 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "491 × 642 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "503 × 657 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 49.1 cm ; Oeuvre - Largeur 64.2 cm ; Montage - Hauteur 50.3 cm ; Montage - Largeur 65.7 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320290537/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320290060",
+      "title": "La Sainte Chapelle de Paris / Inaugurée pour la Cérémonie de l'Institution de la Magistrature (3 Novembre 1849).",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "638 × 500 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "638 × 500 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 63.8 cm ; Oeuvre - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320290060/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320290108",
+      "title": "Vue de la halle centrale de Paris. // Projet présenté à S.M. L'empeureur Napoléon III, / Par Charles Duval, architecte.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "488 × 641 mm (H × L)",
+        "sheetSizeMm": "504 × 653 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "488 × 641 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "504 × 653 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 48.8 cm ; Oeuvre - Largeur 64.1 cm ; Montage - Hauteur 50.4 cm ; Montage - Largeur 65.3 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320290108/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320288930",
+      "title": "Paris dans sa splendeur. // Cour du Louvre.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "318 × 491 mm (H × L)",
+        "sheetSizeMm": "550 × 699 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "318 × 491 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "550 × 699 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 31.8 cm ; Oeuvre - Largeur 49.1 cm ; Montage - Hauteur 55 cm ; Montage - Largeur 69.9 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320288930/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320290069",
+      "title": "La Sainte Chapelle de Paris / Inaugurée pour la Cérémonie de l'Institution de la Magistrature (3 Novembre 1849).",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "554 × 434 mm (H × L)",
+        "sheetSizeMm": "650 × 505 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "554 × 434 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "650 × 505 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 55.4 cm ; Oeuvre - Largeur 43.4 cm ; Montage - Hauteur 65 cm ; Montage - Largeur 50.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320290069/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320288694",
+      "title": "Vue prise au-dessus du Rond-Point des Champs-Elysées",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "405 × 537 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "405 × 537 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "500 × 650 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 40.5 cm ; Oeuvre - Largeur 53.7 cm ; Montage - Hauteur 50 cm ; Montage - Largeur 65",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320288694/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320289145",
+      "title": "Place et Fontaine du Châtelet / Pont au Change. Théâtre du Châtelet et Théâtre Lyrique.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "490 × 644 mm (H × L)",
+        "sheetSizeMm": "548 × 700 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "490 × 644 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "548 × 700 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 49 cm ; Oeuvre - Largeur 64.4 cm ; Montage - Hauteur 54.8 cm ; Montage - Largeur 70 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320289145/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320289156",
+      "title": "Fontaine du Châtelet / Fontaine Richelieu.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "392 × 474 mm (H × L)",
+        "sheetSizeMm": "494 × 655 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "392 × 474 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "494 × 655 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 39.2 cm ; Oeuvre - Largeur 47.4 cm ; Montage - Hauteur 49.4 cm ; Montage - Largeur 65.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320289156/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320295200",
+      "title": "La Madeleine. / The Madeleine (Church). // Vues de Paris. / (6.) / Views of Paris.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": null,
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": null,
+        "sheetOrWorkMeasuredAs": null,
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Hauteur 35.4 cm ; Oeuvre - Largeur 45.7 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320295200/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320293074",
+      "title": "Vue générale des expositions / Prise du côté de l'annexe.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "498 × 685 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "498 × 685 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 49.8 cm ; Oeuvre - Largeur 68.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320293074/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320293136",
+      "title": "Cirque de l'Impératrice / aux Champs-Elysées.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "342 × 500 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "342 × 500 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 34.2 cm ; Oeuvre - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320293136/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320293288",
+      "title": "Les grands aspects du nouveau Paris / Nouvel Opéra. / Façade principale sur le Boulevard des Capucines.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "492 × 642 mm (H × L)",
+        "sheetSizeMm": "492 × 650 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "492 × 642 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "492 × 650 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 49.2 cm ; Oeuvre - Largeur 64.2 cm ; Montage - Hauteur 49.2 cm ; Montage - Largeur 65 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320293288/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320293500",
+      "title": "Colonne de Juillet sur la place de la Bastille / Vues de Paris N° 19",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "324 × 490 mm (H × L)",
+        "sheetSizeMm": "499 × 650 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "324 × 490 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "499 × 650 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 32.4 cm ; Oeuvre - Largeur 49 cm ; Montage - Hauteur 49.9 cm ; Montage - Largeur 65 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320293500/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320293678",
+      "title": "Eglise Saint-Laurent / avec sa nouvelle façade et la Gare du Chemin de fer de l'Est",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "350 × 452 mm (H × L)",
+        "sheetSizeMm": "515 × 650 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "350 × 452 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "515 × 650 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 35 cm ; Oeuvre - Largeur 45.2 cm ; Montage - Hauteur 51.5 cm ; Montage - Largeur 65 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320293678/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320293393",
+      "title": "Palais de l'Industrie aux Champs Elysées.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "299 × 630 mm (H × L)",
+        "sheetSizeMm": "328 × 503 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "299 × 630 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "328 × 503 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 29.9 cm ; Oeuvre - Largeur 63 cm ; Montage - Hauteur 32.8 cm ; Montage - Largeur 50.3 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320293393/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320293396",
+      "title": "Vues de Paris // Les Boulevards Saint-Denis et Saint-Martin",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "400 × 568 mm (H × L)",
+        "sheetSizeMm": "515 × 660 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "400 × 568 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "515 × 660 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 40 cm ; Oeuvre - Largeur 56.8 cm ; Montage - Hauteur 51.5 cm ; Montage - Largeur 66 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320293396/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320293399",
+      "title": "Palais de l'Industrie aux Champs-Elysées.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "299 × 630 mm (H × L)",
+        "sheetSizeMm": "507 × 708 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "299 × 630 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "507 × 708 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 29.9 cm ; Oeuvre - Largeur 63 cm ; Montage - Hauteur 50.7 cm ; Montage - Largeur 70.8 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320293399/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320289470",
+      "title": "Vues de Paris. // La halle et la fontaine des Innocens. [sic]",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "383 × 574 mm (H × L)",
+        "sheetSizeMm": "504 × 652 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "383 × 574 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "504 × 652 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 38.3 cm ; Oeuvre - Largeur 57.4 cm ; Montage - Hauteur 50.4 cm ; Montage - Largeur 65.2 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320289470/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320289647",
+      "title": "Château des Tuileries.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "420 × 572 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "420 × 572 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 42 cm ; Oeuvre - Largeur 57.2 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320289647/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320292523",
+      "title": "Les grands aspects du nouveau Paris / Nouvelle église de la Trinité / Chaussée d'Antin.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "642 × 491 mm (H × L)",
+        "sheetSizeMm": "670 × 516 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "642 × 491 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "670 × 516 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 64.2 cm ; Oeuvre - Largeur 49.1 cm ; Montage - Hauteur 67 cm ; Montage - Largeur 51.6 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320292523/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320292527",
+      "title": "Vues des Palais d'Orçay / et de la Légion d'honneur",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "395 × 573 mm (H × L)",
+        "sheetSizeMm": "500 × 653 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "395 × 573 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "500 × 653 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 39.5 cm ; Oeuvre - Largeur 57.3 cm ; Montage - Hauteur 50 cm ; Montage - Largeur 65.3 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320292527/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320292536",
+      "title": "Vues des Palais d'Orçay / et de la Légion d'honneur",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "420 × 573 mm (H × L)",
+        "sheetSizeMm": "500 × 653 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "420 × 573 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "500 × 653 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 42 cm ; Oeuvre - Largeur 57.3 cm ; Montage - Hauteur 50 cm ; Montage - Largeur 65.3 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320292536/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320292641",
+      "title": "Vues de Paris / 8 / Eglise Notre Dame de Lorette.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "570 × 420 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "570 × 420 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 57 cm ; Oeuvre - Largeur 42 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320292641/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320292491",
+      "title": "Place de la Concorde.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "400 × 572 mm (H × L)",
+        "sheetSizeMm": "510 × 655 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "400 × 572 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "510 × 655 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 40 cm ; Oeuvre - Largeur 57.2 cm ; Montage - Hauteur 51 cm ; Montage - Largeur 65.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320292491/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320294429",
+      "title": "Les Grands Aspects du Nouveau Paris/ Nouvelle Eglise St. Augustin./ Boulevard Malesherbes.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "482 × 640 mm (H × L)",
+        "sheetSizeMm": "530 × 720 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "482 × 640 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "530 × 720 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 48.2 cm ; Oeuvre - Largeur 64 cm ; Montage - Hauteur 53 cm ; Montage - Largeur 72 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320294429/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320290970",
+      "title": "Intérieur de l' Eglise de St Etienne du Mont",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "574 × 397 mm (H × L)",
+        "sheetSizeMm": "655 × 495 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "574 × 397 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "655 × 495 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 57.4 cm ; Oeuvre - Largeur 39.7 cm ; Montage - Hauteur 65.5 cm ; Montage - Largeur 49.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320290970/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320291273",
+      "title": "Palais du Luxembourg. / Côté du jardin.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "415 × 570 mm (H × L)",
+        "sheetSizeMm": "496 × 654 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "415 × 570 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "496 × 654 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 41.5 cm ; Oeuvre - Largeur 57 cm ; Montage - Hauteur 49.6 cm ; Montage - Largeur 65.4 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320291273/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320288322",
+      "title": "Paris et ses ruines. / Square des Buttes Chaumont. / Vue du lac, des grottes et du grand rocher avec le Temple de la Sibylle.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "309 × 464 mm (H × L)",
+        "sheetSizeMm": "323 × 500 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "309 × 464 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "323 × 500 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 30.9 cm ; Oeuvre - Largeur 46.4 cm ; Montage - Hauteur 32.3 cm ; Montage - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320288322/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320272359",
+      "title": "Paris dans sa splendeur / Ecole Militaire / Façade sur la Place de Fontenoy",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "323 × 487 mm (H × L)",
+        "sheetSizeMm": "326 × 498 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "323 × 487 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "326 × 498 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 32.3 cm ; Oeuvre - Largeur 48.7 cm ; Montage - Hauteur 32.6 cm ; Montage - Largeur 49.8 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320272359/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320274915",
+      "title": "Paris dans sa grandeur - Histoire. /Distribuition des aigles au Champ de Mars / (5 décembre 1804) / 84",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "103 × 260 mm (H × L)",
+        "sheetSizeMm": "327 × 480 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "103 × 260 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "327 × 480 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 10.3 cm ; Oeuvre - Largeur 26 cm ; Montage - Hauteur 32.7 cm ; Montage - Largeur 48 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320274915/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320089731",
+      "title": "Exposition universelle de 1867. Vue générale du Champs de Mars, prise à vol d'oiseau du côté de la porte Rapp.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "305 × 414 mm (H × L)",
+        "sheetSizeMm": "325 × 500 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "305 × 414 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "325 × 500 mm (H × L)",
+        "mountMeasuredAs": "Montage du musée (museum cardboard mount)",
+        "rawDimensions": "Oeuvre - Hauteur 30.5 cm ; Oeuvre - Largeur 41.4 cm ; Montage du musée - Hauteur 32.5 cm ; Montage du musée - Largeur 50 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320089731/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320150228",
+      "title": "Paris en 1860. Vue prise à vol d'oiseau au dessus du Rond-point des Ch. Elysées.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "385 × 558 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "385 × 558 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 38.5 cm ; Oeuvre - Largeur 55.8 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320150228/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320150718",
+      "title": "Palais de l'Industrie.",
+      "issueSeverity": "oeuvre_vs_image_precision_clarification",
+      "beforeStage1": {
+        "imageSizeMm": "372 × 559 mm (H × L)",
+        "sheetSizeMm": null
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "372 × 559 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": null,
+        "mountMeasuredAs": null,
+        "rawDimensions": "Oeuvre - Hauteur 37.2 cm ; Oeuvre - Largeur 55.9 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320150718/manifest"
+      },
+      "auditRule": "RELABEL_OEUVRE_AS_SHEET_OR_WORK: Музей указал только габарит «Oeuvre» без раздельного замера изображения (trait carré); значение перенесено из imageSizeMm в sheetOrWorkSizeMm."
+    },
+    {
+      "recordId": "parismusees-320295801",
+      "title": "Les Buttes Chaumont / Vue générale à vol d'oiseau, du nouveau square, prise du dessus du lac.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "490 × 645 mm (H × L)",
+        "sheetSizeMm": "540 × 685 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "490 × 645 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "540 × 685 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 49 cm ; Oeuvre - Largeur 64.5 cm ; Montage - Hauteur 54 cm ; Montage - Largeur 68.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320295801/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320293986",
+      "title": "Les Grands Aspects du Nouveau Paris./ Parc de Monceaux/ Vue générale, à vol d'oiseau, prise du côté du Boulevard Malesherbes.",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "492 × 642 mm (H × L)",
+        "sheetSizeMm": "500 × 650 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "492 × 642 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "500 × 650 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 49.2 cm ; Oeuvre - Largeur 64.2 cm ; Montage - Hauteur 50 cm ; Montage - Largeur 65 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320293986/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    },
+    {
+      "recordId": "parismusees-320294396",
+      "title": "Paris dans sa splendeur./ 51./ Parc de Monceaux./ (La Naumachie)",
+      "issueSeverity": "critical_montage_as_sheet_error",
+      "beforeStage1": {
+        "imageSizeMm": "322 × 492 mm (H × L)",
+        "sheetSizeMm": "500 × 645 mm (H × L)"
+      },
+      "afterStage3Corrected": {
+        "imageSizeMm": null,
+        "sheetOrWorkSizeMm": "322 × 492 mm (H × L)",
+        "sheetOrWorkMeasuredAs": "Oeuvre (print sheet / work, image area not separately measured by museum)",
+        "mountSizeMm": "500 × 645 mm (H × L)",
+        "mountMeasuredAs": "Montage (secondary support / mount)",
+        "rawDimensions": "Oeuvre - Hauteur 32.2 cm ; Oeuvre - Largeur 49.2 cm ; Montage - Hauteur 50 cm ; Montage - Largeur 64.5 cm",
+        "source": "https://apicollections.parismusees.paris.fr/iiif/320294396/manifest"
+      },
+      "auditRule": "CRITICAL_FIX_MONTAGE_SEPARATED_FROM_SHEET: В Этапе 1 размер музейного картона («Montage» / «Montage du musée») был ошибочно записан в sheetSizeMm, а «Oeuvre» — в imageSizeMm. Теперь «Montage» строго вынесен в mountSizeMm, а «Oeuvre» — в sheetOrWorkSizeMm (imageSizeMm = null, т.к. музей не замерял отдельно trait carré)."
+    }
+  ]
+}
