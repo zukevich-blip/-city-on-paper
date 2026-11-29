@@ -365,6 +365,26 @@ jobs:
           path: /tmp/city-on-paper-screens
           retention-days: 7
 
+  commons-recheck:
+    name: Commons image recheck (polite, from the runner's address)
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Re-check the thumbnails that Wikimedia rate-limited (one request per 25 s, 3 tries each, stdlib only)
+        run: python -m tools.world.verify_candidates --retry-image
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commons-candidate-recheck
+          path: data/collection/candidate-verification.json
+          retention-days: 14
+
   webkit-smoke:
     name: WebKit smoke (Safari engine, not a physical device)
     if: ${{ github.event_name == 'pull_request' }}
