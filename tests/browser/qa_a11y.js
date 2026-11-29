@@ -5,13 +5,13 @@ const fs = require("fs");
 const [, , base] = process.argv;
 if (!base) throw Error("Usage: qa_a11y.js <url of book/>");
 let axeSrc; try { axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"); } catch (e) { console.log("axe-core not installed; run: npm i axe-core@4.10.2"); process.exit(2); }
-const ROUTES = ["#/", "#/gallery", "#/art/bs-parismusees-320292326", "#/sheet/parismusees-320291945", "#/sheet/parismusees-320291945/stand", "#/mine", "#/layers", "#/time", "#/time/madeleine", "#/lost/shtiglits", "#/albums", "#/album/paris-dans-sa-splendeur/0", "#/journey/italiya-xix", "#/authors", "#/author/felix-benoist", "#/techniques", "#/cabinet", "#/inside/madeleine", "#/today"];
+const ROUTES = ["#/library", "#/library/paris-dans-sa-splendeur", "#/library/jersey/1", "#/", "#/gallery", "#/art/bs-parismusees-320292326", "#/sheet/parismusees-320291945", "#/sheet/parismusees-320291945/stand", "#/mine", "#/layers", "#/time", "#/time/madeleine", "#/lost/shtiglits", "#/albums", "#/album/paris-dans-sa-splendeur/0", "#/journey/italiya-xix", "#/authors", "#/author/felix-benoist", "#/techniques", "#/cabinet", "#/inside/madeleine", "#/today"];
 const results = [];
 const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ? "PASS" : "FAIL"} ${name} ${detail}`); };
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), page = await ctx.newPage();
-  await page.route(/tile\.openstreetmap/, (r) => r.abort());
+  await page.route(/tile\.openstreetmap|digi\.ub\.uni-heidelberg|wikimedia\.org/, (r) => r.abort());
   for (const r of ROUTES) {
     await page.goto(base + r, { waitUntil: "domcontentloaded" }); await page.waitForTimeout(1500);
     await page.addScriptTag({ content: axeSrc });

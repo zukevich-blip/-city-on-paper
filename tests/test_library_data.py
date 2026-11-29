@@ -27,7 +27,7 @@ def test_membership_is_not_authorship():
     for a in ("nice-et-savoie", "paris-dans-sa-splendeur", "jersey", "bretagne-contemporaine", "rome-dans-sa-grandeur"):
         for p in album(a)["plates"]:
             au = p["au"]
-            assert au["status"] in {"confirmed", "pending", "non_benoist", "unknown"}
+            assert au["status"] in {"confirmed", "pending", "non_benoist", "after_benoist", "unknown"}
             if au["status"] == "pending":
                 assert not au.get("lith") and not au.get("stone"), (a, p["k"])  # nothing is asserted for an unread signature
     for p in album("bretagne-contemporaine")["plates"]:
@@ -54,3 +54,14 @@ def test_links_resolve_and_images_name_their_holder():
 def test_no_private_material_in_public_library_data():
     txt = "".join(p.read_text(encoding="utf-8") for p in LIB.glob("*.json"))
     assert not re.search(r"€|realized|estimate|lotNumber|vanishing|isEstablishedFact|controlPoints|Drouot", txt, re.I)
+
+
+def test_curator_review_findings_are_in_the_data():
+    nice, paris, bret = album("nice-et-savoie"), album("paris-dans-sa-splendeur"), album("bretagne-contemporaine")
+    st = [p["au"]["status"] for p in nice["plates"]]
+    assert st.count("non_benoist") == 2 and st.count("after_benoist") == 1  # the frontispiece is Lalaisse after a Felix croquis
+    assert sum(1 for p in nice["plates"] if p["au"].get("ocr_only")) == 47  # OCR-only signatures are flagged, not asserted
+    p64 = next(p for p in paris["plates"] if p["k"] == "64")
+    assert "Benoist" in p64["au"]["stone"] and "Bayot" in p64["au"]["note"]  # stone reading kept, the conflicting museum credit disclosed
+    assert next(p for p in paris["plates"] if p["k"] == "81")["au"]["status"] == "non_benoist"
+    assert paris["year"] == "1861" and any(p["dup_of"] == "jersey" for p in bret["plates"])

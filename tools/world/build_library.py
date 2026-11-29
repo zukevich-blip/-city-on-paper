@@ -57,6 +57,15 @@ def dims(s: str | None) -> tuple[int | None, int | None]:
     return (int(m[1]), int(m[2])) if m else (None, None)
 
 
+BASIS_RU = {"visual_stone_inspection": "подпись на камне прочитана глазом", "polona_alto_ocr": "подпись распознана автоматически (OCR), глазом не проверена",
+            "polona_alto_and_visual": "подпись распознана автоматически и сверена глазом"}
+# curator review (Stage 3 check against the Heidelberg images): stone reading differs from the credit text in the package
+PARIS_STONE = {"64": ("Ph. Benoist del. & lith. (прочитано на камне при проверке)", "В записи Paris Musées G.30722 литографом назван Adolphe Bayot: источники расходятся."),
+               "81": ("Jules David del. & lith. (прочитано на камне при проверке)", "В записи Paris Musées G.41115 литографом назван Adolphe Bayot: источники расходятся."),
+               "23": (None, "Роль Eugène Cicéri как литографа назвала запись Paris Musées G.25181; Бенуа на камне не проверен."),
+               "94": (None, "Имя Félix Benoist взято со страницы Commons 10485685; на камне не проверено.")}
+
+
 def nice(idx) -> dict:
     d = load("01_nice_et_savoie_338_pages_index.json")
     by_pid = {p["commonsPageId"]: p for p in d["platesCatalog105"]}
@@ -69,12 +78,12 @@ def nice(idx) -> dict:
         pages.append({"i": p["globalCommonsIndex"], "part": f"p{p['part']}", "role": p["pageRole"], "label": p.get("polonaPaginationLabel"), "img": img, "plate": pl["globalPlateNumber"] if pl else None})
     for p in d["platesCatalog105"]:
         role = p["benoistRole"]
-        status = "non_benoist" if role == "non_benoist_coauthor_plate" else "confirmed"
+        status = "non_benoist" if role == "non_benoist_coauthor_plate" else "after_benoist" if role == "croquis_original_only" else "confirmed"
         w, h = dims(p.get("pixelDimensions"))
         fid, link = fund_link(idx.get(p["commonsPageId"]))
         plates.append({"k": str(p["globalPlateNumber"]), "n": f"Планша {p['globalPlateNumber']}", "t": p["printedTitle"], "part": f"p{p['part']}", "sec": p.get("arrondissement") or p.get("section"), "tp": p.get("correspondingTextPage"), "type": p["plateType"],
                        "img": commons_img(p.get("fullImageUrl"), p["commonsUrl"], w, h, "Public domain"),
-                       "au": {"status": status, "stone": p.get("stoneCreditInscription"), "drawer": p.get("drawer"), "lith": p.get("lithographer"), "figs": p.get("figures"), "role": role, "basis": p.get("authorshipVerificationMethod")},
+                       "au": {"status": status, "stone": p.get("stoneCreditInscription"), "drawer": p.get("drawer"), "lith": p.get("lithographer"), "figs": p.get("figures"), "role": role, "basis": BASIS_RU.get(p.get("authorshipVerificationMethod"), p.get("authorshipVerificationMethod")), "ocr_only": p.get("authorshipVerificationMethod") == "polona_alto_ocr"},
                        "fund": fid, "link": link})
     covers = [{"label": {"title_page": "Титульный лист", "frontispiece": "Фронтиспис", "section_title_or_half_title": "Титул раздела", "table_of_contents": "Оглавление книги"}[x["role"]], "page": x["i"], "img": x["img"], "part": x["part"]}
               for x in pages if x["role"] in ("title_page", "frontispiece", "section_title_or_half_title")]
@@ -95,9 +104,11 @@ def paris(idx) -> dict:
         m = re.fullmatch(r"(\d+)", key)
         if m and f"al-p{int(m[1]):03d}" in existing:
             fid, link = fund_link(existing[f"al-p{int(m[1]):03d}"])
+        stone, note = PARIS_STONE.get(key, (p.get("confirmedCreditOrSource"), None))
+        stone = stone or p.get("confirmedCreditOrSource")
         plates.append({"k": key, "n": p["plateNumberLabel"], "t": p["printedTitle"], "part": f"v{p['volume']}", "sec": p["chapter"], "tp": p["correspondingTextPage"], "type": p["plateType"],
                        "img": {"t": "iiif", "s": p["iiifImageServiceUrl"], "w": p["pixelWidth"], "h": p["pixelHeight"], "page": p["heidelbergViewerUrl"], "lic": "Public Domain Mark 1.0"},
-                       "au": {"status": st, "stone": p.get("confirmedCreditOrSource"), "role": None, "basis": "подпись на камне подтверждена по источнику" if st != "pending" else "подпись на камне не прочитана: нужно увеличение"},
+                       "au": {"status": st, "stone": stone, "role": None, "note": note, "basis": "подпись на камне подтверждена по источнику" if st != "pending" else "подпись на камне не прочитана: нужно увеличение"},
                        "fund": fid, "link": link})
     hc = json.loads((ROOT / "data/library/heidelberg-covers.json").read_text(encoding="utf-8"))
     covers = []
@@ -105,7 +116,7 @@ def paris(idx) -> dict:
         for c in vol["covers"]:
             last = int(c["canvas"]) == vol["canvases"]
             covers.append({"label": ("Задняя сторона переплёта" if last else c["label"]) + f", том {v}", "part": f"v{v}", "img": {"t": "iiif", "s": c["s"], "w": c["w"], "h": c["h"], "page": c["viewer"], "lic": "Public Domain Mark 1.0"}})
-    return {"id": "paris-dans-sa-splendeur", "covers": covers, "catalogue_author_note": "В каталоге библиотеки автором указан Armand Audiganne, иллюстратором Philippe Benoist; роли на отдельных планшах не выведены из этого.", "title": "Paris dans sa splendeur", "full_title": d["title"], "year": d["year"], "imprint": d["publisherColophon"], "parts": parts, "plates": plates,
+    return {"id": "paris-dans-sa-splendeur", "covers": covers, "catalogue_author_note": "В каталоге библиотеки автором указан Armand Audiganne, иллюстратором Philippe Benoist; роли на отдельных планшах не выведены из этого.", "title": "Paris dans sa splendeur", "full_title": d["title"], "year": "1861", "year_note": "Год цифровой копии по каталогу Гейдельберга; в пакете указано 1861–1863, 1863 источником копии не подтверждён.", "imprint": d["publisherColophon"], "parts": parts, "plates": plates,
             "count_note": "Издатель: «Il y a cent Planches dans l’Ouvrage»; планша 60 bis совмещает нумерацию с текстом.",
             "source": {"name": "Universitätsbibliothek Heidelberg (IIIF)", "rights": "Public Domain Mark 1.0 по манифесту библиотеки"}}
 
@@ -129,6 +140,7 @@ def jersey(idx) -> dict:
 
 def bretagne(idx) -> dict:
     d = load("05_bretagne_contemporaine_reconstruction.json")
+    jersey_pids = {p["commonsPageId"] for p in load("02_jersey_complete_album_reconstruction.json")["plates"] if p.get("commonsPageId")}
     plates = []
     for i, p in enumerate(d["verifiedPlates"], 1):
         w, h = dims(p.get("pixelDimensions"))
@@ -137,7 +149,7 @@ def bretagne(idx) -> dict:
         plates.append({"k": str(i), "n": f"Файл {i}", "t": title, "part": re.sub(r"\W+", "-", p["department"].lower()).strip("-"), "sec": p["department"], "tp": None, "type": "lithograph_plate",
                        "img": commons_img(p.get("fullImageUrl"), p["commonsUrl"], w, h, p.get("license")),
                        "credit": {"uploader_or_photographer": p.get("commonsArtistMetadata"), "licence": p.get("license")},
-                       "dup": bool(p.get("possibleDuplicateOfAnotherCommonsFile")),
+                       "dup": bool(p.get("possibleDuplicateOfAnotherCommonsFile")) or p["commonsPageId"] in jersey_pids, "dup_of": "jersey" if p["commonsPageId"] in jersey_pids else None,
                        "au": {"status": "pending", "stone": None, "role": p.get("attributionClass"), "basis": "класс по метаданным Commons; поле Artist на Commons обозначает загрузившего, а не литографа"},
                        "fund": fid, "link": link})
     parts = [{"id": re.sub(r"\W+", "-", x["department"].lower()).strip("-"), "label": x["department"], "plates": x["canonicalPlates"]} for x in d["verifiedDepartmentCollation"]]
