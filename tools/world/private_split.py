@@ -110,7 +110,7 @@ def split() -> int:
         pub.write_text("\n".join(MD_NOTE if "€" in ln else ln for ln in lines), encoding="utf-8")
         md_red.append({"path": rel, "lines_replaced": n, "original_sha256": sha(PRIVATE / orig_rel), "public_sha256": sha(pub), "original_private_copy": orig_rel})
         entries[orig_rel] = {"path": orig_rel, "sha256": sha(PRIVATE / orig_rel), "bytes": (PRIVATE / orig_rel).stat().st_size, "reason": "untouched report incl. auction price lines"}
-    out = {"version": 1, "policy": "docs/release/PRIVATE_RESEARCH.md", "private_root": "data/private/gemini-collector/ (gitignored)",
+    out = {"version": 1, "policy": "docs/consilium/PRIVATE_RESEARCH_20261129.md", "private_root": "data/private/gemini-collector/ (gitignored)",
            "private_files": sorted(entries.values(), key=lambda e: e["path"]), "redacted_public_file": red, "redacted_reports": md_red}
     MANIFEST.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"private files: {len(entries)}; redacted: {red.get('records_cleared')} record(s)")

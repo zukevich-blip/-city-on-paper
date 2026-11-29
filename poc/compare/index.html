@@ -707,6 +707,9 @@ function setupMorph(id) {
 }
 async function loadPair(id){
   const request = ++requestedPair;
+  // readiness signal: set only after the pair JSON, both images and layout are in place (slow links, tests, assistive tech)
+  delete document.body.dataset.pairReady;
+  $("stage").setAttribute("aria-busy", "true");
   const response = await fetch(`pairs/${encodeURIComponent(id)}.json`);
   if (!response.ok) throw new Error(response.status);
   const data = await response.json();
@@ -754,6 +757,8 @@ async function loadPair(id){
   if (request !== requestedPair) return;
   layout(); syncView(); setupMorph(id);
   history.replaceState(null, "", location.pathname + location.search + "#" + id);
+  $("stage").removeAttribute("aria-busy");
+  document.body.dataset.pairReady = id;
 }
 
 function renderJourney(idx, id) {

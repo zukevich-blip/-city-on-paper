@@ -1,6 +1,6 @@
 {
  "version": 1,
- "policy": "docs/release/PRIVATE_RESEARCH.md",
+ "policy": "docs/consilium/PRIVATE_RESEARCH_20261129.md",
  "private_root": "data/private/gemini-collector/ (gitignored)",
  "private_files": [
   {
