@@ -56,7 +56,7 @@ const info = (id) => JSON.stringify({ "@context": "http://iiif.io/api/image/2/co
     await page.evaluate(() => { (document.activeElement || document.body).blur(); }); const h0 = await page.evaluate(() => location.hash);
     await page.keyboard.press("ArrowRight"); await page.waitForFunction((h) => location.hash !== h, h0);
     check(`${v.name}: ArrowRight turns the page when focus is outside the viewer`, /library\/paris-dans-sa-splendeur\/7$/.test(await page.evaluate(() => location.hash)));
-    await page.waitForSelector("#lsvStage"); await page.focus("#lsvStage"); const h1 = await page.evaluate(() => location.hash); await page.keyboard.press("ArrowRight"); await page.waitForTimeout(300);
+    await page.waitForFunction(() => /PLANCHE 7\./i.test(document.querySelector("#libH")?.textContent || "") && document.querySelector("#lsvStage")); await page.focus("#lsvStage"); const h1 = await page.evaluate(() => location.hash); await page.keyboard.press("ArrowRight"); await page.waitForTimeout(300);
     check(`${v.name}: ArrowRight inside the viewer pans and does not turn the page`, (await page.evaluate(() => location.hash)) === h1);
     // Nice et Savoie: page by page with roles
     const p4 = NICE.pages.find((p) => p.plate === 4), p22 = NICE.pages.find((p) => p.plate === 22);
