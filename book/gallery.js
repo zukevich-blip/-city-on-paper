@@ -9,16 +9,83 @@
   const E = (s) => B.esc(s);
   const SET = { benoist: "Листы Бенуа", album: "Альбом 1861", exhibit: "Выставки", open: "Открытые собрания" };
   const KINDS = { photo: "Фотохромы и фотографии", interior: "Интерьеры", panorama: "Панорамы", ruins: "Руины и античность", church: "Храмы", palace: "Дворцы", bridge: "Мосты", square: "Площади и улицы" };
-  const era = (y) => (y ? (y < 1700 ? "XVII и раньше" : y < 1800 ? "XVIII век" : y < 1850 ? "1800–1849" : "1850 и позже") : null);
   const shortA = (w) => { const f = String(w.a).split(";")[0].replace(/\s*\(.*$/, "").trim(); return w.set === "benoist" ? (f && !/роль/.test(f) ? f + " и др." : "Бенуа") : f; };
   const ruTitle = (w) => B.cut(String(w.t || w.to || "Без названия").replace(/\s+/g, " "), 90);
   const kicker = (w) => [w.kr, w.c].filter(Boolean).join(" · ");
   B.rightsNote = (r) => /BY-SA/i.test(r) ? "Нужно указать автора и сохранить ту же лицензию." : /Нет известных ограничений|no known/i.test(r) ? "Музей не знает ограничений, но это не CC0: условия уточняйте у держателя." : /CC0|Public Domain|openaccess/i.test(r) ? "По заявлению музея, использовать можно без разрешения." : "";
   B.rightsShort = (r) => { r = String(r || ""); return /openaccess=1/i.test(r) ? "NGA Open Access, CC0" : /isPublicDomain/i.test(r) ? "Public Domain (Метрополитен)" : /is_public_domain/i.test(r) ? "Public Domain (Art Institute of Chicago)" : /Open Access/i.test(r) && /CC0/.test(r) ? "CC0 (Open Access)" : B.cut(r.replace(/https?:\/\/\S+/g, "").trim() || "условия у музея", 60); };
-  const state = { q: "", c: "", k: "", set: "", a: "", e: "", mode: "mosaic", take: 72, lens: "all" };
-  let lastList = [];
-  const filt = (g) => g.works.filter((w) => (!state.set || w.set === state.set) && (!state.c || w.c === state.c) && (!state.k || w.k === state.k) && (!state.a || w.a === state.a) && (!state.e || era(w.y) === state.e)
-    && (!state.q || (w.t + " " + w.to + " " + w.a + " " + (w.c || "") + " " + (w.kr || "") + " " + (w.m || "")).toLowerCase().includes(state.q.toLowerCase())));
+  const PAGE = 72;
+  const state = { q: "", c: "", k: "", set: "", a: "", e: "", mode: "mosaic", offset: 0, lens: "all" };
+  let lastList = [], lastGalleryFilter = null;
+  const FACETS = ["c", "k", "set", "a", "e"];
+  const workEra = y => !y ? "" : y < 1700 ? "XVII и раньше" : y < 1800 ? "XVIII век"
+    : y < 1850 ? "1800–1849" : "1850 и позже";
+  const filterValue = (w, key) => key === "e" ? workEra(w.y) : w[key];
+  const textMatch = (w, query) => !query || [w.t, w.to, w.a, w.c, w.kr, w.m].join(" ").toLowerCase().includes(query);
+  let manifest, workerStarted = false;
+  const pages = new Map();
+  const json = async (url) => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(String(response.status));
+    return response.json();
+  };
+  function browseIndex() {
+    if (!workerStarted && "serviceWorker" in navigator) {
+      workerStarted = true;
+      navigator.serviceWorker.register("gallery-sw.js").catch(() => {});
+    }
+    return manifest || (manifest = json("gallery-data/index.json").catch((e) => { manifest = null; throw e; }));
+  }
+  const prepare = rows => rows.map(w => {
+    const y = (String(w.d || "").match(/\b(1[5-9]\d\d)\b/) || [])[1] | 0;
+    return { ...w, y, i: w.th };
+  });
+  const shard = async (index, name) => {
+    const file = await json(`gallery-data/${name}.json?v=${encodeURIComponent(index.version)}`);
+    if (file.version !== index.version) throw new Error("Gallery changed. Reload to get the current catalogue.");
+    return file.rows;
+  };
+  let filtersRequest;
+  function pageAt(index, i) {
+    if (i === 0) return Promise.resolve(prepare(index.first));
+    if (pages.has(i)) {
+      const page = pages.get(i);
+      pages.delete(i);
+      pages.set(i, page);
+      return page;
+    }
+    const page = shard(index, i).then(prepare).catch((e) => { if (pages.get(i) === page) pages.delete(i); throw e; });
+    pages.set(i, page);
+    if (pages.size > 8) pages.delete(pages.keys().next().value);
+    return page;
+  }
+  async function browse(filters, stillCurrent) {
+    const index = await browseIndex();
+    const selected = FACETS.filter(key => filters[key]);
+    const query = filters.q.toLowerCase();
+    const direct = !query && selected.length <= 1;
+    let count = 0;
+    const shown = [];
+    const filtersIndex = selected.length ? await (filtersRequest || (filtersRequest = shard(index, "filters")
+      .catch(error => { filtersRequest = null; throw error; }))) : null;
+    for (const [i, size] of index.pages.entries()) {
+      if (!stillCurrent()) return null;
+      const part = filtersIndex?.[i];
+      if (part && !selected.every(key => Object.prototype.hasOwnProperty.call(part[key], filters[key]))) continue;
+      const known = selected.length ? part[selected[0]][filters[selected[0]]] : size;
+      if (direct && (count + known <= filters.offset || shown.length >= PAGE)) {
+        count += known;
+        continue;
+      }
+      const rows = await pageAt(index, i);
+      for (const w of rows) {
+        if (!selected.every(key => filterValue(w, key) === filters[key]) || !textMatch(w, query)) continue;
+        if (count >= filters.offset && shown.length < PAGE) shown.push(w);
+        count++;
+      }
+    }
+    return { index, shown, count };
+  }
   const count = (list, key) => { const m = new Map(); list.forEach((w) => { const v = typeof key === "function" ? key(w) : w[key]; if (v) m.set(v, (m.get(v) || 0) + 1); }); return [...m].sort((a, b) => b[1] - a[1]); };
   const rnd = (n) => Math.floor(Math.random() * n);
   const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -39,34 +106,62 @@
 
   const LENSES = [["all", "Всё", {}], ["cities", "Города", { c: "*" }], ["masters", "Мастера", { a: "*" }], ["eras", "Эпохи", { e: "*" }], ["interior", "Интерьеры", { k: "interior" }], ["panorama", "Панорамы", { k: "panorama" }], ["ruins", "Античность", { k: "ruins" }], ["photo", "Фотохромы", { k: "photo" }], ["benoist", "Бенуа", { set: "benoist" }]];
 
+  let galleryRequest = 0;
   async function viewGallery() {
     B.setTitle("Галерея"); B.crumbs([{ t: "Книга", href: "#/" }, { t: "Галерея" }]);
-    let g; try { g = await load(); } catch (e) { return B.notFound(); }
-    const all = g.works, list = filt(g); lastList = list;
-    const lensRow = LENSES.map(([id, t, p]) => `<button type="button" class="glens" data-lens="${id}" aria-pressed="${state.lens === id}">${t}</button>`).join("");
-    const facet = state.lens === "masters" ? ["a", count(all, "a").slice(0, 24)] : state.lens === "eras" ? ["e", count(all, (w) => era(w.y))] : state.lens === "cities" || state.lens === "all" ? ["c", count(all, "c").filter(([c, n]) => n >= 10 || state.c === c).slice(0, 12)] : ["k", count(all, "k")];
-    const facetChips = facet[1].map(([v, n]) => chip(facet[0], v, facet[0] === "k" ? (KINDS[v] || v) : v, n, state[facet[0]] === v)).join("");
-    const setChips = ["benoist", "album", "exhibit", "open"].map((s) => chip("set", s, SET[s], all.filter((w) => w.set === s).length, state.set === s)).join("");
-    const shown = list.slice(0, state.take);
+    const current = ++galleryRequest;
+    document.querySelector(".gallery")?.setAttribute("aria-busy", "true");
+    const here = location.hash;
+    const stillCurrent = () => galleryRequest === current && here === location.hash;
+    let result;
+    try { result = await browse({ ...state }, stillCurrent); }
+    catch (e) { if (stillCurrent()) B.notFound(); return; }
+    if (!result || !stillCurrent()) return;
+    const { index, shown, count: matches } = result;
+    lastList = [];
+    lastGalleryFilter = { ...state };
+    const lensRow = LENSES.map(([id, t]) => `<button type="button" class="glens" data-lens="${id}" aria-pressed="${state.lens === id}">${t}</button>`).join("");
+    const key = state.lens === "masters" ? "a" : state.lens === "eras" ? "e" : ["cities", "all"].includes(state.lens) ? "c" : "k";
+    const values = index.facets[key].filter(([value, count]) => key !== "c" || count >= 10 || state.c === value);
+    const facetChips = values.slice(0, key === "a" ? 24 : key === "c" ? 12 : values.length)
+      .map(([v, n]) => chip(key, v, key === "k" ? (KINDS[v] || v) : v, n, state[key] === v)).join("");
+    const sets = new Map(index.facets.set);
+    const setChips = Object.keys(SET).map((s) => chip("set", s, SET[s], sets.get(s), state.set === s)).join("");
     const body = state.mode === "folio"
       ? `<div class="folio">${shown.map((w, i) => `<a class="fpage" href="#/art/${E(w.id)}"><img src="${E(w.i)}" alt="${E(ruTitle(w))}" loading="lazy" width="${w.w}" height="${w.h}"><span class="fcap">${E(ruTitle(w))}<i>${E(w.a)}</i></span><span class="fnum">${i + 1}</span></a>`).join("")}</div>`
       : `<div class="gmasonry">${shown.map(tile).join("")}</div>`;
-    B.app().innerHTML = `<div class="page-enter gallery"><section class="chead compact"><p class="eyebrow">Свободное исследование</p><h1>Галерея</h1><p class="small" role="status">${B.plural(list.length, "работа", "работы", "работ")} из ${all.length}. Каждая открывается крупно, с музеем, правами и ссылкой на оригинал.</p></section>
+    B.app().innerHTML = `<div class="page-enter gallery"><section class="chead compact"><p class="eyebrow">Свободное исследование</p><h1>Галерея</h1><p class="small" role="status">${B.plural(matches, "работа", "работы", "работ")} из ${index.count}. Каждая открывается крупно, с музеем, правами и ссылкой на оригинал.</p></section>
       <div class="gtools"><input id="gq" type="search" placeholder="Поиск: город, мастер, сюжет" aria-label="Поиск по галерее" value="${E(state.q)}"><div class="gbtns"><button type="button" class="btn" id="grand">Случайный шедевр</button><a class="btn ghost" href="#/showcase">Показ на весь экран</a></div></div>
       <div class="glenses" role="group" aria-label="Кураторские линзы">${lensRow}</div>
-      <details class="gfilters"${(state.c || state.k || state.set || state.a || state.e) ? " open" : ""}><summary>Фильтры и ещё</summary><div class="gchips" role="group" aria-label="Уточнить">${facetChips}</div>
+      <details class="gfilters"${(state.q || state.c || state.k || state.set || state.a || state.e) ? " open" : ""}><summary>Фильтры и ещё</summary><div class="gchips" role="group" aria-label="Уточнить">${facetChips}</div>
       <div class="gchips" role="group" aria-label="Другие входы"><a class="gchip" href="#/table">Световой стол${tbl().length ? " · " + tbl().length : ""}</a><a class="gchip" href="#/guess">Угадай город</a></div>
       <div class="gchips" role="group" aria-label="Собрание">${setChips}${chip("mode", state.mode === "folio" ? "mosaic" : "folio", state.mode === "folio" ? "Мозаика" : "Развороты in-folio", 0, false)}${(state.q || state.c || state.k || state.set || state.a || state.e) ? `<button type="button" class="gchip" id="greset">Сбросить</button>` : ""}</div></details>
-      ${list.length ? body : `<div class="nolook"><b>Ничего не найдено.</b> Попробуйте другое слово или сбросьте фильтры.</div>`}
-      ${list.length > state.take ? `<p class="btn-row"><button type="button" class="btn ghost wide" id="gmore">Показать ещё ${Math.min(72, list.length - state.take)}</button></p>` : ""}
+      ${shown.length ? body : `<div class="nolook"><b>Ничего не найдено.</b> Попробуйте другое слово или сбросьте фильтры.</div>`}
+      <p class="btn-row">${state.offset ? '<button type="button" class="btn ghost" id="gprev">← Предыдущая страница</button>' : ""}
+        ${state.offset + PAGE < matches ? '<button type="button" class="btn ghost" id="gmore">Следующая страница →</button>' : ""}</p>
       ${B.dock({ href: "#/exhibitions", t: "Выставки" }, { href: "#/", t: "Оглавление" })}</div>`;
     const re = async () => { await viewGallery(); if (state.lens !== "all" && window.scrollY < 400) { const m = document.querySelector(".gmasonry,.folio"); if (m && m.scrollIntoView) m.scrollIntoView({ block: "start" }); } };
-    document.getElementById("gq").addEventListener("change", (e) => { state.q = e.target.value.trim(); state.take = 72; re(); });
-    document.querySelectorAll(".gchip[data-k]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.k, v = b.dataset.v; if (k === "mode") state.mode = v; else state[k] = state[k] === v ? "" : v; state.take = 72; re(); }));
-    document.querySelectorAll(".glens").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.lens, p = LENSES.find((l) => l[0] === id)[2]; Object.assign(state, { q: "", c: "", k: "", set: "", a: "", e: "", take: 72, lens: id }); for (const [k, v] of Object.entries(p)) if (v !== "*") state[k] = v; re(); }));
-    const rs = document.getElementById("greset"); if (rs) rs.addEventListener("click", () => { Object.assign(state, { q: "", c: "", k: "", set: "", a: "", e: "", take: 72, lens: "all" }); re(); });
-    const more = document.getElementById("gmore"); if (more) { more.addEventListener("click", () => { state.take += 72; re(); }); }
-    document.getElementById("grand").addEventListener("click", () => { const pool = list.length ? list : all; location.hash = "#/art/" + pool[rnd(pool.length)].id; });
+    document.getElementById("gq").addEventListener("change", (e) => {
+      const query = e.target.value.trim();
+      if (query === state.q) return;
+      state.q = query;
+      state.offset = 0;
+      re();
+    });
+    document.querySelectorAll(".gchip[data-k]").forEach((b) => b.addEventListener("click", () => { const k = b.dataset.k, v = b.dataset.v; if (k === "mode") state.mode = v; else state[k] = state[k] === v ? "" : v; state.offset = 0; re(); }));
+    document.querySelectorAll(".glens").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.lens, p = LENSES.find((l) => l[0] === id)[2]; Object.assign(state, { q: "", c: "", k: "", set: "", a: "", e: "", offset: 0, lens: id }); for (const [k, v] of Object.entries(p)) if (v !== "*") state[k] = v; re(); }));
+    const rs = document.getElementById("greset"); if (rs) rs.addEventListener("click", () => { Object.assign(state, { q: "", c: "", k: "", set: "", a: "", e: "", offset: 0, lens: "all" }); re(); });
+    for (const [id, delta] of [["gmore", PAGE], ["gprev", -PAGE]]) {
+      document.getElementById(id)?.addEventListener("click", async () => {
+        state.offset += delta;
+        await re();
+        document.querySelector(".gallery h1")?.scrollIntoView();
+      });
+    }
+    document.getElementById("grand").addEventListener("click", async () => {
+      const pool = shown.length ? shown : await pageAt(index, rnd(index.pages.length));
+      if (stillCurrent() && pool.length) location.hash = "#/art/" + pool[rnd(pool.length)].id;
+    });
   }
 
 
@@ -107,7 +202,16 @@
     let g; try { g = await load(); } catch (e) { return B.notFound(); }
     const w = g.by.get(id) || g.by.get("bs-" + id); if (!w) return B.notFound(); if (w.id !== id) { location.replace("#/art/" + w.id); return; }
     B.setTitle(ruTitle(w)); B.crumbs([{ t: "Книга", href: "#/" }, { t: "Галерея", href: "#/gallery" }, { t: B.cut(ruTitle(w), 28) }]);
-    const list = lastList.length && lastList.includes(w) ? lastList : g.works, i = list.indexOf(w), nx = list[i + 1], pv = list[i - 1];
+    let candidates = lastList;
+    if (lastGalleryFilter) {
+      const filters = lastGalleryFilter;
+      const query = filters.q.toLowerCase();
+      candidates = g.works.filter(x => FACETS.every(key => !filters[key] || filterValue(x, key) === filters[key])
+        && textMatch(x, query));
+    }
+    const list = candidates.some(x => x.id === id) ? candidates : g.works;
+    const i = list.findIndex(x => x.id === id);
+    const nx = list[i + 1], pv = list[i - 1];
     const onTable = tbl().includes(w.id), pano = w.k === "panorama" && w.w / w.h >= 1.8;
     B.app().innerHTML = `<div class="page-enter plate artpage" data-art="${E(w.id)}">
       <figure class="lt-sheet artfig" id="artfig"><div class="zoomwrap${pano ? " pano" : ""}" id="zoomwrap" tabindex="0" aria-label="${pano ? "Панорама: прокручивайте вбок" : "Работа крупно"}"><img id="zoomimg" src="${E(w.i)}" alt="${E(ruTitle(w))}" width="${w.w}" height="${w.h}"></div>
@@ -120,6 +224,25 @@
       ${attrib(w)}
       ${related(g, w).map(([t, l]) => `<h2>${E(t)}</h2><div class="rail" role="list">${l.map((x) => `<a role="listitem" class="gt rt" href="#/art/${E(x.id)}"><img src="${E(x.th)}" alt="${E(ruTitle(x))}" loading="lazy" width="150" height="${Math.round(150 * x.h / x.w)}"><span class="gcap"><b>${E(B.cut(ruTitle(x), 30))}</b></span></a>`).join("")}</div>`).join("")}
       ${B.dock(nx ? { href: "#/art/" + nx.id, t: B.cut(ruTitle(nx), 24), small: "Дальше" } : { href: "#/gallery", t: "В галерею" }, pv ? { href: "#/art/" + pv.id, t: B.cut(ruTitle(pv), 20) } : { href: "#/gallery", t: "Галерея" })}</div>`;
+    const similar = document.createElement("button");
+    similar.type = "button";
+    similar.className = "btn ghost";
+    similar.textContent = "Похожие изображения";
+    const panel = document.createElement("section");
+    panel.hidden = true;
+    panel.setAttribute("aria-live", "polite");
+    const sidebar = document.querySelector(".artctl");
+    sidebar.append(similar);
+    sidebar.after(panel);
+    similar.addEventListener("click", async () => {
+      try {
+        const { showSimilar } = await import("./visual.js");
+        if (panel.isConnected) await showSimilar(panel, id);
+      } catch {
+        panel.hidden = false;
+        panel.textContent = "Подборка сейчас недоступна.";
+      }
+    });
     const fig = document.getElementById("artfig");
     document.getElementById("artFull").addEventListener("click", () => { fig.classList.toggle("fs"); if (fig.requestFullscreen && fig.classList.contains("fs")) fig.requestFullscreen().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen(); });
     fig.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) fig.classList.remove("fs"); });
@@ -204,6 +327,7 @@
     const hall = h.halls.find((x) => x.id === id); if (!hall) return B.notFound();
     const ws = hall.ids.map((i) => g.by.get(i)).filter(Boolean);
     B.setTitle(hall.title); B.crumbs([{ t: "Книга", href: "#/" }, { t: "Залы", href: "#/halls" }, { t: hall.title }]);
+    lastGalleryFilter = null;
     lastList = ws;
     const cap = (w) => `<figcaption class="excap"><b>${E(ruTitle(w))}</b><span>${E(shortA(w))}${w.d ? " · " + E(B.cut(String(w.d), 24)) : ""}${w.c ? " · " + E(w.c) : ""}</span><span class="small">${E(w.m)} · ${E(B.rightsShort(w.r))}</span></figcaption>`;
     const fig = (w, cls = "") => `<figure class="exfig ${cls}"><a class="eximg" href="#/art/${E(w.id)}"><img src="${E(w.i)}" alt="${E(ruTitle(w))}" loading="lazy" width="${w.w}" height="${w.h}"></a>${cap(w)}</figure>`;
@@ -241,10 +365,18 @@
       <div class="gmasonry home">${mosaic.map(tile).join("")}</div>
       <p class="btn-row"><button type="button" class="btn" id="hRand">Случайный шедевр</button><a class="btn ghost" href="#/showcase">Показ на весь экран</a><a class="btn ghost" href="#/gallery">Вся галерея</a></p>
       <div class="gchips" role="group" aria-label="Города">${cities.map(([c, n]) => `<a class="gchip" href="#/gallery" data-city="${E(c)}">${E(c)} <i>${n}</i></a>`).join("")}</div>`;
-    host.querySelectorAll("[data-city]").forEach((a) => a.addEventListener("click", () => { Object.assign(state, { q: "", c: a.dataset.city, k: "", set: "", a: "", e: "", take: 72, lens: "cities" }); }));
+    host.querySelectorAll("[data-city]").forEach((a) => a.addEventListener("click", () => { Object.assign(state, { q: "", c: a.dataset.city, k: "", set: "", a: "", e: "", offset: 0, lens: "cities" }); }));
     document.getElementById("hRand").addEventListener("click", () => { location.hash = "#/art/" + g.works[rnd(g.works.length)].id; });
     const slides = [...host.querySelectorAll(".hslide")]; let k = 0;
-    if (slides.length > 1) setInterval(() => { if (!document.body.contains(host)) return; slides[k].classList.remove("on"); k = (k + 1) % slides.length; slides[k].classList.add("on"); document.getElementById("hh").style.setProperty("--ar", hero[k].w / hero[k].h); }, 6000);
+    if (slides.length > 1) {
+      const timer = setInterval(() => {
+        if (!host.isConnected) { clearInterval(timer); return; }
+        slides[k].classList.remove("on");
+        k = (k + 1) % slides.length;
+        slides[k].classList.add("on");
+        host.querySelector("#hh").style.setProperty("--ar", hero[k].w / hero[k].h);
+      }, 6000);
+    }
   };
 
   B.loadGallery = load;

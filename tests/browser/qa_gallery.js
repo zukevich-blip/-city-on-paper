@@ -22,6 +22,10 @@ const views = [
     const shot = async (n) => { if (shots && v.name !== "ipad-820") await page.screenshot({ path: `${shots}/${v.name}-${n}.png` }); };
     const imgOk = (sel) => page.waitForFunction((s) => { const i = document.querySelector(s); return i && i.complete && i.naturalWidth > 0; }, sel, { timeout: 15000 });
     const openF = async () => { if (!(await page.locator(".gfilters").evaluate((e) => e.open))) await page.locator(".gfilters > summary").click(); };
+    const update = async (action) => {
+      await action();
+      await page.locator(".gallery[aria-busy=true]").waitFor({state: "detached"});
+    };
     const noScroll = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 4);
     // 1. first visit
     await page.goto(base, { waitUntil: "networkidle" });
@@ -38,39 +42,39 @@ const views = [
     check(`${v.name}: gallery offers hundreds of works`, total >= 500, String(total)); await shot("02-gallery");
     // lenses: each real lens narrows the list and its first tile image opens
     for (const [lens, rx] of [["Интерьеры", /./], ["Панорамы", /./], ["Бенуа", /./]]) {
-      await page.locator(`.glens:has-text("${lens}")`).click();
+      await update(() => page.locator(`.glens:has-text("${lens}")`).click());
       await page.waitForSelector(".gt");
       const n = await page.locator(".gmasonry .gt").count();
       await page.locator(".gmasonry .gt img").first().evaluate((i) => i.scrollIntoView());
       await imgOk(".gmasonry .gt img");
       check(`${v.name}: lens «${lens}» shows works whose images open`, n > 0 && rx.test(String(n)), String(n));
     }
-    await page.locator(".glens:has-text(\"Всё\")").click();
+    await update(() => page.locator(".glens:has-text(\"Всё\")").click());
     await openF();
-    await page.locator('.gchip[data-k="c"][data-v="Рим"]').click();
+    await update(() => page.locator('.gchip[data-k="c"][data-v="Рим"]').click());
     await page.waitForSelector(".gt");
     const rome = Number(((await page.locator("[role=status]").first().innerText()).match(/^(\d+)/) || [])[1]);
     await shot("03-rome");
     check(`${v.name}: Rome has many views`, rome >= 100, String(rome));
     await openF();
-    await page.locator('.gchip[data-k="c"][data-v="Рим"]').click();
+    await update(() => page.locator('.gchip[data-k="c"][data-v="Рим"]').click());
     await openF();
-    await page.locator('.gchip[data-k="c"][data-v="Венеция"]').click();
+    await update(() => page.locator('.gchip[data-k="c"][data-v="Венеция"]').click());
     await page.waitForSelector(".gt");
     check(`${v.name}: Venice has its own views`, (await page.locator(".gmasonry .gt").count()) >= 30); await shot("04-venice");
     await openF();
-    await page.locator("#greset").click();
-    await page.locator("#gq").fill("Мерион"); await page.locator("#gq").dispatchEvent("change");
+    await update(() => page.locator("#greset").click());
+    await page.locator("#gq").fill("Мерион"); await update(() => page.locator("#gq").dispatchEvent("change"));
     await page.waitForFunction(() => document.querySelectorAll(".gmasonry .gt").length > 5 && document.querySelectorAll(".gmasonry .gt").length < 80);
     check(`${v.name}: search by master works`, (await page.locator(".gmasonry .gt").count()) >= 20);
     await openF();
-    await page.locator("#greset").click();
+    await update(() => page.locator("#greset").click());
     await openF();
-    await page.locator('.gchip[data-k="mode"]').click();
+    await update(() => page.locator('.gchip[data-k="mode"]').click());
     await page.waitForSelector(".folio .fpage");
     check(`${v.name}: in-folio spreads show pages with numbers`, (await page.locator(".folio .fnum").count()) >= 20); await shot("05-folio");
     await openF();
-    await page.locator('.gchip[data-k="mode"]').click();
+    await update(() => page.locator('.gchip[data-k="mode"]').click());
     // 3. twenty different works opened one after another through the dock
     await page.goto(base + "#/gallery", { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".gmasonry .gt");
@@ -87,7 +91,7 @@ const views = [
     // 4. a work page: facts, rails, cabinet, deep zoom, table
     await page.goto(base + "#/art/ex-nga-81711", { waitUntil: "domcontentloaded" }).catch(() => {});
     await page.goto(base + "#/gallery", { waitUntil: "domcontentloaded" });
-    await page.locator('.glens:has-text("Античность")').click();
+    await update(() => page.locator('.glens:has-text("Античность")').click());
     await page.waitForSelector(".gmasonry .gt");
     await page.locator(".gmasonry .gt").first().click();
     await imgOk("#zoomimg");
@@ -178,7 +182,7 @@ const views = [
     check(`${v.name}: random masterpiece and related-work jump open real images`, /#\/art\//.test(page.url()));
     // 9. panorama
     await page.goto(base + "#/gallery", { waitUntil: "domcontentloaded" });
-    await page.locator('.glens:has-text("Панорамы")').click();
+    await update(() => page.locator('.glens:has-text("Панорамы")').click());
     await page.waitForSelector(".gmasonry .gt");
     await page.locator(".gmasonry .gt").first().click();
     await imgOk("#zoomimg");

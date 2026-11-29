@@ -21,7 +21,7 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     check(`${name}: sheet image loads`, true);
     await page.waitForFunction(() => window.__osd && window.__osd.world.getItemCount() === 1, null, { timeout: 20000 });
     const zw0 = await page.evaluate(() => window.__osd.viewport.getZoom());
-    await page.locator("#lsvIn").click(); await page.waitForTimeout(900);
+    await page.locator("#lsvIn").click(); await page.waitForFunction((initial) => window.__osd.viewport.getZoom() > initial, zw0, { timeout: 8000 });
     const zw1 = await page.evaluate(() => window.__osd.viewport.getZoom());
     await page.locator("#lsvHome").click(); await page.waitForTimeout(900);
     check(`${name}: OpenSeadragon viewer draws on a canvas, zooms in and returns to the whole sheet`, (await page.locator("#lsvStage canvas").count()) >= 1 && zw1 > zw0 && Math.abs((await page.evaluate(() => window.__osd.viewport.getZoom())) - zw0) < 0.05 * zw0 + 0.01);

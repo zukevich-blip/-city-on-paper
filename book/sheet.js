@@ -3,7 +3,8 @@
 (function () {
   const B = (window.CoPBook = window.CoPBook || { routes: {} });
   const E = (s) => B.esc(s);
-  let M = null;
+  let M = null, disposeViewer = null;
+  B.sheetViewerUnmount = () => disposeViewer?.();
   const model = () => M || (M = fetch("sheet-model.json").then((r) => r.json()).then((d) => d.works).catch(() => ({})));
   const STEPS = [["list", "Лист"], ["stand", "Точка стояния"], ["then", "Тогда и сейчас"], ["around", "Вокруг"], ["inside", "Внутри"]];
   const BASIS = { sheet: "лист целиком", image: "изображение", plate: "оттиск с доски" };
@@ -18,7 +19,9 @@
     const wrap = document.getElementById("lsvStage"), img = document.getElementById("zoomimg"), note = document.getElementById("lsvNote"); if (!wrap) return;
     let v = null;
     try {
-      const OSD = await B.loadOsd(); wrap.classList.add("deep");
+      const OSD = await B.loadOsd();
+      if (!wrap.isConnected) return;
+      wrap.classList.add("deep");
       v = OSD({ element: wrap, showNavigationControl: false, showNavigator: window.innerWidth >= 900, navigatorPosition: "BOTTOM_RIGHT", navigatorSizeRatio: 0.16, drawer: "canvas", placeholderFillStyle: "#2b2722", visibilityRatio: 1, minZoomImageRatio: 0.9, maxZoomPixelRatio: 3,
         gestureSettingsTouch: { pinchToZoom: true, clickToZoom: false, dblClickToZoom: true }, gestureSettingsMouse: { scrollToZoom: true, clickToZoom: false, dblClickToZoom: true }, tileSources: { type: "image", url: sh.image } });
       v.addHandler("open-failed", () => { note.textContent = "Просмотр вблизи не открылся; лист показан целиком."; wrap.classList.remove("deep"); });
@@ -27,7 +30,14 @@
       document.getElementById("lsvIn").onclick = () => z(1.5); document.getElementById("lsvOut").onclick = () => z(1 / 1.5);
       document.getElementById("lsvHome").onclick = () => v.viewport.goHome(); document.getElementById("lsv100").onclick = () => { v.viewport.zoomTo(v.viewport.imageToViewportZoom(1)); v.viewport.applyConstraints(); };
       const full = document.getElementById("lsvFull"); full.onclick = () => { const st = document.getElementById("lsv"); if (document.fullscreenElement) document.exitFullscreen(); else if (st.requestFullscreen) st.requestFullscreen(); else st.classList.toggle("pseudo-full"); };
-      document.addEventListener("fullscreenchange", () => full.setAttribute("aria-pressed", String(Boolean(document.fullscreenElement))));
+      const fullscreenChanged = () => full.setAttribute("aria-pressed", String(Boolean(document.fullscreenElement)));
+      document.addEventListener("fullscreenchange", fullscreenChanged);
+      disposeViewer = () => {
+        disposeViewer = null;
+        document.removeEventListener("fullscreenchange", fullscreenChanged);
+        if (window.__osd === v) delete window.__osd;
+        v.destroy();
+      };
       wrap.addEventListener("keydown", (e) => { if (e.key === "0") v.viewport.goHome(); });
       window.__osd = v;
     } catch (e) { note.textContent = "Просмотр вблизи сейчас недоступен; лист показан целиком."; }
