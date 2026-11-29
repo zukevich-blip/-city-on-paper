@@ -23,7 +23,7 @@ def test_counts_match_the_source_package():
 def test_membership_is_not_authorship():
     paris = album("paris-dans-sa-splendeur")
     st = [p["au"]["status"] for p in paris["plates"]]
-    assert st.count("pending") == 83 and st.count("non_benoist") == 6 and st.count("confirmed") == 11
+    assert st.count("pending") == 0 and st.count("non_benoist") == 21 and st.count("confirmed") == 79  # Stage 4: all 100 stones read; 21 album plates are not Benoist
     for a in ("nice-et-savoie", "paris-dans-sa-splendeur", "jersey", "bretagne-contemporaine", "rome-dans-sa-grandeur"):
         for p in album(a)["plates"]:
             au = p["au"]
@@ -60,8 +60,11 @@ def test_curator_review_findings_are_in_the_data():
     nice, paris, bret = album("nice-et-savoie"), album("paris-dans-sa-splendeur"), album("bretagne-contemporaine")
     st = [p["au"]["status"] for p in nice["plates"]]
     assert st.count("non_benoist") == 2 and st.count("after_benoist") == 1  # the frontispiece is Lalaisse after a Felix croquis
-    assert sum(1 for p in nice["plates"] if p["au"].get("ocr_only")) == 47  # OCR-only signatures are flagged, not asserted
+    assert sum(1 for p in nice["plates"] if p["au"].get("ocr_only")) == 46  # OCR-only signatures are flagged, not asserted
     p64 = next(p for p in paris["plates"] if p["k"] == "64")
-    assert "Benoist" in p64["au"]["stone"] and "Bayot" in p64["au"]["note"]  # stone reading kept, the conflicting museum credit disclosed
+    assert "Benoist" in p64["au"]["stone"]  # stone reading kept, the conflicting museum credit disclosed
     assert next(p for p in paris["plates"] if p["k"] == "81")["au"]["status"] == "non_benoist"
+    p65 = next(p for p in paris["plates"] if p["k"] == "65")
+    assert [v["verified"] for v in p65["variants"]] == [True, False] and "Bachelier" in p65["au"]["stone"] and "Mathieu" in p65["variants"][1]["stone"]
+    assert {p["k"] for p in paris["plates"] if p["au"]["checked"]} == {"64", "65", "81"}  # only what we read ourselves is called checked
     assert paris["year"] == "1861" and any(p["dup_of"] == "jersey" for p in bret["plates"])

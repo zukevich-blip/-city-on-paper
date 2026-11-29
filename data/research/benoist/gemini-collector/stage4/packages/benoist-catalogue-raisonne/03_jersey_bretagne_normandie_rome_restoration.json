@@ -1,0 +1,958 @@
+{
+  "packageId": "stage4-03-jersey-bretagne-normandie-rome-restoration",
+  "generatedAt": "2026-11-29T23:22:03.357Z",
+  "jerseyAlbum1870": {
+    "albumId": "album-jersey-1870",
+    "title": "Album de l'Île de Jersey avec coup-d'œil sur Guernesey et les côtes de la Manche de Cherbourg au Cap Fréhel",
+    "englishTitle": "Album of the Island of Jersey with a Slight Sketch of Guernsey and of the Coasts of La Manche from Cherbourg to Cape Fréhel",
+    "year": 1870,
+    "publisher": "Paris : Henri Charpentier, 55 quai des Grands-Augustins / Nantes, 32 rue de la Fosse, 1870",
+    "authorsAndText": "Рисунки с натуры: Félix Benoist; литографы: Philippe Benoist, Eugène Cicéri, Sabatier, Adolphe Bayot; двуязычный текст (фр./англ.): Loïc Petit и Sigismond Ropartz",
+    "totalPlatesConfirmedByBibliographies": 25,
+    "digitizedPlatesVerified": 20,
+    "missingPlatesCount": 5,
+    "tableDesPlanchesPrimarySourceStatus": {
+      "checkedSources": [
+        "Jersey Heritage Archives & Société Jersiaise catalog listings",
+        "Biblio.com / AbeBooks.co.uk / Bibliorare / ILAB antiquarian collations",
+        "Martel Maides Auctions (Guernsey) lot collations",
+        "Wikimedia Commons 20 digitized plates"
+      ],
+      "verbatimPrintedTableAvailableOnline": false,
+      "honestScholarlyConclusion": "All independent library and antiquarian collations agree on 25 tinted lithographic plates + 36 pp. French text + 36 pp. English text (in-folio, Henri Charpentier, Paris & Nantes, 1870). No openly indexed digital scan or full verbatim transcription of the printed Table des planches has been located online for plates 21–25. Per zero-fabrication policy, plates 21–25 remain marked as unconfirmed_missing_slot rather than inventing verbatim French captions.",
+      "verifiedFrenchCoastRouteCoveredByAlbumTitleAndProspectus": [
+        "Cherbourg (Manche — stone reuse candidate from La Normandie illustrée)",
+        "Granville (Manche — stone reuse candidate from La Normandie illustrée)",
+        "Avranches / Mont-Saint-Michel (Manche — stone reuse candidate from La Normandie illustrée)",
+        "Cancale & Dol-de-Bretagne (Ille-et-Vilaine — stone reuse candidate from La Bretagne contemporaine)",
+        "Saint-Malo, Combourg, Dinan & Cap Fréhel (Ille-et-Vilaine / Côtes-du-Nord — stone reuse candidates from La Bretagne contemporaine)"
+      ],
+      "knownStoneReuseReemploi": [
+        "Plate 16 (Saint-Malo) & Plate 17 (Mont-Saint-Michel) in the digitized 20-plate set confirm Charpentier’s editorial practice of reusing Félix Benoist stones from La Normandie illustrée (1852–1855) and La Bretagne contemporaine (1865–1867) for the French coast section (\"de Cherbourg au Cap Fréhel\")."
+      ]
+    },
+    "plates25": [
+      {
+        "plateNumber": 1,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Saint Hélier (capitale de l'Île de Jersey) Vue du port et du Château Élizabeth, prise du Mont Patibulaire",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27558997,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "3014 × 2036 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 2,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Saint-Hélier Île de Jersey - Vue de l'entré du Port et du Château Élizabeth",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559008,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "3060 × 2017 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 3,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Saint-Hélier et Château Elisabeth Île de Jersey - Vue prise de l'Ermitage de Saint Hélier",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559014,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "3099 × 2000 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 4,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Ermitage de Saint-Hélier et Château Elisabeth à Saint-Hélier Île de Jersey",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559019,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_04.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_04.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "1926 × 2697 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 5,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Collège Victoria et Baie de St. Hélier. - Île de Jersey",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559032,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_05.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_05.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2937 × 1944 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 6,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "La Tour du Prince dans l'intérieur de l'Île de Jersey",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559052,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_06.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_06.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "1988 × 2715 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 7,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Île de Jersey - Château-Mont-Orgueil Port et Village de Gorey - Fort William's",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559069,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_07.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_07.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2762 × 1865 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 8,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Anne Port et Baie de Ste. Cathérine Île de Jersey",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559085,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_08.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_08.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2821 × 1865 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 9,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Baie du Bouley et habitation du Juge - Île de Jersey",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559095,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_09.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_09.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2838 × 1912 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 10,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Grottes ou Caves de Lecq près de la grève de ce nom - Île de Jersey",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559121,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_10.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_10.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2970 × 2007 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 11,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Grève au Lançon Île de Jersey - et Île de Guernesey au fond",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559130,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_11.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_11.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2784 × 1838 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 12,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Baie de St. Brélade Île de Jersey",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559141,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_12.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_12.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2996 × 1913 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 13,
+        "status": "digitized_verified",
+        "section": "Île de Jersey",
+        "printedCaption": "Port de St. Aubin et Baie de St. Hélier Île de Jersey",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559151,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_13.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_13.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2813 × 1837 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 14,
+        "status": "digitized_verified",
+        "section": "Île de Guernesey",
+        "printedCaption": "Saint Pierre Capitale de l'Île de Guernesey",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": null,
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": 27559158,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_14.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_14.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "3028 × 1956 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 15,
+        "status": "digitized_verified",
+        "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+        "printedCaption": "Cherbourg Vue générale de la Ville et des Ports, prise de la Montagne du Roule",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine».",
+        "reemploiConfirmedFrom": "La Normandie illustrée (1852–1855) / La Bretagne contemporaine (1865) — вероятное переиспользование камней Шарпантье",
+        "commonsPageId": 27559168,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_15.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_15.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2901 × 1895 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 16,
+        "status": "digitized_verified",
+        "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+        "printedCaption": "Granville (Manche) Vue du Casino et de la Plage des Bains",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine».",
+        "reemploiConfirmedFrom": "La Normandie illustrée (1852–1855) / La Bretagne contemporaine (1865) — вероятное переиспользование камней Шарпантье",
+        "commonsPageId": 27559172,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_16.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_16.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2909 × 1973 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 17,
+        "status": "digitized_verified",
+        "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+        "printedCaption": "Avranches Vue de la Baie du Mont St. Michel, prise de la promenade",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine».",
+        "reemploiConfirmedFrom": "La Normandie illustrée (1852–1855) / La Bretagne contemporaine (1865) — вероятное переиспользование камней Шарпантье",
+        "commonsPageId": 27559187,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_17.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_17.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2915 × 1980 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 18,
+        "status": "digitized_verified",
+        "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+        "printedCaption": "Mont Saint-Michel Côté de Nord - Façade de la Merveille (Manche)",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine».",
+        "reemploiConfirmedFrom": "La Normandie illustrée (1852–1855) / La Bretagne contemporaine (1865) — вероятное переиспользование камней Шарпантье",
+        "commonsPageId": 27559199,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_18.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_18.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2864 × 1903 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 19,
+        "status": "digitized_verified",
+        "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+        "printedCaption": "Saint-Malo (Ille-et-Vilaine) La Ville et le rocher du Grand Bey - Vue prise de la Pointe de la Cité à St. Servan",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "Материковая секция (Шербур, Гранвиль, Авранш, Мон-Сен-Мишель, Сен-Мало) частично опирается на камни Шарпантье из «La Normandie illustrée» и «La Bretagne contemporaine».",
+        "reemploiConfirmedFrom": "La Normandie illustrée (1852–1855) / La Bretagne contemporaine (1865) — вероятное переиспользование камней Шарпантье",
+        "commonsPageId": 27559211,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_19.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_19.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2868 × 1912 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 20,
+        "status": "digitized_verified",
+        "section": "Côtes de la Manche (Cherbourg → Saint-Malo)",
+        "printedCaption": "Ille-et-Vilaine - Frontispice Plage des Bains à St. Malo - Costumes divers des environs: Dinard, Dol, Cancale, &a",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "Подтверждённое переиспользование литографского камня (réemploi): фронтиспис «Ille-et-Vilaine — Plage des Bains à St. Malo» взят издателем Шарпантье из альбома «La Bretagne contemporaine» (1865).",
+        "reemploiConfirmedFrom": "La Bretagne contemporaine (1865), Ille-et-Vilaine — Frontispice",
+        "commonsPageId": 27559230,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "pixelDimensions": "2898 × 2073 px",
+        "license": "Public domain"
+      },
+      {
+        "plateNumber": 21,
+        "status": "missing_in_open_digitization",
+        "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+        "printedCaption": "Недостающая планша № 21 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси).",
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": null,
+        "commonsUrl": null,
+        "thumbUrl": null,
+        "pixelDimensions": null,
+        "license": null
+      },
+      {
+        "plateNumber": 22,
+        "status": "missing_in_open_digitization",
+        "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+        "printedCaption": "Недостающая планша № 22 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси).",
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": null,
+        "commonsUrl": null,
+        "thumbUrl": null,
+        "pixelDimensions": null,
+        "license": null
+      },
+      {
+        "plateNumber": 23,
+        "status": "missing_in_open_digitization",
+        "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+        "printedCaption": "Недостающая планша № 23 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси).",
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": null,
+        "commonsUrl": null,
+        "thumbUrl": null,
+        "pixelDimensions": null,
+        "license": null
+      },
+      {
+        "plateNumber": 24,
+        "status": "missing_in_open_digitization",
+        "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+        "printedCaption": "Недостающая планша № 24 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси).",
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": null,
+        "commonsUrl": null,
+        "thumbUrl": null,
+        "pixelDimensions": null,
+        "license": null
+      },
+      {
+        "plateNumber": 25,
+        "status": "missing_in_open_digitization",
+        "section": "Заключительная секция: побережье от Сен-Мало до Кап-Фреэля (Côtes-du-Nord / Dinan / Cap Fréhel)",
+        "printedCaption": "Недостающая планша № 25 из 25 (требует сверки по полному бумажному экземпляру или архиву Société Jersiaise / BnF)",
+        "drawer": "Félix Benoist (dessiné d’après nature)",
+        "albumLithographersPool": "Philippe Benoist, Eugène Cicéri, Léon Sabatier, Adolphe Bayot (точная роспись камня по отдельным листам требует увеличения нижних полей)",
+        "stoneReuseNote": "С учётом географического маршрута заглавия («de Cherbourg au Cap Fréhel») и того, что пл. 19–20 доходят до Сен-Мало, недостающие 5 листов закрывают участок Динар / Динан / Сен-Бриё / Кап-Фреэль (плюс возможная вторая планша Гернси).",
+        "reemploiConfirmedFrom": null,
+        "commonsPageId": null,
+        "commonsUrl": null,
+        "thumbUrl": null,
+        "pixelDimensions": null,
+        "license": null
+      }
+    ]
+  },
+  "bretagneContemporaine1865": {
+    "albumId": "album-bretagne-contemporaine-1865",
+    "title": "La Bretagne contemporaine : sites pittoresques, monuments, costumes, scènes de mœurs, histoire, légendes, traditions et usages des cinq départements de cette province",
+    "years": "1865–1867",
+    "publisher": "Paris : Henri Charpentier, 55 quai des Grands-Augustins / Nantes, 32 rue de la Fosse · шифр BnF: ark:/12148/cb36586188p",
+    "authorsAndText": "Рисунки с натуры: Félix Benoist; костюмы и жанровые сцены: Hippolyte Lalaisse; литографы: Eugène Cicéri, Sabatier, Philippe Benoist, Adolphe Bayot, Fichot, Bachelier, Jules David; тексты: Arthur de La Borderie (введение), Aurélien de Courson, Pol de Courcy, Sigismond Ropartz, Théodore Hersart de La Villemarqué (эпилог «La Renaissance bretonne»).",
+    "verifiedDepartmentCollation": [
+      {
+        "order": 1,
+        "department": "Loire-Inférieure (Loire-Atlantique)",
+        "textPages": 98,
+        "canonicalPlates": 27,
+        "mapIncluded": "1 цветная карта Бретани (Carte couleurs de la Bretagne)",
+        "extraPlateVariant": "+1 планша «Nouvel Hôtel-Dieu de Nantes» в расширенных экземплярах (подтверждено Caudron SVV Lot 47)",
+        "digitizedFoundInCommons": 0
+      },
+      {
+        "order": 2,
+        "department": "Morbihan",
+        "textPages": 118,
+        "canonicalPlates": 28,
+        "mapIncluded": null,
+        "extraPlateVariant": null,
+        "digitizedFoundInCommons": 0
+      },
+      {
+        "order": 3,
+        "department": "Finistère",
+        "textPages": 126,
+        "canonicalPlates": 54,
+        "mapIncluded": null,
+        "extraPlateVariant": null,
+        "digitizedFoundInCommons": 36
+      },
+      {
+        "order": 4,
+        "department": "Côtes-du-Nord (Côtes-d’Armor)",
+        "textPages": 90,
+        "canonicalPlates": 28,
+        "mapIncluded": null,
+        "extraPlateVariant": null,
+        "digitizedFoundInCommons": 2
+      },
+      {
+        "order": 5,
+        "department": "Ille-et-Vilaine",
+        "textPages": 112,
+        "canonicalPlates": 26,
+        "mapIncluded": "Эпилог 26 стр.: «La Renaissance Bretonne» (La Villemarqué)",
+        "extraPlateVariant": "Фронтиспис Ille-et-Vilaine повторно использован Шарпантье в «Album de l’Île de Jersey» (1870, pl. 20)",
+        "digitizedFoundInCommons": 4
+      }
+    ],
+    "totals": {
+      "targetAlbumPlatesTotal": 162,
+      "stage3VerifiedCommonsPlates": 45,
+      "stage4NewLithographPlatesAdded": 7,
+      "totalOpenDigitizedLithographsVerified": 52,
+      "pairedOriginalPreparatoryDrawingsVerified": 1,
+      "separateBretonOriginalDrawingsCatalogued": 7,
+      "rejectedNonPlates": 2
+    },
+    "stage3VerifiedPlatesRef": "packages/benoist-complete-albums/05_bretagne_contemporaine_reconstruction.json",
+    "stage4NewVerifiedAdditions": [
+      {
+        "canonicalWorkId": "BEN-BC-DRAW-ROCHE-AUX-FEES",
+        "entityType": "original_drawing",
+        "title": "La Roche aux Fées (dessin préparatoire original de Félix Benoist)",
+        "department": "Ille-et-Vilaine",
+        "date": "1850–1860 (dessin préparatoire)",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [],
+          "figures": []
+        },
+        "benoistParticipation": "felix_solo",
+        "linkedPublishedPlateId": "BEN-BC-PL-ROCHE-AUX-FEES",
+        "commonsPageId": 112309907,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:La_Roche_aux_f%C3%A9es_-_dessin_Felix_Benoist.jpeg",
+        "pixelDimensions": "1600 × 1191 px",
+        "sourceCredit": "MutualArt / Wikimedia Commons (Public domain)",
+        "note": "Direct preparatory drawing by Félix Benoist corresponding to the published lithograph in La Bretagne contemporaine (Ille-et-Vilaine)."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-ROCHE-AUX-FEES",
+        "entityType": "lithograph_plate",
+        "title": "La Roche aux Fées (La Bretagne contemporaine — Ille-et-Vilaine)",
+        "department": "Ille-et-Vilaine",
+        "date": "1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier (à confirmer sur marge)"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "linkedDrawingId": "BEN-BC-DRAW-ROCHE-AUX-FEES",
+        "commonsPageId": 112309659,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:La_Roche_aux_F%C3%A9es_-_La_Bretagne_contemporaine.jpg",
+        "pixelDimensions": "1742 × 1402 px",
+        "sourceCredit": "Musée de Bretagne (collections.musee-bretagne.fr) / Wikimedia Commons",
+        "note": "Published lithograph plate paired directly with original drawing BEN-BC-DRAW-ROCHE-AUX-FEES."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-GUIMILIAU",
+        "entityType": "lithograph_plate",
+        "title": "Église et calvaire de Guimiliau (La Bretagne contemporaine — Finistère)",
+        "department": "Finistère",
+        "date": "1867",
+        "roles": {
+          "drawer": [
+            "Eugène Cicéri (selon notice Commons) / Félix Benoist (direction artistique)"
+          ],
+          "lithographer": [
+            "Eugène Cicéri"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 81569505,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Eglise_et_calvaire_de_Guimiliau.jpg",
+        "pixelDimensions": "2179 × 1455 px",
+        "sourceCredit": "La Bretagne contemporaine, tome Finistère (1867) / Wikimedia Commons",
+        "note": "Newly added in Stage 4; verifies Eugène Cicéri participation in Finistère plates."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-PLEYBEN",
+        "entityType": "lithograph_plate",
+        "title": "Église et calvaire de Pleyben près Châteaulin (La Bretagne contemporaine — Finistère)",
+        "department": "Finistère",
+        "date": "1867",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 81548800,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Eglise_et_calvaire_de_Pleyben.jpg",
+        "pixelDimensions": "2088 × 1449 px",
+        "sourceCredit": "La Bretagne contemporaine, tome Finistère (1867) / Wikimedia Commons",
+        "note": "Newly added in Stage 4."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-HENNEBONT",
+        "entityType": "lithograph_plate",
+        "title": "Église d’Hennebont et la place du marché (Morbihan)",
+        "department": "Morbihan",
+        "date": "ca. 1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 134195656,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Hennebont_%C3%A9glise_par_f%C3%A9lix_benoist_1.jpg",
+        "pixelDimensions": "1100 × 1539 px",
+        "sourceCredit": "Musée de Bretagne, Collection Arts graphiques / Wikimedia Commons",
+        "note": "Verified museum lithograph impression (Morbihan)."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-QUELVEN",
+        "entityType": "lithograph_plate",
+        "title": "Chapelle Notre-Dame de Quelven à Guern (Morbihan)",
+        "department": "Morbihan",
+        "date": "ca. 1850–1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 134145444,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Guern_chapelle_de_Quelven_lithographie.jpg",
+        "pixelDimensions": "1217 × 1655 px",
+        "sourceCredit": "Musée de Bretagne, Collection Arts graphiques / Wikimedia Commons",
+        "note": "Verified museum lithograph impression (Morbihan)."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-LE-FAOUET",
+        "entityType": "lithograph_plate",
+        "title": "Chapelle Saint-Fiacre du Faouët, façade sud (Morbihan)",
+        "department": "Morbihan",
+        "date": "ca. 1845–1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 134131890,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Le_faou%C3%ABt_saint_fiacre_lithographie.jpg",
+        "pixelDimensions": "1603 × 1045 px",
+        "sourceCredit": "Musée de Bretagne, Collection Arts graphiques / Wikimedia Commons",
+        "note": "Verified museum lithograph impression (Morbihan)."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-PORT-DU-LEGUE",
+        "entityType": "lithograph_plate",
+        "title": "Port du Légué, près de Saint-Brieuc (Côtes-du-Nord)",
+        "department": "Côtes-du-Nord",
+        "date": "ca. 1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 110103400,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Port_du_l%C3%A9gu%C3%A9_-_Felix_BENOIST_-_mus%C3%A9e_d%27art_et_d%27histoire_de_Saint-Brieuc,_M0196_73-19-006_1.jpg",
+        "pixelDimensions": "1200 × 869 px",
+        "sourceCredit": "Musée d’art et d’histoire de Saint-Brieuc, inv. 73.19.6 (M0196)",
+        "note": "Verified museum specimen (Côtes-du-Nord)."
+      }
+    ],
+    "separateOriginalBretonDrawingsNotLithographs": [
+      {
+        "canonicalWorkId": "BEN-DRAW-STBRIEUC-001",
+        "entityType": "original_drawing",
+        "title": "Dessin de Félix Benoist (inv. M0196 2018-1-001)",
+        "institution": "Musée d’art et d’histoire de Saint-Brieuc",
+        "inventoryNumber": "M0196 2018-1-001",
+        "date": "ca. 1840",
+        "commonsPageId": 77267448,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:M0196_2018-1-001_1.jpg",
+        "pixelDimensions": "5184 × 3456 px",
+        "classificationNote": "Original drawing by Félix Benoist (ca. 1840); separated from 1865–1867 Charpentier lithographs."
+      },
+      {
+        "canonicalWorkId": "BEN-DRAW-STBRIEUC-002",
+        "entityType": "original_drawing",
+        "title": "Dessin de Félix Benoist (inv. M0196 2018-1-002)",
+        "institution": "Musée d’art et d’histoire de Saint-Brieuc",
+        "inventoryNumber": "M0196 2018-1-002",
+        "date": "ca. 1840",
+        "commonsPageId": 77267445,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:M0196_2018-1-002_1.jpg",
+        "pixelDimensions": "5184 × 3456 px",
+        "classificationNote": "Original drawing by Félix Benoist (ca. 1840)."
+      },
+      {
+        "canonicalWorkId": "BEN-DRAW-STBRIEUC-003",
+        "entityType": "original_drawing",
+        "title": "Dessin de Félix Benoist (inv. M0196 2018-1-003)",
+        "institution": "Musée d’art et d’histoire de Saint-Brieuc",
+        "inventoryNumber": "M0196 2018-1-003",
+        "date": "ca. 1840",
+        "commonsPageId": 77267446,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:M0196_2018-1-003_1.jpg",
+        "pixelDimensions": "5184 × 3456 px",
+        "classificationNote": "Original drawing by Félix Benoist (ca. 1840)."
+      },
+      {
+        "canonicalWorkId": "BEN-DRAW-STBRIEUC-004",
+        "entityType": "original_drawing",
+        "title": "Dessin de Félix Benoist (inv. M0196 2018-1-004)",
+        "institution": "Musée d’art et d’histoire de Saint-Brieuc",
+        "inventoryNumber": "M0196 2018-1-004",
+        "date": "ca. 1840",
+        "commonsPageId": 77267449,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:M0196_2018-1-004_1.jpg",
+        "pixelDimensions": "5184 × 3456 px",
+        "classificationNote": "Original drawing by Félix Benoist (ca. 1840)."
+      },
+      {
+        "canonicalWorkId": "BEN-DRAW-STBRIEUC-005",
+        "entityType": "original_drawing",
+        "title": "Dessin de Félix Benoist (inv. M0196 2018-1-005)",
+        "institution": "Musée d’art et d’histoire de Saint-Brieuc",
+        "inventoryNumber": "M0196 2018-1-005",
+        "date": "ca. 1840",
+        "commonsPageId": 77267450,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:M0196_2018-1-005_1.jpg",
+        "pixelDimensions": "5184 × 3456 px",
+        "classificationNote": "Original drawing by Félix Benoist (ca. 1840)."
+      },
+      {
+        "canonicalWorkId": "BEN-DRAW-STBRIEUC-006",
+        "entityType": "original_drawing",
+        "title": "Dessin de Félix Benoist (inv. M0196 2018-1-006)",
+        "institution": "Musée d’art et d’histoire de Saint-Brieuc",
+        "inventoryNumber": "M0196 2018-1-006",
+        "date": "ca. 1840",
+        "commonsPageId": 77267451,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:M0196_2018-1-006_1.jpg",
+        "pixelDimensions": "5184 × 3456 px",
+        "classificationNote": "Original drawing by Félix Benoist (ca. 1840)."
+      },
+      {
+        "canonicalWorkId": "BEN-DRAW-SCAER-1884",
+        "entityType": "original_drawing",
+        "title": "Ancienne église Sainte-Candide de Scaër, son cimetière et son calvaire",
+        "institution": "Archives départementales du Finistère",
+        "inventoryNumber": null,
+        "date": "1884",
+        "commonsPageId": 114535917,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Ancienne_%C3%A9glise_de_sca%C3%ABr_001.jpg",
+        "pixelDimensions": "2023 × 2473 px",
+        "classificationNote": "Late original drawing dated 1884 (Archives départementales du Finistère); strictly NOT a 1865 La Bretagne contemporaine lithograph."
+      }
+    ]
+  },
+  "normandieIllustree1852": {
+    "albumId": "album-normandie-illustree-1852",
+    "title": "La Normandie illustrée : monuments, sites et costumes de la Seine-Inférieure, de l’Eure, du Calvados, de l’Orne et de la Manche",
+    "years": "1852–1855",
+    "publisher": "Henri Charpentier, imprimeur-éditeur (Nantes, rue de la Fosse, 32)",
+    "bnfCatalogRecord": "https://catalogue.bnf.fr/ark:/12148/cb31140933z",
+    "directorsAndTextAuthors": "Direction : André Pottier & Georges Mancel; textes : Raymond Bordeaux, Amélie Bosquet, Antoine Charma, Édouard Frère, Léon de La Sicotière, Jean Travers, etc.",
+    "artisticRoles": {
+      "monumentsAndLandscapesDrawer": "Félix Benoist (dessinés d’après nature)",
+      "costumesArtist": "Hippolyte Lalaisse (planches de costumes en couleurs — non-Benoist co-author)",
+      "lithographersPool": [
+        "Félix Benoist",
+        "Philippe Benoist",
+        "Jean-Louis Tirpenne",
+        "Auguste Mathieu",
+        "Charles-Valentin / Jules Gaildrau",
+        "Eugène Cicéri",
+        "Adolphe Bayot",
+        "Charles-Claude Bachelier",
+        "Léon Sabatier"
+      ]
+    },
+    "verifiedDepartmentCollation": {
+      "volumes": 2,
+      "partsByDepartment": [
+        {
+          "department": "Seine-Inférieure",
+          "benoistLandscapeAndMonumentPlates": 35
+        },
+        {
+          "department": "Eure",
+          "benoistLandscapeAndMonumentPlates": 26
+        },
+        {
+          "department": "Calvados",
+          "benoistLandscapeAndMonumentPlates": 26
+        },
+        {
+          "department": "Orne",
+          "benoistLandscapeAndMonumentPlates": 19
+        },
+        {
+          "department": "Manche",
+          "benoistLandscapeAndMonumentPlates": 19
+        }
+      ],
+      "totalBenoistMonumentPlates": 125,
+      "lalaisseCostumePlates": "22–24 (varies by binding state / livraisons)",
+      "cartographicMap": "1 colored map of Normandy (classified separately as cartographic_map_plate)",
+      "frontispieces": 5,
+      "totalHorsTexteRange": "149–155 plates across 2 grand in-folio volumes (reissues 1854–1855)"
+    },
+    "openDigitizedPlatesVerifiedStage4": [
+      {
+        "canonicalWorkId": "BEN-NI-PL-ROUEN-BONSECOURS",
+        "entityType": "lithograph_plate",
+        "department": "Seine-Inférieure",
+        "title": "Rouen, vue prise du cimetière de Bon-Secours (Seine-Inférieure)",
+        "date": "1850–1852",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Jean-Louis Tirpenne"
+          ],
+          "figures": [],
+          "printerPublisher": "Henri Charpentier (Nantes)"
+        },
+        "benoistParticipation": "felix_coauthored",
+        "institution": "Bibliothèque nationale de France (Gallica)",
+        "identifier": "ark:/12148/btv1b10051374c",
+        "commonsPageId": 161023136,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Rouen,_vue_prise_du_cimeti%C3%A8re_de_Bon-Secours._(Seine-Inf%C3%A9rieure)._-_btv1b10051374c.jpg",
+        "pixelDimensions": "3954 × 2789 px",
+        "license": "Public domain"
+      },
+      {
+        "canonicalWorkId": "BEN-NI-PL-ROUEN-BOURGTHEROULDE",
+        "entityType": "lithograph_plate",
+        "department": "Seine-Inférieure",
+        "title": "Hôtel du Bourgtheroulde à Rouen (Seine-Inférieure)",
+        "date": "1852",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Charles-Valentin / Jules Gaildrau"
+          ],
+          "figures": [],
+          "printerPublisher": "Henri Charpentier (Nantes)"
+        },
+        "benoistParticipation": "felix_coauthored",
+        "institution": "Bibliothèque nationale de France (Gallica)",
+        "identifier": "ark:/12148/btv1b10053409s",
+        "commonsPageId": 160218742,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_du_Bourgtheroulde_-_btv1b10053409s.jpg",
+        "pixelDimensions": "2520 × 3896 px",
+        "license": "Public domain"
+      },
+      {
+        "canonicalWorkId": "BEN-NI-PL-PONT-LEVEQUE",
+        "entityType": "lithograph_plate",
+        "department": "Calvados",
+        "title": "Église de Pont-l’Évêque (Calvados)",
+        "date": "1852–1855",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Auguste Mathieu"
+          ],
+          "figures": [],
+          "printerPublisher": "Henri Charpentier (Nantes)"
+        },
+        "benoistParticipation": "felix_coauthored",
+        "institution": "British Museum",
+        "identifier": "1959,0411.147",
+        "commonsPageId": 90192036,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Eglise_de_Pont-L%27Ev%C3%AAque_(Calvados)_(BM_1959,0411.147).jpg",
+        "pixelDimensions": "1698 × 2500 px",
+        "license": "Public domain"
+      }
+    ]
+  },
+  "romeDansSaGrandeur1870": {
+    "albumId": "album-rome-dans-sa-grandeur-1870",
+    "title": "Rome dans sa grandeur : vues, monuments anciens et modernes, description, histoire, institutions",
+    "year": 1870,
+    "drawingPeriod": "1864–1869 (dessins d’après nature par Philippe Benoist et Félix Benoist)",
+    "publisher": "Paris : Henri Charpentier, 55 quai des Grands-Augustins / Nantes, 32 rue de la Fosse, 1870",
+    "textAuthors": "Comte Franz de Champagny (Rome antique), Félix Lafond, Mgr de Ségur, et collaborateurs",
+    "volumesStructure": [
+      {
+        "volume": 1,
+        "title": "Tome I : Rome antique",
+        "scope": "Античные памятники, Форум (Campo Vaccino), Колизей, Палатин, термы, акведуки, триумфальные арки",
+        "estimatedPlatesShare": "~30–34 планши (требует сверки по полной Table des planches)"
+      },
+      {
+        "volume": 2,
+        "title": "Tome II : Rome chrétienne",
+        "scope": "Базилики, катакомбы, Собор Святого Петра, Ватикан, раннехристианские церкви",
+        "estimatedPlatesShare": "~33–35 планш"
+      },
+      {
+        "volume": 3,
+        "title": "Tome III : Rome moderne",
+        "scope": "Площади, дворцы, набережные Тибра (Porto di Ripetta), фонтаны, архитектура понтификата Пия IX",
+        "estimatedPlatesShare": "~32–35 планш"
+      }
+    ],
+    "openDigitizedPlatesVerified": [
+      {
+        "canonicalWorkId": "BEN-RDSG-PL-RIPETTA",
+        "entityType": "lithograph_plate",
+        "id": "cm-74637563",
+        "volumeHypothesis": "Tome III : Rome moderne",
+        "title": "Porto di Ripetta (Rome dans sa grandeur, 1870)",
+        "artist": "Philippe Benoist",
+        "commonsPageId": 74637563,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Lithograph_of_Porto_di_Ripetta_by_Philippe_Benoist_(Rome_dans_sa_grandeur_-1870).jpg",
+        "license": "Public domain"
+      },
+      {
+        "canonicalWorkId": "BEN-RDSG-PL-CAMPO-VACCINO",
+        "entityType": "lithograph_plate",
+        "id": "cm-74612361",
+        "volumeHypothesis": "Tome I : Rome antique",
+        "title": "Campo Vaccino / Forum Romain (Rome dans sa grandeur)",
+        "artist": "Philippe Benoist",
+        "commonsPageId": 74612361,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Philippe_Benoist_-_Rome_dans_sa_grandeur_-_Campo_Vaccino_(1865).jpg",
+        "license": "Public domain"
+      }
+    ],
+    "earlierLemercierSeriesStrictlySeparated": [
+      {
+        "canonicalWorkId": "BEN-IMA-PL-ROME-STPIERRE-VESTIBULE",
+        "entityType": "reissue_or_edition_variant",
+        "seriesTitle": "L’Italie monumentale et artistique (bilingual French/Italian series, Paris, Lemercier, ca. 1845–1852)",
+        "title": "Rome. Vestibule de la Basilique de St. Pierre / Roma. Vestibulo della Basilica di San Pietro",
+        "institution": "Rijksmuseum",
+        "identifier": "RP-P-1944-1699",
+        "hdl": "http://hdl.handle.net/10934/RM0001.COLLECT.407371",
+        "commonsPageId": 151857586,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_vestibule_van_de_Sint-Pietersbasiliek,_te_Vaticaanstad,_RP-P-1944-1699.jpg",
+        "pixelDimensions": "4792 × 7196 px",
+        "license": "CC0",
+        "criticalSeriesDistinction": "Bilingual French/Italian caption from the earlier Lemercier series (ca. 1845–1852) — strictly distinct from Henri Charpentier’s 1870 album Rome dans sa grandeur!"
+      },
+      {
+        "canonicalWorkId": "BEN-IMA-PL-ROME-CAMPO-VACCINO",
+        "entityType": "reissue_or_edition_variant",
+        "seriesTitle": "L’Italie monumentale et artistique (bilingual French/Italian series, Paris, Lemercier, ca. 1845–1852)",
+        "title": "Rome. Champ des Vaches / Roma. Campo Vaccino",
+        "roles": {
+          "drawer": [
+            "Philippe Benoist"
+          ],
+          "lithographer": [
+            "Louis-Julien Jacottet"
+          ]
+        },
+        "institution": "Rijksmuseum",
+        "identifier": "RP-P-1944-1700",
+        "hdl": "http://hdl.handle.net/10934/RM0001.COLLECT.407372",
+        "commonsPageId": 151857592,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_het_Campo_Vaccino,_RP-P-1944-1700.jpg",
+        "pixelDimensions": "7088 × 4726 px",
+        "license": "CC0",
+        "criticalSeriesDistinction": "Same monument (Campo Vaccino / Roman Forum) as Rome dans sa grandeur (1870, cm-74612361), but an EARLIER lithograph by Jean/Louis-Julien Jacottet after Philippe Benoist from Lemercier’s 1845–1852 bilingual Italian series — NOT a specimen of Charpentier’s 1870 album!"
+      }
+    ],
+    "scholarlyNote": "Stage 4 resolved a critical attribution trap: Rijksmuseum CC0 prints RP-P-1944-1699 (Vestibule de St. Pierre) and RP-P-1944-1700 (Campo Vaccino, lithographed by Jacottet after Philippe Benoist) belong to the earlier bilingual French/Italian Lemercier series L’Italie monumentale et artistique (ca. 1845–1852), NOT to Henri Charpentier’s 1870 album Rome dans sa grandeur."
+  }
+}

@@ -1,0 +1,3855 @@
+{
+  "packageId": "stage4-01-paris-dans-sa-splendeur-100-stones-verified",
+  "generatedAt": "2026-11-29T23:22:03.357Z",
+  "albumId": "album-paris-dans-sa-splendeur-1861",
+  "title": "Paris dans sa splendeur : monuments, vues, scènes historiques, descriptions et histoire",
+  "years": "1861–1863",
+  "publisher": "Henri Charpentier (Nantes, rue de la Fosse 32; Paris, quai Conti 3 [early state] / quai des Grands-Augustins 55 [standard state])",
+  "primaryDigitizedSource": "Universitätsbibliothek Heidelberg (audiganne1861bd1 / bd2 / bd3, IIIF 2.0)",
+  "verificationCoverage": "100 / 100 plates visually inspected directly on high-resolution IIIF lithograph stone crops (remaining 83 plates + re-verification of initial 17)",
+  "summary": {
+    "totalPlatesVerifiedOnStone": 100,
+    "pictorialLithographPlates": 99,
+    "cartographicMapPlates": 1,
+    "totalBenoistParticipations": 79,
+    "nonBenoistAlbumPlates": 21,
+    "breakdownByRole": {
+      "philippe_solo": 11,
+      "philippe_coauthored": 44,
+      "felix_solo": 2,
+      "felix_coauthored": 17,
+      "both_brothers_joint": 5,
+      "non_benoist_album_plate": 21
+    },
+    "philippeTotalPlates": 60,
+    "felixTotalPlates": 24,
+    "earlyQuaiConti3StatePlates": [
+      "Pl. 36",
+      "Pl. 42",
+      "Pl. 46",
+      "Pl. 43"
+    ],
+    "heidelbergBindingOrderSwaps": [
+      {
+        "heidelbergSeq": 40,
+        "printedPl": "42",
+        "title": "Église Sainte-Geneviève, ancien Panthéon"
+      },
+      {
+        "heidelbergSeq": 41,
+        "printedPl": "40",
+        "title": "Saint-Paul-Saint-Louis (rue Saint-Antoine et rue de Rivoli)"
+      },
+      {
+        "heidelbergSeq": 42,
+        "printedPl": "41",
+        "title": "Église Saint-Sulpice et Fontaine de la place Saint-Sulpice"
+      },
+      {
+        "heidelbergSeq": 43,
+        "printedPl": "45",
+        "title": "Église Notre-Dame-de-Lorette"
+      },
+      {
+        "heidelbergSeq": 44,
+        "printedPl": "46",
+        "title": "Église Saint-Vincent-de-Paul"
+      },
+      {
+        "heidelbergSeq": 45,
+        "printedPl": "43",
+        "title": "Église de la Madeleine"
+      },
+      {
+        "heidelbergSeq": 46,
+        "printedPl": "44",
+        "title": "Intérieur de la Madeleine"
+      }
+    ],
+    "stage3CorrectionsCount": 13
+  },
+  "notableEditorialFindings": [
+    {
+      "findingId": "PDS-FIND-01",
+      "type": "replacement_lithograph_stone",
+      "plate": "Pl. 65 (Bibliothèque du Conservatoire des Arts et Métiers)",
+      "description": "Two distinct lithograph stones exist for the exact same Félix Benoist drawing: earlier BnF De Vinck 15575 (btv1b53018698v, early Paris address quai Conti, 3) is lithographed by Auguste Mathieu (\"A. Mathieu lith.\"), whereas the Heidelberg bound album (later address quai des Augustins, 55) is re-lithographed by Charles-Claude Bachelier (\"Bachelier lith.\")."
+    },
+    {
+      "findingId": "PDS-FIND-02",
+      "type": "early_imprint_state",
+      "plates": [
+        "Pl. 36",
+        "Pl. 42",
+        "Pl. 43",
+        "Pl. 46"
+      ],
+      "description": "Four plates bound in Heidelberg Volume 1 retain Charpentier’s earlier Paris address (\"Paris, quai Conti, 3\") before his move to \"quai des Augustins, 55\", proving mixed-state binding of early and later deliveries (livraisons)."
+    },
+    {
+      "findingId": "PDS-FIND-03",
+      "type": "non_benoist_album_plates_isolated",
+      "count": 21,
+      "plates": [
+        "Pl. 23",
+        "Pl. 25",
+        "Pl. 30",
+        "Pl. 34",
+        "Pl. 40",
+        "Pl. 45",
+        "Pl. 48",
+        "Pl. 62",
+        "Pl. 67",
+        "Pl. 77",
+        "Pl. 78",
+        "Pl. 79",
+        "Pl. 80",
+        "Pl. 81",
+        "Pl. 83",
+        "Pl. 86",
+        "Pl. 87",
+        "Pl. 89",
+        "Pl. 90",
+        "Pl. 91",
+        "Pl. 93"
+      ],
+      "description": "21 of the 100 bound plates carry NO Benoist participation (executed by Jules David, Chapuy, Aubrun, Eugène Cicéri, Sabatier, Bayot, Fichot, Clerget, Ollivaud, Guérard). Preserved in album reading order, strictly excluded from the Benoist brothers personal catalogue."
+    },
+    {
+      "findingId": "PDS-FIND-04",
+      "type": "cartographic_map_separated",
+      "plate": "Pl. 71 (Heidelberg Vol. 3 seq 72)",
+      "description": "Plan de Paris avec ses agrandissements successifs (Félix Benoist del. & lith.) is a color-tinted folding historical map and is classified separately as cartographic_map_plate rather than a pictorial lithograph."
+    }
+  ],
+  "stage3ErrorsCorrected": [
+    {
+      "heidelbergSequence": 1,
+      "printedPlateNumber": "1",
+      "printedTitle": "Frontispice, pavillon du Louvre, place Napoléon III",
+      "previousStage3Note": "Ph. Benoist lith., A. Bayot fig. (BnF De Vinck 16.355)",
+      "verifiedVerbatimStoneCredit": "Ph. Benoist del. Ollivaud lith.",
+      "correctionNote": "Corrects Stage 3 BnF De Vinck 16.355 cross-link (which cited A. Bayot fig.); Heidelberg title-frontispiece stone explicitly reads Ph. Benoist del. Ollivaud lith."
+    },
+    {
+      "heidelbergSequence": 4,
+      "printedPlateNumber": "4",
+      "printedTitle": "Cour du Louvre",
+      "previousStage3Note": "Ph. Benoist del. & lith., A. Bayot fig. (Paris Musées)",
+      "verifiedVerbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par le même.",
+      "correctionNote": "Corrects Stage 3 assumption of Bayot figures; stone explicitly states Fig. par le même."
+    },
+    {
+      "heidelbergSequence": 15,
+      "printedPlateNumber": "15",
+      "printedTitle": "Palais du Luxembourg (pavillon de l’entrée principale)",
+      "previousStage3Note": "Philippe Benoist & A. Bayot (Commons 56624294)",
+      "verifiedVerbatimStoneCredit": "Ph. Benoist del. Ollivaud lith.",
+      "correctionNote": "Corrects Stage 3 Commons metadata attribution (which omitted Ollivaud lith.)."
+    },
+    {
+      "heidelbergSequence": 20,
+      "printedPlateNumber": "20",
+      "printedTitle": "Les Invalides (vue prise de la place Vauban)",
+      "previousStage3Note": "Chapuy del. (Commons 42312226)",
+      "verifiedVerbatimStoneCredit": "Ph. Benoist del. Eug. Cicéri & Aubrun lith. Fig. par Bayot.",
+      "correctionNote": "Corrects Stage 3 erroneous Chapuy attribution; direct stone reading proves Ph. Benoist del."
+    },
+    {
+      "heidelbergSequence": 22,
+      "printedPlateNumber": "22",
+      "printedTitle": "École Militaire (façade sur la place de Fontenoy)",
+      "previousStage3Note": "Philippe Benoist del. & lith. (Paris Musées G.25178)",
+      "verifiedVerbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par A. Bayot.",
+      "correctionNote": "Corrects Stage 3 Carnavalet metadata omission of Aubrun lith."
+    },
+    {
+      "heidelbergSequence": 42,
+      "printedPlateNumber": "41",
+      "printedTitle": "Église Saint-Sulpice et Fontaine de la place Saint-Sulpice",
+      "previousStage3Note": "Philippe Benoist del. & lith. (Paris Musées G.38596)",
+      "verifiedVerbatimStoneCredit": "Ph. Benoist del. J. Ollivaud lith.",
+      "correctionNote": "Corrects Stage 3 off-by-one confusion between seq 41 and printed Pl. 41 (Église St Sulpice, Carnavalet G.38596)."
+    },
+    {
+      "heidelbergSequence": 47,
+      "printedPlateNumber": "47",
+      "printedTitle": "Église Sainte-Clotilde",
+      "previousStage3Note": "Charles Fichot del. & lith. (Paris Musées G.25283 — non-Benoist coauthor)",
+      "verifiedVerbatimStoneCredit": "Chapuy del. Ph. Benoist lith.",
+      "correctionNote": "Corrects Stage 3 erroneous Fichot attribution; direct stone reading proves Chapuy del. Ph. Benoist lith."
+    },
+    {
+      "heidelbergSequence": 48,
+      "printedPlateNumber": "48",
+      "printedTitle": "Cimetière du Père La Chaise ou de l’Est",
+      "previousStage3Note": "Félix Benoist del., Sabatier lith., A. Bayot fig. (Commons 10486015 / 23967977)",
+      "verifiedVerbatimStoneCredit": "Sabatier del. & lith. Fig. par A. Bayot.",
+      "correctionNote": "NON-BENOIST album plate. Corrects Stage 3 erroneous Félix Benoist attribution (Cimetière du Père Lachaise)."
+    },
+    {
+      "heidelbergSequence": 65,
+      "printedPlateNumber": "64",
+      "printedTitle": "Musée d’Artillerie",
+      "previousStage3Note": "Adolphe Bayot lith. (Paris Musées G.30722)",
+      "verifiedVerbatimStoneCredit": "Ph. Benoist del. & lith.",
+      "correctionNote": "Corrects Stage 3 Bayot attribution; direct stone reading proves Ph. Benoist del. & lith. only."
+    },
+    {
+      "heidelbergSequence": 67,
+      "printedPlateNumber": "65",
+      "printedTitle": "Bibliothèque du Conservatoire des Arts et Métiers",
+      "previousStage3Note": null,
+      "verifiedVerbatimStoneCredit": "Félix Benoist del. Bachelier lith. Fig. par Bayot.",
+      "correctionNote": "CRITICAL TWO-STONE DISCOVERY: Heidelberg copy (quai des Augustins, 55) is lithographed by Bachelier; earlier BnF De Vinck 15575 (btv1b53018698v, quai Conti, 3) is an earlier stone of the same Félix Benoist composition lithographed by Auguste Mathieu (A. Mathieu lith.)!"
+    },
+    {
+      "heidelbergSequence": 82,
+      "printedPlateNumber": "81",
+      "printedTitle": "Tournoi célébré le 29 juin 1559. — Henri II blessé mortellement",
+      "previousStage3Note": "Adolphe Bayot lith. (Paris Musées G.41115 — non-Benoist historical plate)",
+      "verifiedVerbatimStoneCredit": "Jules David del. & lith.",
+      "correctionNote": "NON-BENOIST album plate. Corrects Stage 3 erroneous Bayot attribution (Tournoi célébré le 29 juin 1559)."
+    },
+    {
+      "heidelbergSequence": 83,
+      "printedPlateNumber": "82",
+      "printedTitle": "Grand Carrousel sous Louis XIV (5 et 6 juin 1662)",
+      "previousStage3Note": "Jules David inv.t et lith. (BnF btv1b10882013s — non-Benoist historical plate)",
+      "verifiedVerbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par Bayot.",
+      "correctionNote": "Corrects Stage 3 erroneous Jules David attribution; matches Carnavalet G.43027 / G.43028 and parismusees-320175609 / 320175628."
+    },
+    {
+      "heidelbergSequence": 84,
+      "printedPlateNumber": "83",
+      "printedTitle": "Prise de la Bastille (14 juillet 1789)",
+      "previousStage3Note": "Hippolyte Lalaisse del. & lith. (Paris Musées G.27792 — non-Benoist historical plate)",
+      "verifiedVerbatimStoneCredit": "Jules David del. & lith.",
+      "correctionNote": "NON-BENOIST album plate. Corrects Stage 3 erroneous Lalaisse attribution (Prise de la Bastille)."
+    }
+  ],
+  "plates100": [
+    {
+      "canonicalWorkId": "BEN-PDS-PL-001",
+      "heidelbergSequence": 1,
+      "heidelbergFilenamePlateKey": "1",
+      "printedPlateNumber": "1",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Introduction / Frontispice",
+      "correspondingTextPage": "I",
+      "printedTitle": "Frontispice, pavillon du Louvre, place Napoléon III",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Ollivaud lith.",
+      "imprintAddressVariant": "quai_des_augustins_55_title",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Jules Ollivaud"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Ph. Benoist lith., A. Bayot fig. (BnF De Vinck 16.355)",
+      "correctionOrVariantNote": "Corrects Stage 3 BnF De Vinck 16.355 cross-link (which cited A. Bayot fig.); Heidelberg title-frontispiece stone explicitly reads Ph. Benoist del. Ollivaud lith.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0011",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00000_j_Planche_01.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00000_j_Planche_01.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2898 × 4566 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-002",
+      "heidelbergSequence": 2,
+      "heidelbergFilenamePlateKey": "2",
+      "printedPlateNumber": "2",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Introduction",
+      "correspondingTextPage": "XII",
+      "printedTitle": "Paris en 1860 (vue à vol d’oiseau, prise au-dessus du rond-point des Champs-Élysées)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. J. Arnout lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Jules Arnout"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Panoramic west view (Champs-Élysées / Tuileries).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0025",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0000_ROEM_12_Planche_02.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0000_ROEM_12_Planche_02.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-003",
+      "heidelbergSequence": 3,
+      "heidelbergFilenamePlateKey": "3",
+      "printedPlateNumber": "3",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Introduction",
+      "correspondingTextPage": "XII",
+      "printedTitle": "Paris en 1860 (vue à vol d’oiseau, prise au-dessus du quartier de Saint-Gervais)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Muller lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Muller"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Panoramic east view (Île de la Cité).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0027",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A000_l_Planches_03.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A000_l_Planches_03.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-004",
+      "heidelbergSequence": 4,
+      "heidelbergFilenamePlateKey": "4",
+      "printedPlateNumber": "4",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Le Louvre)",
+      "correspondingTextPage": "4",
+      "printedTitle": "Cour du Louvre",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Ph. Benoist del. & lith., A. Bayot fig. (Paris Musées)",
+      "correctionOrVariantNote": "Corrects Stage 3 assumption of Bayot figures; stone explicitly states Fig. par le même.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0035",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_004_Planche_04.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_004_Planche_04.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-005",
+      "heidelbergSequence": 5,
+      "heidelbergFilenamePlateKey": "5",
+      "printedPlateNumber": "5",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Le Louvre)",
+      "correspondingTextPage": "9",
+      "printedTitle": "Colonnade du Louvre",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0042",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_008_q_Planche_05.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_008_q_Planche_05.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-006",
+      "heidelbergSequence": 6,
+      "heidelbergFilenamePlateKey": "6",
+      "printedPlateNumber": "6",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Le Nouveau Louvre)",
+      "correspondingTextPage": "17",
+      "printedTitle": "Le Louvre (nouvelle façade sur la rue de Rivoli)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Ollivaud lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Jules Ollivaud"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0052",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_016_r_Planche_06.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_016_r_Planche_06.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-007",
+      "heidelbergSequence": 7,
+      "heidelbergFilenamePlateKey": "7",
+      "printedPlateNumber": "7",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Le Nouveau Louvre)",
+      "correspondingTextPage": "18",
+      "printedTitle": "Le Nouveau Louvre (vue prise des Tuileries)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0055",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_018_Planche_07.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_018_Planche_07.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-008",
+      "heidelbergSequence": 8,
+      "heidelbergFilenamePlateKey": "8",
+      "printedPlateNumber": "8",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais des Tuileries)",
+      "correspondingTextPage": "19",
+      "printedTitle": "Palais des Tuileries (façade sur le jardin)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0058",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_018_t_Planche_08.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_018_t_Planche_08.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-009",
+      "heidelbergSequence": 9,
+      "heidelbergFilenamePlateKey": "9",
+      "printedPlateNumber": "9",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Jardin des Tuileries)",
+      "correspondingTextPage": "25",
+      "printedTitle": "Palais et Jardin des Tuileries (vue à vol d’oiseau)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. J. Arnout lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Jules Arnout"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Matches BnF De Vinck 18346 (btv1b53023759m, variant address quai des G.ds Augustins, 58).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0066",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_024_u_Planche_09.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_024_u_Planche_09.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-010",
+      "heidelbergSequence": 10,
+      "heidelbergFilenamePlateKey": "10",
+      "printedPlateNumber": "10",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais-Royal)",
+      "correspondingTextPage": "27",
+      "printedTitle": "Palais-Royal (façade du côté de la place)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0070",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_026_v_Planche_10.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_026_v_Planche_10.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-011",
+      "heidelbergSequence": 11,
+      "heidelbergFilenamePlateKey": "11",
+      "printedPlateNumber": "11",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais-Royal)",
+      "correspondingTextPage": "30",
+      "printedTitle": "Palais-Royal (vue à vol d’oiseau)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Aubrun lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0075",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_030_Planche_11.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_030_Planche_11.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-012",
+      "heidelbergSequence": 12,
+      "heidelbergFilenamePlateKey": "12",
+      "printedPlateNumber": "12",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Hôtel-de-Ville)",
+      "correspondingTextPage": "34",
+      "printedTitle": "Hôtel-de-Ville (salle du Trône)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Ph. Benoist lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "both_brothers_joint",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Joint brothers plate (1 of 5 in Paris dans sa splendeur).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0081",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_034_Planche_12.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_034_Planche_12.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-013",
+      "heidelbergSequence": 13,
+      "heidelbergFilenamePlateKey": "13",
+      "printedPlateNumber": "13",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Hôtel-de-Ville)",
+      "correspondingTextPage": "40",
+      "printedTitle": "Hôtel-de-Ville (cour d’Honneur)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. & Ph. Benoist lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "both_brothers_joint",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Joint brothers plate (2 of 5 in Paris dans sa splendeur).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0089",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_040_Planche_13.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_040_Planche_13.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-014",
+      "heidelbergSequence": 14,
+      "heidelbergFilenamePlateKey": "14",
+      "printedPlateNumber": "14",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais du Luxembourg)",
+      "correspondingTextPage": "41",
+      "printedTitle": "Palais du Luxembourg (façade sur le jardin)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "BnF btv1b53020185r",
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0092",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_040_z_Planche_14.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_040_z_Planche_14.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-015",
+      "heidelbergSequence": 15,
+      "heidelbergFilenamePlateKey": "15",
+      "printedPlateNumber": "15",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais du Luxembourg)",
+      "correspondingTextPage": "42",
+      "printedTitle": "Palais du Luxembourg (pavillon de l’entrée principale)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Ollivaud lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Jules Ollivaud"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Philippe Benoist & A. Bayot (Commons 56624294)",
+      "correctionOrVariantNote": "Corrects Stage 3 Commons metadata attribution (which omitted Ollivaud lith.).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0095",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_042_Planche_15.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_042_Planche_15.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-016",
+      "heidelbergSequence": 16,
+      "heidelbergFilenamePlateKey": "16",
+      "printedPlateNumber": "16",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais du Luxembourg)",
+      "correspondingTextPage": "46",
+      "printedTitle": "Palais et Jardin du Luxembourg (vue à vol d’oiseau)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. J. Arnout lith. Fig. par J. Gaildrau.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Jules Arnout"
+        ],
+        "figures": [
+          "Jules Gaildrau"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0101",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_046_Planche_16.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_046_Planche_16.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-017",
+      "heidelbergSequence": 17,
+      "heidelbergFilenamePlateKey": "17",
+      "printedPlateNumber": "17",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais du Corps Législatif)",
+      "correspondingTextPage": "47",
+      "printedTitle": "Chambre des Députés (vue prise de la place de la Concorde)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist & Eug. Cicéri del. Ollivaud lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist",
+          "Eugène Cicéri"
+        ],
+        "lithographer": [
+          "Jules Ollivaud"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0104",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_046_Planche_17.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_046_Planche_17.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-018",
+      "heidelbergSequence": 18,
+      "heidelbergFilenamePlateKey": "18",
+      "printedPlateNumber": "18",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais-de-Justice)",
+      "correspondingTextPage": "53",
+      "printedTitle": "Palais-de-Justice (façade sur le boulevard de Sébastopol)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0112",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_052_ad_Planche18.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_052_ad_Planche18.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-019",
+      "heidelbergSequence": 19,
+      "heidelbergFilenamePlateKey": "19",
+      "printedPlateNumber": "19",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Hôtel des Invalides)",
+      "correspondingTextPage": "61",
+      "printedTitle": "Les Invalides (façade principale du côté de l’Esplanade)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0122",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_060_ae_Planche_19.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_060_ae_Planche_19.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-020",
+      "heidelbergSequence": 20,
+      "heidelbergFilenamePlateKey": "20",
+      "printedPlateNumber": "20",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Hôtel des Invalides)",
+      "correspondingTextPage": "64",
+      "printedTitle": "Les Invalides (vue prise de la place Vauban)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Eug. Cicéri & Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Eugène Cicéri",
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Chapuy del. (Commons 42312226)",
+      "correctionOrVariantNote": "Corrects Stage 3 erroneous Chapuy attribution; direct stone reading proves Ph. Benoist del.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0127",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_064_Planche_20.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_064_Planche_20.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-021",
+      "heidelbergSequence": 21,
+      "heidelbergFilenamePlateKey": "21",
+      "printedPlateNumber": "21",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Hôtel des Invalides)",
+      "correspondingTextPage": "64",
+      "printedTitle": "Les Invalides (intérieur du Dôme, — Tombeau de Napoléon Ier)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Ph. Benoist lith. fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0129",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_064_Planche_21.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_064_Planche_21.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-022",
+      "heidelbergSequence": 22,
+      "heidelbergFilenamePlateKey": "22",
+      "printedPlateNumber": "22",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (École Militaire)",
+      "correspondingTextPage": "69",
+      "printedTitle": "École Militaire (façade sur la place de Fontenoy)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Philippe Benoist del. & lith. (Paris Musées G.25178)",
+      "correctionOrVariantNote": "Corrects Stage 3 Carnavalet metadata omission of Aubrun lith.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0136",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_068_ah_Planche_22.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_068_ah_Planche_22.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-023",
+      "heidelbergSequence": 23,
+      "heidelbergFilenamePlateKey": "23",
+      "printedPlateNumber": "23",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (École Militaire)",
+      "correspondingTextPage": "70",
+      "printedTitle": "Champ-de-Mars et École Militaire (vue prise des hauteurs du Trocadéro)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Eug. Cicéri & J. Ollivaud lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [],
+        "lithographer": [
+          "Eugène Cicéri",
+          "Jules Ollivaud"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": "Eugène Cicéri lith. (Paris Musées G.25181)",
+      "correctionOrVariantNote": "NON-BENOIST album plate (kept in album sequence, excluded from Benoist personal oeuvre).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0139",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_070_Planche_23.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_070_Planche_23.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-024",
+      "heidelbergSequence": 24,
+      "heidelbergFilenamePlateKey": "24",
+      "printedPlateNumber": "24",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais de l’Élysée)",
+      "correspondingTextPage": "71",
+      "printedTitle": "Palais de l’Élysée (façade sur le parc)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Eug. Cicéri lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Eugène Cicéri"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Confirmed identically on BnF De Vinck 15518 (btv1b530184949).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0142",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_070_Planche_24.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_070_Planche_24.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-025",
+      "heidelbergSequence": 25,
+      "heidelbergFilenamePlateKey": "25",
+      "printedPlateNumber": "25",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais de l’Institut)",
+      "correspondingTextPage": "73",
+      "printedTitle": "Palais de l’Institut",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Aubrun lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0146",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_072_ak_Planche_25.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_072_ak_Planche_25.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-026",
+      "heidelbergSequence": 26,
+      "heidelbergFilenamePlateKey": "26",
+      "printedPlateNumber": "26",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (École des Beaux-Arts)",
+      "correspondingTextPage": "78",
+      "printedTitle": "Palais des Beaux-Arts",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy & Ph. Benoist del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy",
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0153",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_078_Planche_26.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_078_Planche_26.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-027",
+      "heidelbergSequence": 27,
+      "heidelbergFilenamePlateKey": "27",
+      "printedPlateNumber": "27",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (La Bourse)",
+      "correspondingTextPage": "82",
+      "printedTitle": "La Bourse",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0159",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_082_Planche_27.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_082_Planche_27.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-028",
+      "heidelbergSequence": 28,
+      "heidelbergFilenamePlateKey": "28",
+      "printedPlateNumber": "28",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre Ier — Les Palais (Palais de l’Industrie)",
+      "correspondingTextPage": "85",
+      "printedTitle": "Palais de l’Industrie (entrée principale)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0164",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_084_an_Planche_28.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A00_084_an_Planche_28.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-029",
+      "heidelbergSequence": 29,
+      "heidelbergFilenamePlateKey": "29",
+      "printedPlateNumber": "29",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Notre-Dame)",
+      "correspondingTextPage": "5",
+      "printedTitle": "Notre-Dame (façade occidentale)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0176",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_004_aq_Planche_29.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_004_aq_Planche_29.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-030",
+      "heidelbergSequence": 30,
+      "heidelbergFilenamePlateKey": "30",
+      "printedPlateNumber": "30",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Notre-Dame)",
+      "correspondingTextPage": "7",
+      "printedTitle": "Notre-Dame (façade latérale du Midi)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Fichot lith. d’après la Photo.e Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [],
+        "lithographer": [
+          "Charles Fichot"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": "d’après la Photographie",
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate (lithographed after photograph).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0180",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_006_ar_Planche_30.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_006_ar_Planche_30.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-031",
+      "heidelbergSequence": 31,
+      "heidelbergFilenamePlateKey": "31",
+      "printedPlateNumber": "31",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Notre-Dame)",
+      "correspondingTextPage": "8",
+      "printedTitle": "Intérieur de Notre-Dame, église cathédrale",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Ph. Benoist lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0183",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_008_Planche_31.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_008_Planche_31.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-032",
+      "heidelbergSequence": 32,
+      "heidelbergFilenamePlateKey": "32",
+      "printedPlateNumber": "32",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Sainte-Chapelle)",
+      "correspondingTextPage": "17",
+      "printedTitle": "La Sainte-Chapelle au Palais-de-Justice",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Fichot lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Charles Fichot"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0194",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_016_at_Planche_32.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_016_at_Planche_32.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-033",
+      "heidelbergSequence": 33,
+      "heidelbergFilenamePlateKey": "33",
+      "printedPlateNumber": "33",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Sainte-Chapelle)",
+      "correspondingTextPage": "24",
+      "printedTitle": "La Sainte-Chapelle (intérieur de la Chapelle haute)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun & Bayot lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun",
+          "Adolphe Bayot"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0203",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_024_Planche_33.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_024_Planche_33.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-034",
+      "heidelbergSequence": 34,
+      "heidelbergFilenamePlateKey": "34",
+      "printedPlateNumber": "34",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Saint-Germain-des-Prés)",
+      "correspondingTextPage": "31",
+      "printedTitle": "Intérieur de l’église Saint-Germain-des-Prés",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Bachelier lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Charles-Claude Bachelier"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0212",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_030_av_Planche_34.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_030_av_Planche_34.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-035",
+      "heidelbergSequence": 35,
+      "heidelbergFilenamePlateKey": "35",
+      "printedPlateNumber": "35",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Saint-Germain-l’Auxerrois)",
+      "correspondingTextPage": "41",
+      "printedTitle": "Église Saint-Germain-l’Auxerrois, sa nouvelle Tour et la Mairie du premier Arrondissement",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0224",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_040_aw_Planche_35.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_040_aw_Planche_35.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-036",
+      "heidelbergSequence": 36,
+      "heidelbergFilenamePlateKey": "36",
+      "printedPlateNumber": "36",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Saint-Séverin)",
+      "correspondingTextPage": "55",
+      "printedTitle": "Saint-Séverin",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Bachelier lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_conti_3_early_state",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Charles-Claude Bachelier"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Early Charpentier Paris address state: Paris, quai Conti, 3.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0240",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_054_ax_Planche_36.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_054_ax_Planche_36.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-037",
+      "heidelbergSequence": 37,
+      "heidelbergFilenamePlateKey": "37",
+      "printedPlateNumber": "37",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Saint-Étienne-du-Mont)",
+      "correspondingTextPage": "67",
+      "printedTitle": "Intérieur de Saint-Étienne-du-Mont",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0254",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_066_ay_Planche_37.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_066_ay_Planche_37.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-038",
+      "heidelbergSequence": 38,
+      "heidelbergFilenamePlateKey": "38",
+      "printedPlateNumber": "38",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Saint-Eustache)",
+      "correspondingTextPage": "73",
+      "printedTitle": "Église Saint-Eustache",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Ph. Benoist lith. Fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0262",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_072_az_Planche_38.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_072_az_Planche_38.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-039",
+      "heidelbergSequence": 39,
+      "heidelbergFilenamePlateKey": "39",
+      "printedPlateNumber": "39",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Saint-Eustache)",
+      "correspondingTextPage": "75",
+      "printedTitle": "Église Saint-Eustache (intérieur)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Ph. Benoist lith. Fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0266",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_074_ba_Planche_39.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_074_ba_Planche_39.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-042",
+      "heidelbergSequence": 40,
+      "heidelbergFilenamePlateKey": "40",
+      "printedPlateNumber": "42",
+      "heidelbergOrderMatchesPrintedNumber": false,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Sainte-Geneviève)",
+      "correspondingTextPage": "79",
+      "printedTitle": "Église Sainte-Geneviève, ancien Panthéon",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_conti_3_early_state",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Heidelberg binding order swap: seq 40 carries printed plate number 42 (Église Ste Geneviève, Ancien Panthéon). Early Paris address: quai Conti, 3.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0272",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_078_bb_Planche_40.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_078_bb_Planche_40.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-040",
+      "heidelbergSequence": 41,
+      "heidelbergFilenamePlateKey": "41",
+      "printedPlateNumber": "40",
+      "heidelbergOrderMatchesPrintedNumber": false,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Saint-Paul-Saint-Louis)",
+      "correspondingTextPage": "86",
+      "printedTitle": "Saint-Paul-Saint-Louis (rue Saint-Antoine et rue de Rivoli)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate. Heidelberg binding order swap: seq 41 carries printed plate number 40 (Église St Paul, St Louis).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0281",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_086_Planche_41.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_086_Planche_41.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-041",
+      "heidelbergSequence": 42,
+      "heidelbergFilenamePlateKey": "42",
+      "printedPlateNumber": "41",
+      "heidelbergOrderMatchesPrintedNumber": false,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Saint-Sulpice)",
+      "correspondingTextPage": "92",
+      "printedTitle": "Église Saint-Sulpice et Fontaine de la place Saint-Sulpice",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. J. Ollivaud lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Jules Ollivaud"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Philippe Benoist del. & lith. (Paris Musées G.38596)",
+      "correctionOrVariantNote": "Corrects Stage 3 off-by-one confusion between seq 41 and printed Pl. 41 (Église St Sulpice, Carnavalet G.38596).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0289",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_092_Planche_42.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_092_Planche_42.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-045",
+      "heidelbergSequence": 43,
+      "heidelbergFilenamePlateKey": "43",
+      "printedPlateNumber": "45",
+      "heidelbergOrderMatchesPrintedNumber": false,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Notre-Dame-de-Lorette)",
+      "correspondingTextPage": "104",
+      "printedTitle": "Église Notre-Dame-de-Lorette",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate. Heidelberg binding/filename swap: seq 43 (filename Planche_43) carries printed plate 45 (Église Notre-Dame-de-Lorette).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0303",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_104_Planche_43.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_104_Planche_43.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-046",
+      "heidelbergSequence": 44,
+      "heidelbergFilenamePlateKey": "44",
+      "printedPlateNumber": "46",
+      "heidelbergOrderMatchesPrintedNumber": false,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Saint-Vincent-de-Paul)",
+      "correspondingTextPage": "105",
+      "printedTitle": "Église Saint-Vincent-de-Paul",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_conti_3_early_state",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Heidelberg binding/filename swap: seq 44 (filename Planche_44) carries printed plate 46 (St Vincent de Paul). Early Paris address: quai Conti, 3.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0306",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_104_Planche_44.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_104_Planche_44.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-043",
+      "heidelbergSequence": 45,
+      "heidelbergFilenamePlateKey": "45",
+      "printedPlateNumber": "43",
+      "heidelbergOrderMatchesPrintedNumber": false,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (La Madeleine)",
+      "correspondingTextPage": "106",
+      "printedTitle": "Église de la Madeleine",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_conti_3_early_state",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Heidelberg binding/filename swap: seq 45 (filename Planche_45) carries printed plate 43 (Église de la Madeleine). Early Paris address: quai Conti, 3.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0309",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_106_Planche_45.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_106_Planche_45.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-044",
+      "heidelbergSequence": 46,
+      "heidelbergFilenamePlateKey": "46",
+      "printedPlateNumber": "44",
+      "heidelbergOrderMatchesPrintedNumber": false,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (La Madeleine)",
+      "correspondingTextPage": "107",
+      "printedTitle": "Intérieur de la Madeleine",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Ph. Benoist lith. Fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Heidelberg binding/filename swap: seq 46 (filename Planche_46) carries printed plate 44 (La Madeleine, Intérieur).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0311",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_106_Planche_46.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_106_Planche_46.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-047",
+      "heidelbergSequence": 47,
+      "heidelbergFilenamePlateKey": "47",
+      "printedPlateNumber": "47",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Sainte-Clotilde)",
+      "correspondingTextPage": "108",
+      "printedTitle": "Église Sainte-Clotilde",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Ph. Benoist lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Charles Fichot del. & lith. (Paris Musées G.25283 — non-Benoist coauthor)",
+      "correctionOrVariantNote": "Corrects Stage 3 erroneous Fichot attribution; direct stone reading proves Chapuy del. Ph. Benoist lith.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0315",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_108_Planche_47.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_108_Planche_47.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4572 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-048",
+      "heidelbergSequence": 48,
+      "heidelbergFilenamePlateKey": "48",
+      "printedPlateNumber": "48",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 1,
+      "chapter": "Chapitre II — Églises, Chapelles, Cimetières (Cimetières)",
+      "correspondingTextPage": "120",
+      "printedTitle": "Cimetière du Père La Chaise ou de l’Est",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Sabatier del. & lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Léon-Jean-Baptiste Sabatier"
+        ],
+        "lithographer": [
+          "Léon-Jean-Baptiste Sabatier"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": "Félix Benoist del., Sabatier lith., A. Bayot fig. (Commons 10486015 / 23967977)",
+      "correctionOrVariantNote": "NON-BENOIST album plate. Corrects Stage 3 erroneous Félix Benoist attribution (Cimetière du Père Lachaise).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd1/0329",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_120_Planche_48.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd1%3A0_120_Planche_48.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2986 × 4571 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-049",
+      "heidelbergSequence": 49,
+      "heidelbergFilenamePlateKey": "49",
+      "printedPlateNumber": "49",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "1",
+      "printedTitle": "Arc de Triomphe de l’Étoile (façade du côté de Paris)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0014",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A0000000_m_Planche_49.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A0000000_m_Planche_49.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-051",
+      "heidelbergSequence": 50,
+      "heidelbergFilenamePlateKey": "51",
+      "printedPlateNumber": "51",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "8",
+      "printedTitle": "Parc de Monceaux. — La Naumachie",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Eug. Cicéri lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Eugène Cicéri"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Félix Benoist del., Eugène Cicéri lith. (Paris Musées)",
+      "correctionOrVariantNote": "Heidelberg binding order swap: seq 50 carries printed plate number 51 (Parc de Monceaux). Matches Carnavalet parismusees-320294396.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0023",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_08_Planche_51.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_08_Planche_51.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-050",
+      "heidelbergSequence": 51,
+      "heidelbergFilenamePlateKey": "50",
+      "printedPlateNumber": "50",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "25",
+      "printedTitle": "Colonne de la Grande Armée, place Vendôme et rue de Castiglione",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Heidelberg binding order swap: seq 51 carries printed plate number 50 (Colonne de la Grande Armée).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0042",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_24_o_Planche_50.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_24_o_Planche_50.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-052",
+      "heidelbergSequence": 52,
+      "heidelbergFilenamePlateKey": "52",
+      "printedPlateNumber": "52",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "39",
+      "printedTitle": "Porte et boulevard Saint-Denis (vus du boulevard Bonne-Nouvelle)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0058",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_38_p_Planche_52.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_38_p_Planche_52.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-054",
+      "heidelbergSequence": 53,
+      "heidelbergFilenamePlateKey": "54",
+      "printedPlateNumber": "54",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "45",
+      "printedTitle": "Place de la Bastille. — Monument de Juillet",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Bachelier lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Charles-Claude Bachelier"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Heidelberg binding order swap: seq 53 carries printed plate number 54 (Place de la Bastille).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0066",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_44_q_Planche_54.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_44_q_Planche_54.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-053",
+      "heidelbergSequence": 54,
+      "heidelbergFilenamePlateKey": "53",
+      "printedPlateNumber": "53",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "50",
+      "printedTitle": "Place Royale et Statue de Louis XIII",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Ph. Benoist lith. Fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "both_brothers_joint",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Joint brothers plate (3 of 5 in Paris dans sa splendeur). Heidelberg binding swap: seq 54 carries printed plate number 53 (Place Royale).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0073",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_50_Planche_53.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_50_Planche_53.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-055",
+      "heidelbergSequence": 55,
+      "heidelbergFilenamePlateKey": "55",
+      "printedPlateNumber": "55",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "51",
+      "printedTitle": "Hôtel-de-Ville. — Église Saint-Gervais et pont d’Arcole",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par J. Gaildrau.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Jules Gaildrau"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0076",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_50_Planche_55.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_50_Planche_55.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-056",
+      "heidelbergSequence": 56,
+      "heidelbergFilenamePlateKey": "56",
+      "printedPlateNumber": "56",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "52",
+      "printedTitle": "Tour Saint-Jacques-la-Boucherie et rue de Rivoli",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0079",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_52_Planche_56.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_52_Planche_56.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-057",
+      "heidelbergSequence": 57,
+      "heidelbergFilenamePlateKey": "57",
+      "printedPlateNumber": "57",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "61",
+      "printedTitle": "Palais-de-Justice et la Seine (vue prise du pont Notre-Dame)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0090",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_60_u_Planche_57.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_60_u_Planche_57.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-058",
+      "heidelbergSequence": 58,
+      "heidelbergFilenamePlateKey": "58",
+      "printedPlateNumber": "58",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "61",
+      "printedTitle": "Fontaine de la place du Châtelet",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0092",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_60_v_Planche_58.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_60_v_Planche_58.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-059",
+      "heidelbergSequence": 59,
+      "heidelbergFilenamePlateKey": "59",
+      "printedPlateNumber": "59",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "61",
+      "printedTitle": "Le Louvre et la Seine (vue prise du Pont-Neuf)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0094",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_60_w_Planche_59.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_60_w_Planche_59.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-060",
+      "heidelbergSequence": 60,
+      "heidelbergFilenamePlateKey": "60",
+      "printedPlateNumber": "60",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "61",
+      "printedTitle": "Vue de la Seine prise du Louvre (la Cité et le Pont-Neuf)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0096",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_60_x_Planche_60.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_60_x_Planche_60.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-060bis",
+      "heidelbergSequence": 61,
+      "heidelbergFilenamePlateKey": "60 bis",
+      "printedPlateNumber": "60 bis",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "64",
+      "printedTitle": "Place de la Concorde",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Extra un-renumbered plate 60 bis (Place de la Concorde), accounting for 100 total plates across numbered series 1–99.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0101",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_64_Planche_60_bis.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_64_Planche_60_bis.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-061",
+      "heidelbergSequence": 62,
+      "heidelbergFilenamePlateKey": "61",
+      "printedPlateNumber": "61",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre III — Promenade dans Paris",
+      "correspondingTextPage": "66",
+      "printedTitle": "Vue de la Seine prise du pont de la Concorde",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0105",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_66_Planche_61.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000000_66_Planche_61.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-062",
+      "heidelbergSequence": 63,
+      "heidelbergFilenamePlateKey": "62",
+      "printedPlateNumber": "62",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre IV — Beaux-Arts, Sciences et Lettres",
+      "correspondingTextPage": "20",
+      "printedTitle": "Musée de Cluny, ancienne chapelle",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. H. Clerget lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Hubert Clerget"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0139",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_20_Planche_62.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_20_Planche_62.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-063",
+      "heidelbergSequence": 64,
+      "heidelbergFilenamePlateKey": "63",
+      "printedPlateNumber": "63",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre IV — Beaux-Arts, Sciences et Lettres",
+      "correspondingTextPage": "21",
+      "printedTitle": "Hôtel et Musée de Cluny",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0142",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_20_Planche_63.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_20_Planche_63.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-064",
+      "heidelbergSequence": 65,
+      "heidelbergFilenamePlateKey": "64",
+      "printedPlateNumber": "64",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre IV — Beaux-Arts, Sciences et Lettres",
+      "correspondingTextPage": "21",
+      "printedTitle": "Musée d’Artillerie",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Adolphe Bayot lith. (Paris Musées G.30722)",
+      "correctionOrVariantNote": "Corrects Stage 3 Bayot attribution; direct stone reading proves Ph. Benoist del. & lith. only.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0144",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_20_Planche_64.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_20_Planche_64.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-066",
+      "heidelbergSequence": 66,
+      "heidelbergFilenamePlateKey": "66",
+      "printedPlateNumber": "66",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre IV — Beaux-Arts, Sciences et Lettres",
+      "correspondingTextPage": "35",
+      "printedTitle": "Jardin des Plantes (vu à vol d’oiseau)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Jacottet & Aubrun lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Louis-Julien Jacottet",
+          "Aubrun"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Heidelberg binding order swap: seq 66 carries printed plate number 66 (Jardin des Plantes) ahead of Pl. 65.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0160",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_34_af_Planche_66.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_34_af_Planche_66.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2921 × 4626 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-065",
+      "heidelbergSequence": 67,
+      "heidelbergFilenamePlateKey": "65",
+      "printedPlateNumber": "65",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre IV — Beaux-Arts, Sciences et Lettres",
+      "correspondingTextPage": "37",
+      "printedTitle": "Bibliothèque du Conservatoire des Arts et Métiers",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Bachelier lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Charles-Claude Bachelier"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "CRITICAL TWO-STONE DISCOVERY: Heidelberg copy (quai des Augustins, 55) is lithographed by Bachelier; earlier BnF De Vinck 15575 (btv1b53018698v, quai Conti, 3) is an earlier stone of the same Félix Benoist composition lithographed by Auguste Mathieu (A. Mathieu lith.)!",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0164",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_36_ag_Planche_65.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00000_36_ag_Planche_65.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-067",
+      "heidelbergSequence": 68,
+      "heidelbergFilenamePlateKey": "67",
+      "printedPlateNumber": "67",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre VI — Établissements de Bienfaisance",
+      "correspondingTextPage": "20",
+      "printedTitle": "Le Val-de-Grâce (Hôpital militaire)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate (Le Val de Grâce).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0221",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000_20_Planche_67.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A000_20_Planche_67.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-068",
+      "heidelbergSequence": 69,
+      "heidelbergFilenamePlateKey": "68",
+      "printedPlateNumber": "68",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre VII — Établissements de Plaisir",
+      "correspondingTextPage": "13",
+      "printedTitle": "Cirque de l’Impératrice, aux Champs-Élysées",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Eug. Cicéri lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Eugène Cicéri"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0240",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00_12_ao_Planche_68.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A00_12_ao_Planche_68.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-070",
+      "heidelbergSequence": 70,
+      "heidelbergFilenamePlateKey": "70",
+      "printedPlateNumber": "70",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre VIII — Industrie et Commerce",
+      "correspondingTextPage": "18",
+      "printedTitle": "Gare du Chemin de fer de l’Est (ligne de Strasbourg)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Heidelberg binding order swap: seq 70 carries printed plate number 70 (Gare de l’Est) ahead of Pl. 69.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0286",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A0_18_ar_Planche_70.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A0_18_ar_Planche_70.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4623 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-069",
+      "heidelbergSequence": 71,
+      "heidelbergFilenamePlateKey": "69",
+      "printedPlateNumber": "69",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 2,
+      "chapter": "Chapitre VIII — Industrie et Commerce",
+      "correspondingTextPage": "21",
+      "printedTitle": "Les Halles Centrales (vue prise des galeries de l’église Saint-Eustache)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. J. Arnout lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Jules Arnout"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Heidelberg binding order swap: seq 71 carries printed plate number 69 (Les Halles Centrales). Confirmed on BnF De Vinck 15935 (btv1b530189355).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd2/0290",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A0_20_as_Planche_69.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd2%3A0_20_as_Planche_69.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "2878 × 4622 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-MAP-071",
+      "heidelbergSequence": 72,
+      "heidelbergFilenamePlateKey": "71",
+      "printedPlateNumber": "71",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Légende du Plan",
+      "correspondingTextPage": "Plan",
+      "printedTitle": "Plan de Paris, avec ses agrandissements successifs depuis l’origine jusqu’en 1860 (plan pliant en couleurs)",
+      "entityType": "cartographic_map_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. & lith.",
+      "imprintAddressVariant": "paris_et_nantes_map",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Félix Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "SEPARATELY CLASSIFIED CARTOGRAPHIC MAP PLATE: folding color Plan de Paris avec ses agrandissements successifs. Imprint: Lith. H. Charpentier, Édit. — Paris et Nantes.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0012",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_k_Planche_71.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_k_Planche_71.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-072",
+      "heidelbergSequence": 73,
+      "heidelbergFilenamePlateKey": "72",
+      "printedPlateNumber": "72",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "1",
+      "printedTitle": "Paris sous François Ier (vue générale à vol d’oiseau)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Félix Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0018",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_p_Planche_72.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_p_Planche_72.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-073",
+      "heidelbergSequence": 74,
+      "heidelbergFilenamePlateKey": "73",
+      "printedPlateNumber": "73",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "1",
+      "printedTitle": "Paris en 1620 (vue générale prise des Buttes-Chaumont), d’après Mérian",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. J. Arnout lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Jules Arnout"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": "d’après Mérian",
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0020",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_q_Planche_73.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_q_Planche_73.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-074",
+      "heidelbergSequence": 75,
+      "heidelbergFilenamePlateKey": "74",
+      "printedPlateNumber": "74",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "1",
+      "printedTitle": "Paris en 1650 (le Palais-de-Justice et la Seine), d’après Boisseau, Israël Silvestre, etc.",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0022",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_r_Planche_74.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_r_Planche_74.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-075",
+      "heidelbergSequence": 76,
+      "heidelbergFilenamePlateKey": "75",
+      "printedPlateNumber": "75",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "1",
+      "printedTitle": "Paris en 1650 (d’après une gravure d’Israël Silvestre)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": "d’après une gravure d’Israël Silvestre",
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0024",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_s_Planche_75.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_s_Planche_75.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-076",
+      "heidelbergSequence": 77,
+      "heidelbergFilenamePlateKey": "76",
+      "printedPlateNumber": "76",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "1",
+      "printedTitle": "Paris sous Louis XV (vue prise du côté de l’Arsenal)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Eug. Cicéri lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Eugène Cicéri"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": "d’après une gravure de 1730 de L. Chaufourier",
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0026",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_t_Planche_76.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A0000_t_Planche_76.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-077",
+      "heidelbergSequence": 78,
+      "heidelbergFilenamePlateKey": "77",
+      "printedPlateNumber": "77",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "6",
+      "printedTitle": "Sainte Geneviève enfant, promettant à saint Germain d’Auxerre de se consacrer à Dieu",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Jules David del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Jules David"
+        ],
+        "lithographer": [
+          "Jules David"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate (signed JULES DAVID 1863 on stone).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0033",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_06_Planche_77.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_06_Planche_77.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-078",
+      "heidelbergSequence": 79,
+      "heidelbergFilenamePlateKey": "78",
+      "printedPlateNumber": "78",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "28",
+      "printedTitle": "Saint Louis portant processionnellement à Notre-Dame la Ste Couronne d’épines (18 août 1239)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Jules David del. et lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Jules David"
+        ],
+        "lithographer": [
+          "Jules David"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0057",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_28_Planche_78.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_28_Planche_78.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-079",
+      "heidelbergSequence": 80,
+      "heidelbergFilenamePlateKey": "79",
+      "printedPlateNumber": "79",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "36",
+      "printedTitle": "Entrée solennelle d’Isabeau de Bavière à Paris, en 1389",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Jules David del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Jules David"
+        ],
+        "lithographer": [
+          "Jules David"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0067",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_36_Planche_79.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_36_Planche_79.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-080",
+      "heidelbergSequence": 81,
+      "heidelbergFilenamePlateKey": "80",
+      "printedPlateNumber": "80",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "38",
+      "printedTitle": "Jeanne d’Arc blessée sous les murs de Paris (8 septembre 1429)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Jules David del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Jules David"
+        ],
+        "lithographer": [
+          "Jules David"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0071",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_38_Planche_80.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_38_Planche_80.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-081",
+      "heidelbergSequence": 82,
+      "heidelbergFilenamePlateKey": "81",
+      "printedPlateNumber": "81",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "45",
+      "printedTitle": "Tournoi célébré le 29 juin 1559. — Henri II blessé mortellement",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Jules David del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Jules David"
+        ],
+        "lithographer": [
+          "Jules David"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": "Adolphe Bayot lith. (Paris Musées G.41115 — non-Benoist historical plate)",
+      "correctionOrVariantNote": "NON-BENOIST album plate. Corrects Stage 3 erroneous Bayot attribution (Tournoi célébré le 29 juin 1559).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0080",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_44_y_Planche_81.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_44_y_Planche_81.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-082",
+      "heidelbergSequence": 83,
+      "heidelbergFilenamePlateKey": "82",
+      "printedPlateNumber": "82",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Ancien)",
+      "correspondingTextPage": "63",
+      "printedTitle": "Grand Carrousel sous Louis XIV (5 et 6 juin 1662)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": "d’après une gravure de cette époque",
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Jules David inv.t et lith. (BnF btv1b10882013s — non-Benoist historical plate)",
+      "correctionOrVariantNote": "Corrects Stage 3 erroneous Jules David attribution; matches Carnavalet G.43027 / G.43028 and parismusees-320175609 / 320175628.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0100",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_62_z_Planche_82.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A000_62_z_Planche_82.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-083",
+      "heidelbergSequence": 84,
+      "heidelbergFilenamePlateKey": "83",
+      "printedPlateNumber": "83",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Moderne)",
+      "correspondingTextPage": "5",
+      "printedTitle": "Prise de la Bastille (14 juillet 1789)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Jules David del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Jules David"
+        ],
+        "lithographer": [
+          "Jules David"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": "Hippolyte Lalaisse del. & lith. (Paris Musées G.27792 — non-Benoist historical plate)",
+      "correctionOrVariantNote": "NON-BENOIST album plate. Corrects Stage 3 erroneous Lalaisse attribution (Prise de la Bastille).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0122",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_04_ac_Planche_83.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_04_ac_Planche_83.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-084",
+      "heidelbergSequence": 85,
+      "heidelbergFilenamePlateKey": "84",
+      "printedPlateNumber": "84",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Moderne)",
+      "correspondingTextPage": "20",
+      "printedTitle": "Distribution des Aigles au Champ-de-Mars (3 décembre 1804)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist lith. d’après Isabey & Fontaine.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": "d’après Jean-Baptiste Isabey & Pierre-François-Léonard Fontaine",
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_solo",
+      "isCoauthored": false,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Matches Carnavalet parismusees-320274915.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0139",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_20_Planche_84.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_20_Planche_84.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-085",
+      "heidelbergSequence": 86,
+      "heidelbergFilenamePlateKey": "85",
+      "printedPlateNumber": "85",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Moderne)",
+      "correspondingTextPage": "39",
+      "printedTitle": "Te Deum chanté à Notre-Dame pour la prise d’Alger (11 juillet 1830)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist & A. Bayot del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist",
+          "Adolphe Bayot"
+        ],
+        "lithographer": [
+          "Philippe Benoist",
+          "Adolphe Bayot"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0160",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_38_ae_Planche_85.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_38_ae_Planche_85.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-086",
+      "heidelbergSequence": 87,
+      "heidelbergFilenamePlateKey": "86",
+      "printedPlateNumber": "86",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Moderne)",
+      "correspondingTextPage": "49",
+      "printedTitle": "Entrée des Cendres de Napoléon Ier à Paris (15 décembre 1840)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "E. Guérard del. A. Bayot lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Eugène Guérard"
+        ],
+        "lithographer": [
+          "Adolphe Bayot"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0172",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_48_af_Planche_86.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_48_af_Planche_86.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-087",
+      "heidelbergSequence": 88,
+      "heidelbergFilenamePlateKey": "87",
+      "printedPlateNumber": "87",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Moderne)",
+      "correspondingTextPage": "58",
+      "printedTitle": "Mgr Affre, archevêque de Paris, blessé mortellement (25 juin 1848)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "A. Bayot del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Adolphe Bayot"
+        ],
+        "lithographer": [
+          "Adolphe Bayot"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": "Adolphe Bayot lith. (Paris Musées G.23339 — non-Benoist historical plate)",
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0183",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_58_Planche_87.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_58_Planche_87.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-088",
+      "heidelbergSequence": 89,
+      "heidelbergFilenamePlateKey": "88",
+      "printedPlateNumber": "88",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Seconde Partie — Histoire de Paris (Paris Moderne)",
+      "correspondingTextPage": "75",
+      "printedTitle": "Clôture de l’Exposition universelle. — Distribution des récompenses aux exposants, au palais de l’Industrie (15 novembre 1855)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist & A. Bayot del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist",
+          "Adolphe Bayot"
+        ],
+        "lithographer": [
+          "Philippe Benoist",
+          "Adolphe Bayot"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0202",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_74_ah_Planche_88.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_74_ah_Planche_88.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-089",
+      "heidelbergSequence": 90,
+      "heidelbergFilenamePlateKey": "89",
+      "printedPlateNumber": "89",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Bois de Boulogne)",
+      "correspondingTextPage": "1",
+      "printedTitle": "Bois de Boulogne. — Le grand Lac et ses Cascades",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Eug. Cicéri del. & lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Eugène Cicéri"
+        ],
+        "lithographer": [
+          "Eugène Cicéri"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0212",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_80_ak_Planche_89.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A00_80_ak_Planche_89.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-090",
+      "heidelbergSequence": 91,
+      "heidelbergFilenamePlateKey": "90",
+      "printedPlateNumber": "90",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Meudon)",
+      "correspondingTextPage": "15",
+      "printedTitle": "Meudon (vue prise de la terrasse supérieure)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Eug. Cicéri lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Eugène Cicéri"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0228",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A14_al_Planche_90.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A14_al_Planche_90.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-091",
+      "heidelbergSequence": 92,
+      "heidelbergFilenamePlateKey": "91",
+      "printedPlateNumber": "91",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Saint-Cloud)",
+      "correspondingTextPage": "16",
+      "printedTitle": "Parc de Saint-Cloud. — La Cascade et le Château",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Eug. Cicéri lith. Fig. par A. Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Eugène Cicéri"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0231",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A16_Planche_91.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A16_Planche_91.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-092",
+      "heidelbergSequence": 93,
+      "heidelbergFilenamePlateKey": "92",
+      "printedPlateNumber": "92",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Versailles)",
+      "correspondingTextPage": "17",
+      "printedTitle": "Château de Versailles (façade sur la place d’Armes)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Ph. Benoist lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0234",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A16_Planche_92.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A16_Planche_92.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-093",
+      "heidelbergSequence": 94,
+      "heidelbergFilenamePlateKey": "93",
+      "printedPlateNumber": "93",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Versailles)",
+      "correspondingTextPage": "17",
+      "printedTitle": "Château de Versailles (façade sur le parc)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Chapuy del. Ollivaud lith. fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Nicolas-Marie-Joseph Chapuy"
+        ],
+        "lithographer": [
+          "Jules Ollivaud"
+        ],
+        "figures": [
+          "Jules Ollivaud"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "non_benoist_album_plate",
+      "isCoauthored": false,
+      "isNonBenoistPlate": true,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "NON-BENOIST album plate.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0236",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A16_Planche_93.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A16_Planche_93.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-094",
+      "heidelbergSequence": 95,
+      "heidelbergFilenamePlateKey": "94",
+      "printedPlateNumber": "94",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Saint-Denis)",
+      "correspondingTextPage": "22",
+      "printedTitle": "Église de l’abbaye de Saint-Denis (abside et façade septentrionale)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Ph. Benoist lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "both_brothers_joint",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": "Félix Benoist (Commons 10485685)",
+      "correctionOrVariantNote": "Joint brothers plate (4 of 5 in Paris dans sa splendeur). Matches Commons cm-10485685.",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0243",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A22_Planche_94.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A22_Planche_94.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-095",
+      "heidelbergSequence": 96,
+      "heidelbergFilenamePlateKey": "95",
+      "printedPlateNumber": "95",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Saint-Denis)",
+      "correspondingTextPage": "22",
+      "printedTitle": "Intérieur de l’église abbatiale de Saint-Denis",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. Ph. Benoist lith. Fig. par le même.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Philippe Benoist"
+        ],
+        "figures": [
+          "Philippe Benoist"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "both_brothers_joint",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": "Joint brothers plate (5 of 5 in Paris dans sa splendeur).",
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0245",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A22_Planche_95.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A22_Planche_95.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-096",
+      "heidelbergSequence": 97,
+      "heidelbergFilenamePlateKey": "96",
+      "printedPlateNumber": "96",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Saint-Germain-en-Laye)",
+      "correspondingTextPage": "25",
+      "printedTitle": "Château de Saint-Germain-en-Laye",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. J. Jacottet lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Louis-Julien Jacottet"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0250",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A24_ar_Planche_96.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A24_ar_Planche_96.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-097",
+      "heidelbergSequence": 98,
+      "heidelbergFilenamePlateKey": "97",
+      "printedPlateNumber": "97",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Vincennes)",
+      "correspondingTextPage": "27",
+      "printedTitle": "Château de Vincennes (intérieur de la cour)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Félix Benoist del. H. Clerget lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Félix Benoist"
+        ],
+        "lithographer": [
+          "Hubert Clerget"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "felix_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0254",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A26_as_Planche_97.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A26_as_Planche_97.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-098",
+      "heidelbergSequence": 99,
+      "heidelbergFilenamePlateKey": "98",
+      "printedPlateNumber": "98",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Fontainebleau)",
+      "correspondingTextPage": "29",
+      "printedTitle": "Château de Fontainebleau (cour de la Fontaine et étang aux Carpes)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Eug. Cicéri & Ph. Benoist del. & lith.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Eugène Cicéri",
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Eugène Cicéri",
+          "Philippe Benoist"
+        ],
+        "figures": [],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0258",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A28_at_Planche_98.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A28_at_Planche_98.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    },
+    {
+      "canonicalWorkId": "BEN-PDS-PL-099",
+      "heidelbergSequence": 100,
+      "heidelbergFilenamePlateKey": "99",
+      "printedPlateNumber": "99",
+      "heidelbergOrderMatchesPrintedNumber": true,
+      "volume": 3,
+      "chapter": "Appendice — Environs de Paris (Fontainebleau)",
+      "correspondingTextPage": "29",
+      "printedTitle": "Château de Fontainebleau (cour principale ou cour des Adieux)",
+      "entityType": "lithograph_plate",
+      "verificationMethod": "direct_visual_inspection_heidelberg_iiif_stone",
+      "verbatimStoneCredit": "Ph. Benoist del. Aubrun lith. Fig. par Bayot.",
+      "imprintAddressVariant": "quai_des_augustins_55",
+      "roles": {
+        "drawer": [
+          "Philippe Benoist"
+        ],
+        "lithographer": [
+          "Aubrun"
+        ],
+        "figures": [
+          "Adolphe Bayot"
+        ],
+        "afterSource": null,
+        "printerPublisher": "Henri Charpentier (Nantes & Paris)"
+      },
+      "benoistParticipation": "philippe_coauthored",
+      "isCoauthored": true,
+      "isNonBenoistPlate": false,
+      "stage3PreviousCredit": null,
+      "correctionOrVariantNote": null,
+      "heidelbergViewerUrl": "https://digi.ub.uni-heidelberg.de/diglit/audiganne1861bd3/0260",
+      "iiifImageServiceUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A28_au_Planche_99.jpg",
+      "iiifFullUrl": "https://digi.ub.uni-heidelberg.de/iiif/2/audiganne1861bd3%3A28_au_Planche_99.jpg/full/full/0/default.jpg",
+      "pixelDimensions": "3036 × 4568 px"
+    }
+  ]
+}

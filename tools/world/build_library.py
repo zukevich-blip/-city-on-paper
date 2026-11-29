@@ -23,8 +23,22 @@ OUT = ROOT / "book/library"
 UPL = re.compile(r"https://upload\.wikimedia\.org/wikipedia/commons/(\w/\w\w)/([^?]+)")
 
 
+S4 = ROOT / "data/research/benoist/gemini-collector/stage4/packages/benoist-catalogue-raisonne"
+S4_CHECKED = {"64": "прочитано нами на скане Heidelberg", "65": "прочитано нами на скане Heidelberg", "81": "прочитано нами на скане Heidelberg"}
+
+
 def load(name: str):
     return json.loads((SRC / name).read_text(encoding="utf-8"))
+
+
+def load4(name: str):
+    return json.loads((S4 / name).read_text(encoding="utf-8"))
+
+
+def names(v) -> str | None:
+    if not v:
+        return None
+    return "; ".join(v) if isinstance(v, list) else str(v)
 
 
 def pid_index() -> dict[int, dict]:
@@ -57,7 +71,7 @@ def dims(s: str | None) -> tuple[int | None, int | None]:
     return (int(m[1]), int(m[2])) if m else (None, None)
 
 
-BASIS_RU = {"visual_stone_inspection": "подпись на камне прочитана глазом", "polona_alto_ocr": "подпись распознана автоматически (OCR), глазом не проверена",
+BASIS_RU = {"direct_visual_stone_zoom_stage4": "подпись на камне прочитана при увеличении (пакет Stage 4)", "direct_visual_inspection_heidelberg_iiif_stone": "подпись на камне прочитана по скану Heidelberg (пакет Stage 4)", "visual_stone_inspection": "подпись на камне прочитана глазом", "polona_alto_ocr": "подпись распознана автоматически (OCR), глазом не проверена",
             "polona_alto_and_visual": "подпись распознана автоматически и сверена глазом"}
 # curator review (Stage 3 check against the Heidelberg images): stone reading differs from the credit text in the package
 PARIS_STONE = {"64": ("Ph. Benoist del. & lith. (прочитано на камне при проверке)", "В записи Paris Musées G.30722 литографом назван Adolphe Bayot: источники расходятся."),
@@ -76,14 +90,21 @@ def nice(idx) -> dict:
         pl = by_pid.get(p["commonsPageId"])
         img = commons_img(p.get("fullImageUrl"), p["commonsUrl"], w, h, "Public domain")
         pages.append({"i": p["globalCommonsIndex"], "part": f"p{p['part']}", "role": p["pageRole"], "label": p.get("polonaPaginationLabel"), "img": img, "plate": pl["globalPlateNumber"] if pl else None})
+    s4 = {p["globalPlateNumber"]: p for p in load4("02_nice_et_savoie_authorship_and_maps_reconciled.json")["platesCatalog105"]}
     for p in d["platesCatalog105"]:
+        q = s4.get(p["globalPlateNumber"])
+        if q:  # Stage 4 reconciliation: verbatim credit, roles, maps typed apart
+            p = {**p, "stoneCreditInscription": q["verbatimStoneCredit"], "drawer": names(q["roles"].get("drawer")), "lithographer": names(q["roles"].get("lithographer")), "figures": names(q["roles"].get("figures")),
+                 "plateType": "map_plate" if q["entityType"] == "cartographic_map_plate" else p["plateType"],
+                 "authorshipVerificationMethod": q["verificationMethod"] if q["verificationMethod"] != "visual_stone_inspection" else p["authorshipVerificationMethod"], "_part4": q["benoistParticipation"]}
         role = p["benoistRole"]
-        status = "non_benoist" if role == "non_benoist_coauthor_plate" else "after_benoist" if role == "croquis_original_only" else "confirmed"
+        part4 = p.get("_part4")
+        status = "non_benoist" if role == "non_benoist_coauthor_plate" or part4 == "non_benoist_album_plate" else "after_benoist" if role == "croquis_original_only" or part4 == "felix_sketch_coauthored" else "confirmed"
         w, h = dims(p.get("pixelDimensions"))
         fid, link = fund_link(idx.get(p["commonsPageId"]))
         plates.append({"k": str(p["globalPlateNumber"]), "n": f"Планша {p['globalPlateNumber']}", "t": p["printedTitle"], "part": f"p{p['part']}", "sec": p.get("arrondissement") or p.get("section"), "tp": p.get("correspondingTextPage"), "type": p["plateType"],
                        "img": commons_img(p.get("fullImageUrl"), p["commonsUrl"], w, h, "Public domain"),
-                       "au": {"status": status, "stone": p.get("stoneCreditInscription"), "drawer": p.get("drawer"), "lith": p.get("lithographer"), "figs": p.get("figures"), "role": role, "basis": BASIS_RU.get(p.get("authorshipVerificationMethod"), p.get("authorshipVerificationMethod")), "ocr_only": p.get("authorshipVerificationMethod") == "polona_alto_ocr"},
+                       "au": {"status": status, "stone": p.get("stoneCreditInscription"), "drawer": p.get("drawer"), "lith": p.get("lithographer"), "figs": p.get("figures"), "role": part4 or role, "basis": BASIS_RU.get(p.get("authorshipVerificationMethod"), p.get("authorshipVerificationMethod")), "ocr_only": p.get("authorshipVerificationMethod") == "polona_alto_ocr"},
                        "fund": fid, "link": link})
     covers = [{"label": {"title_page": "Титульный лист", "frontispiece": "Фронтиспис", "section_title_or_half_title": "Титул раздела", "table_of_contents": "Оглавление книги"}[x["role"]], "page": x["i"], "img": x["img"], "part": x["part"]}
               for x in pages if x["role"] in ("title_page", "frontispiece", "section_title_or_half_title")]
@@ -96,20 +117,31 @@ def paris(idx) -> dict:
     d = load("03_paris_dans_sa_splendeur_reconstruction.json")
     parts = [{"id": f"v{v['volume']}", "label": v["label"], "plates": v["platesInVolume"], "iiif": v["iiifManifestUrl"], "viewer": v["viewerUrl"]} for v in d["volumeSummaries"]]
     existing = {w["id"]: w for w in json.loads((ROOT / "book/gallery.json").read_text(encoding="utf-8"))["works"]}
+    s4 = {x["printedPlateNumber"]: x for x in load4("01_paris_dans_sa_splendeur_100_stones_verified.json")["plates100"]}
+    swaps = {x["printedPl"]: x["heidelbergSeq"] for x in load4("01_paris_dans_sa_splendeur_100_stones_verified.json")["summary"]["heidelbergBindingOrderSwaps"]}
     plates = []
     for p in d["plates100"]:
-        st = {"confirmed_benoist_or_coauthor": "confirmed", "confirmed_non_benoist_coauthor": "non_benoist"}.get(p["authorshipStatus"], "pending")
         key = p["plateKey"]
+        q = s4[key]
+        st = "non_benoist" if q["isNonBenoistPlate"] else "confirmed"
         fid, link = None, None
         m = re.fullmatch(r"(\d+)", key)
         if m and f"al-p{int(m[1]):03d}" in existing:
             fid, link = fund_link(existing[f"al-p{int(m[1]):03d}"])
-        stone, note = PARIS_STONE.get(key, (p.get("confirmedCreditOrSource"), None))
-        stone = stone or p.get("confirmedCreditOrSource")
-        plates.append({"k": key, "n": p["plateNumberLabel"], "t": p["printedTitle"], "part": f"v{p['volume']}", "sec": p["chapter"], "tp": p["correspondingTextPage"], "type": p["plateType"],
-                       "img": {"t": "iiif", "s": p["iiifImageServiceUrl"], "w": p["pixelWidth"], "h": p["pixelHeight"], "page": p["heidelbergViewerUrl"], "lic": "Public Domain Mark 1.0"},
-                       "au": {"status": st, "stone": stone, "role": None, "note": note, "basis": "подпись на камне подтверждена по источнику" if st != "pending" else "подпись на камне не прочитана: нужно увеличение"},
-                       "fund": fid, "link": link})
+        note = None
+        if key in swaps:
+            note = f"В экземпляре Heidelberg этот лист переплетён не по порядку (позиция {swaps[key]}); порядок здесь по напечатанному номеру."
+        basis = "подпись на камне прочитана по скану Heidelberg (пакет Stage 4); " + (S4_CHECKED[key] if key in S4_CHECKED else "нами независимо не сверено")
+        au = {"status": st, "stone": q["verbatimStoneCredit"], "drawer": names(q["roles"].get("drawer")), "lith": names(q["roles"].get("lithographer")), "figs": names(q["roles"].get("figures")),
+              "role": q["benoistParticipation"], "note": note, "basis": basis, "checked": key in S4_CHECKED}
+        row = {"k": key, "n": p["plateNumberLabel"], "t": p["printedTitle"], "part": f"v{p['volume']}", "sec": p["chapter"], "tp": p["correspondingTextPage"], "type": "map_plate" if q["entityType"] == "cartographic_map_plate" else p["plateType"],
+               "img": {"t": "iiif", "s": p["iiifImageServiceUrl"], "w": p["pixelWidth"], "h": p["pixelHeight"], "page": p["heidelbergViewerUrl"], "lic": "Public Domain Mark 1.0"}, "au": au, "fund": fid, "link": link}
+        if key == "65":
+            row["variants"] = [
+                {"label": "Экземпляр Heidelberg (Paris, quai des Augustins, 55)", "stone": q["verbatimStoneCredit"], "verified": True, "how": "прочитано нами на скане: «Félix Benoist del. Bachelier lith. Fig. par Bayot.», адрес «Nantes, lith. Charpentier, Edit. Paris, quai des Augustins, 55»", "url": p["heidelbergViewerUrl"]},
+                {"label": "BnF, Collection De Vinck 15575 (адрес quai Conti, 3)", "stone": "A. Mathieu lith.", "verified": False, "how": "по пакету Stage 4; страницу BnF проверить не удалось (доступ закрыт защитой сайта)", "url": "https://gallica.bnf.fr/ark:/12148/btv1b53018698v"}]
+            row["variants_note"] = "Один рисунок Феликса Бенуа литографирован на двух разных камнях. Метка «65» в манифесте Heidelberg у канваса 0103 относится к странице текста (с. 65), а не ко второму варианту планши."
+        plates.append(row)
     hc = json.loads((ROOT / "data/library/heidelberg-covers.json").read_text(encoding="utf-8"))
     covers = []
     for v, vol in hc["volumes"].items():

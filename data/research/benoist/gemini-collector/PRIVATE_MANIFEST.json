@@ -86,6 +86,30 @@
    "sha256": "b794c89d0d06d4d824f658ad302ad0a66043ca559062c7616373c0b1d802c7cf",
    "bytes": 147043,
    "reason": "generator with embedded auction records and geometry blocks"
+  },
+  {
+   "path": "stage4/docs/01_BENOIST_CATALOGUE_RAISONNE_STAGE4_REPORT.original.md",
+   "sha256": "fef5976290f21aa5da520ff8702a6dc266dc01f9432a0be46831c0305d770908",
+   "bytes": 15119,
+   "reason": "untouched report incl. auction price lines"
+  },
+  {
+   "path": "stage4/packages/benoist-catalogue-raisonne/05_separate_research_packages_index.json",
+   "sha256": "03f60a5f44db413918454638787f7cf69678c0b9d2d68da9b24a18f69838c174",
+   "bytes": 2009,
+   "reason": "index of the private market/geometry packages (names auction records)"
+  },
+  {
+   "path": "stage4/public/research-lab/benoist-catalogue-raisonne.json",
+   "sha256": "103e45916f9482cb5b11d102177777b6798547fcd3c5265d71fd0aabfacf1dc9",
+   "bytes": 138000,
+   "reason": "UI copy of the catalogue with market references"
+  },
+  {
+   "path": "stage4/scripts/build-benoist-catalogue-raisonne.mjs",
+   "sha256": "2637ba6d218a99cdd5b8c06250de7e6081af06123893533e288def110aab3836",
+   "bytes": 92942,
+   "reason": "generator embedding market references"
   }
  ],
  "redacted_public_file": {
@@ -97,6 +121,13 @@
   "original_private_copy": "stage1/data/01_flagship_catalogue_raisonne_stage1.original.json"
  },
  "redacted_reports": [
+  {
+   "path": "stage4/docs/01_BENOIST_CATALOGUE_RAISONNE_STAGE4_REPORT.md",
+   "lines_replaced": 5,
+   "original_sha256": "fef5976290f21aa5da520ff8702a6dc266dc01f9432a0be46831c0305d770908",
+   "public_sha256": "7c406a5ec45bbb8ee72ee7718b9a5e4ade2cd484c5048d991102f4e451422e2f",
+   "original_private_copy": "stage4/docs/01_BENOIST_CATALOGUE_RAISONNE_STAGE4_REPORT.original.md"
+  },
   {
    "path": "stage3/docs/benoist-complete-albums/01_BENOIST_COMPLETE_ALBUMS_STAGE3_REPORT.md",
    "lines_replaced": 7,

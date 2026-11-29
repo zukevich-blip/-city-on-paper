@@ -37,12 +37,15 @@ MOVE = {
     "stage3/packages/benoist-complete-albums/07_verified_auction_lots_direct_urls.json": "auction/dealer lots with prices and direct lot URLs",
     "stage3/packages/benoist-complete-albums/08_geometry_dossiers_reproducible_math.json": "geometry dossiers: control points, vanishing lines, computed hypotheses (epistemicStatus=hypothesis)",
     "stage3/scripts/build-benoist-complete-albums.mjs": "generator with embedded auction records and geometry blocks",
+    "stage4/packages/benoist-catalogue-raisonne/05_separate_research_packages_index.json": "index of the private market/geometry packages (names auction records)",
+    "stage4/public/research-lab/benoist-catalogue-raisonne.json": "UI copy of the catalogue with market references",
+    "stage4/scripts/build-benoist-catalogue-raisonne.mjs": "generator embedding market references",
 }
 REDACT_FIELD = "auctionAndAntiquarianRecords"
 # top-level keys dropped from a public JSON (the untouched original goes to the private tier)
 DROP_KEYS = {"stage3/packages/benoist-complete-albums/04_rome_dans_sa_grandeur_reconstruction.json": ["libraryAndAuctionEvidence", "totals"],
              "stage3/packages/benoist-complete-albums/05_bretagne_contemporaine_reconstruction.json": ["collationSources"]}
-REDACT_MD = ["stage3/docs/benoist-complete-albums/01_BENOIST_COMPLETE_ALBUMS_STAGE3_REPORT.md", "stage1/01_BENOIST_GRAND_COLLECTOR_STAGE1_REPORT.md", "stage2/01_BENOIST_DEEP_ATLAS_STAGE2_REPORT.md"]
+REDACT_MD = ["stage4/docs/01_BENOIST_CATALOGUE_RAISONNE_STAGE4_REPORT.md", "stage3/docs/benoist-complete-albums/01_BENOIST_COMPLETE_ALBUMS_STAGE3_REPORT.md", "stage1/01_BENOIST_GRAND_COLLECTOR_STAGE1_REPORT.md", "stage2/01_BENOIST_DEEP_ATLAS_STAGE2_REPORT.md"]
 PRICE_LINE = re.compile(r"€|auction|аукцион|Sotheby|Tajan|Drouot|Christie|Osenat|lot\b|молоток", re.I)
 MD_NOTE = "_[строка с ценами/оценками аукционов перенесена в приватный контур, см. PRIVATE_MANIFEST.json]_"
 

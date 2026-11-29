@@ -42,7 +42,11 @@ const info = (id) => JSON.stringify({ "@context": "http://iiif.io/api/image/2/co
     const z1 = await page.evaluate(() => window.__osd.viewport.getZoom());
     check(`${v.name}: reader opens OpenSeadragon on the IIIF service of that plate and zooms`, z1 > z0 && reqs.some((u) => /audiganne1861bd1%3A00_016_r_Planche_06\.jpg\/info\.json/.test(u)), `${z0}->${z1}`);
     const au = await page.locator(".lib-au").innerText();
-    check(`${v.name}: membership is shown apart from authorship; an unread stone signature is not turned into Benoist`, /Принадлежность ≠ авторство/i.test(au) && /не установлен/.test(au) && !/Рисунок|Литография|Роль Бенуа/.test(au));
+    check(`${v.name}: membership is shown apart from authorship; the stone credit comes from the package and says we did not check it ourselves`, /Принадлежность ≠ авторство/i.test(au) && /Подпись на камне/.test(au) && /независимо ещё не сверена/.test(au) && /Рисунок/.test(au));
+    await page.goto(base + "#/library/paris-dans-sa-splendeur/65", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".lib-var");
+    const var65 = await page.locator(".lib-var").innerText();
+    check(`${v.name}: plate 65 shows both stones, what we read ourselves and what we could not verify, and that canvas «65» is a text page`, /Bachelier/.test(var65) && /Mathieu/.test(var65) && /Проверено нами/.test(var65) && /Не проверено нами/.test(var65) && /странице текста/.test(var65));
+    await page.goto(base + "#/library/paris-dans-sa-splendeur/6", { waitUntil: "domcontentloaded" }); await page.waitForFunction(() => /PLANCHE 6\./i.test(document.querySelector("#libH")?.textContent || ""));
     check(`${v.name}: reader links to the museum card and to My collection, rights and holder are stated`, (await page.locator('a[href="#/art/al-p006"]').count()) === 1 && (await page.locator(".mine-btn").count()) === 2 && /Public Domain Mark/.test(await page.locator("#app, main, body").first().innerText()));
     check(`${v.name}: reader fits the screen width and the dock does not hide the viewer buttons`, (await noScroll()) && (await page.locator(".lsv-bar button").first().boundingBox()).height >= 36);
     if (shots) await page.screenshot({ path: `${shots}/${v.name}-library-reader.png`, fullPage: true });
