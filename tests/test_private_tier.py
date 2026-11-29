@@ -16,14 +16,14 @@ def test_private_tier_verify_passes():
 
 def test_no_price_fields_left_in_tracked_gemini_files():
     out = subprocess.run(["git", "ls-files", "data/research/benoist/gemini-collector", "data/collection"], cwd=ROOT, capture_output=True, text=True).stdout.split()
-    banned = ("realizedPrice", "estimateLow", "askingPrice", "lotNumber")
+    banned = ("realizedPrice", "estimateLow", "askingPrice", "lotNumber", "\"realized\"", "\"estimate\"", "Drouot", "adjugé")
     hits = []
     for rel in out:
         p = ROOT / rel
         if p.suffix in (".json", ".md", ".mjs") and p.exists():
             txt = p.read_text(encoding="utf-8", errors="ignore")
-            # the builders (.mjs) are code that names the fields; data and reports must not carry values
-            if p.suffix != ".mjs" and any(b in txt for b in banned):
+            # generators (.mjs) embed the sale texts too, so they are private-tier as well
+            if any(b in txt for b in banned):
                 hits.append(rel)
             if p.suffix == ".md" and "€" in txt:
                 hits.append(rel + " (€)")

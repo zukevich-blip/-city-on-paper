@@ -21,6 +21,8 @@ for x in range(0, 3000, 50):
 ex = Image.Exif(); ex[0x010F] = "SecretCameraMaker"; ex[0x8825] = {1: "N", 2: (48.0, 51.0, 12.0), 3: "E", 4: (2.0, 17.0, 40.0)}
 im.save(sys.argv[1] + "/gps.jpg", "JPEG", exif=ex)
 Image.new("RGB", (400, 300), (10, 80, 160)).save(sys.argv[1] + "/blue.png")
+for i, c in enumerate([(160, 40, 40), (40, 160, 40), (200, 200, 20)]): Image.new("RGB", (400 + 10 * i, 300), c).save(sys.argv[1] + f"/c{i}.png")
+Image.new("RGB", (350, 250), (90, 20, 140)).save(sys.argv[1] + "/green.png")
 open(sys.argv[1] + "/fake.jpg", "w").write("this is not an image")
 open(sys.argv[1] + "/x.svg", "w").write("<svg xmlns='http://www.w3.org/2000/svg'><script>alert(1)</script></svg>")
 `, tmp]);
@@ -51,7 +53,7 @@ const hasGps = (buf) => buf.includes(Buffer.from("Exif")) || buf.includes(Buffer
     check(`${v.name}: SVG is refused (script-carrying format)`, (await dbCount()) === 1);
     await page.setInputFiles(".mpadd", { name: "huge.jpg", mimeType: "image/jpeg", buffer: Buffer.alloc(31e6) }); await page.waitForFunction(() => /больше 30/.test(document.getElementById("mMsg").textContent));
     check(`${v.name}: a file over 30 MB is refused before decoding`, (await dbCount()) === 1);
-    for (let i = 0; i < 3; i++) { await page.setInputFiles(".mpadd", path.join(tmp, "blue.png")); await page.waitForFunction((n) => document.querySelectorAll(".mph img").length === n, i + 2); }
+    for (let i = 0; i < 3; i++) { await page.setInputFiles(".mpadd", path.join(tmp, `c${i}.png`)); await page.waitForFunction((n) => document.querySelectorAll(".mph img").length === n, i + 2); }
     check(`${v.name}: per-item limit of 4 photos hides the add button`, (await page.locator(".mph img").count()) === 4 && (await page.locator(".mpadd").count()) === 0);
     if (shots) await page.screenshot({ path: `${shots}/${v.name}-mine-photos.png`, fullPage: true });
     // backup with photos
@@ -73,16 +75,34 @@ const hasGps = (buf) => buf.includes(Buffer.from("Exif")) || buf.includes(Buffer
     await page.waitForFunction(() => document.querySelectorAll(".mph img").length === 4);
     check(`${v.name}: importing the photo-less file keeps the existing photos`, (await page.locator(".mph img").count()) === 4);
     // hostile v2 file: svg data URL, bad base64, oversize, bad id, and a valid photo to prove partial acceptance
-    const good = exp.photos[0];
+    const b64 = (f, mime) => `data:${mime};base64,` + fs.readFileSync(path.join(tmp, f)).toString("base64");
+    const rowsOf = () => page.evaluate(() => new Promise((res) => { const r = indexedDB.open("cop-mine-photos", 1); r.onsuccess = () => { const q = r.result.transaction("photos").objectStore("photos").getAll(); q.onsuccess = async () => { const out = []; for (const x of q.result) { const buf = new Uint8Array(await x.blob.arrayBuffer()); let s = ""; for (let i = 0; i < Math.min(buf.length, 4000); i++) s += String.fromCharCode(buf[i]); out.push({ id: x.id, w: x.w, h: x.h, size: x.blob.size, exif: /Exif|SecretCameraMaker|GPS/.test(s) }); } r.result.close(); res(out); }; }; }));
+    const before = await rowsOf(), victim = before[0];
     const evil = { v: 2, kind: "city-on-paper-my-collection", items: [{ id: "evil1", title: "Evil", status: "have", photos: ["pevil0001", "pevil0002", "pevil0003", "pgood0001", "../x"] }],
       photos: [{ id: "pevil0001", data: "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=" }, { id: "pevil0002", data: "data:image/jpeg;base64,@@@not-base64@@@" }, { id: "pevil0003", data: "data:image/jpeg;base64," + "A".repeat(1_300_000) },
-        { id: "pgood0001", w: good.w, h: good.h, data: good.data }, { id: "../x", data: good.data }] };
+        { id: "pgood0001", w: 350, h: 250, data: b64("green.png", "image/png") }, { id: "../x", data: b64("green.png", "image/png") }] };
     const ef = path.join(tmp, `${v.name}-evil.json`); fs.writeFileSync(ef, JSON.stringify(evil));
-    await page.setInputFiles("#mImport", ef); await page.waitForFunction(() => /новых 1.*фото 1.*отклонено 4/.test(document.getElementById("mMsg").textContent));
+    await page.setInputFiles("#mImport", ef); await page.waitForFunction(() => /новых 1.*фото 1.*отклонено 3/.test(document.getElementById("mMsg").textContent));
     check(`${v.name}: hostile backup — SVG, bad base64, oversize and bad ids are rejected, the one valid photo is kept`, (await dbCount()) === 5, await status());
+    // D3: a file whose photo id equals an existing id must not overwrite that photo
+    const clash = { v: 2, kind: "city-on-paper-my-collection", items: [{ id: "evil2", title: "Clash", status: "have", photos: [victim.id] }], photos: [{ id: victim.id, w: 1, h: 1, data: b64("green.png", "image/png") }] };
+    const cf = path.join(tmp, `${v.name}-clash.json`); fs.writeFileSync(cf, JSON.stringify(clash));
+    await page.setInputFiles("#mImport", cf); await page.waitForFunction(() => /новых 1/.test(document.getElementById("mMsg").textContent) && /Clash/.test(document.body.innerText));
+    const after = await rowsOf(), v2 = after.find((r) => r.id === victim.id);
+    check(`${v.name}: an imported photo never overwrites an existing one (same id in the file)`, v2 && v2.w === victim.w && v2.size === victim.size, JSON.stringify({ victim, v2 }));
+    // D1: imported photos are re-encoded: camera and GPS metadata do not survive an import
+    const ex = { v: 2, kind: "city-on-paper-my-collection", items: [{ id: "evil3", title: "Exif", status: "have", photos: ["pexif0001"] }], photos: [{ id: "pexif0001", w: 3000, h: 2000, data: b64("gps.jpg", "image/jpeg").slice(0, 1_190_000) }] };
+    const gj = fs.readFileSync(path.join(tmp, "gps.jpg")); if (gj.length * 1.34 < 1_190_000) { fs.writeFileSync(path.join(tmp, "ex.json"), JSON.stringify({ ...ex, photos: [{ ...ex.photos[0], data: b64("gps.jpg", "image/jpeg") }] }));
+      await page.setInputFiles("#mImport", path.join(tmp, "ex.json")); await page.waitForFunction(() => /Exif/.test(document.body.innerText));
+      check(`${v.name}: imported photos are re-encoded, camera and GPS metadata are dropped`, (await rowsOf()).every((r) => !r.exif)); }
+    // D2: photos no item points at are never stored (no orphans filling the cap)
+    const orphans = { v: 2, kind: "city-on-paper-my-collection", items: [], photos: Array.from({ length: 20 }, (_, i) => ({ id: "porph" + String(i).padStart(4, "0"), data: b64("green.png", "image/png") })) };
+    const before2 = (await dbCount()); fs.writeFileSync(path.join(tmp, "orph.json"), JSON.stringify(orphans));
+    await page.setInputFiles("#mImport", path.join(tmp, "orph.json")); await page.waitForFunction(() => /Загружено: новых 0/.test(document.getElementById("mMsg").textContent));
+    check(`${v.name}: unreferenced photos in a backup are not stored (no orphan blobs)`, (await dbCount()) === before2);
     // removing a photo and an item cleans storage
     await page.locator(".mpdel").first().click(); await page.waitForFunction(() => /Фото убрано/.test(document.getElementById("mMsg").textContent));
-    check(`${v.name}: «Убрать фото» deletes the blob`, (await dbCount()) === 4);
+    check(`${v.name}: «Убрать фото» deletes the blob`, (await dbCount()) === before2 - 1);
     while ((await page.locator(".mdel").count()) > 0) { const n = await page.locator(".mdel").count(); await page.locator(".mdel").first().click(); await page.waitForFunction((n) => document.querySelectorAll(".mdel").length === n - 1, n); }
     check(`${v.name}: removing the entries deletes their photos`, (await dbCount()) === 0);
     check(`${v.name}: nothing went over the network`, external.length === 0, external.slice(0, 3).join(","));

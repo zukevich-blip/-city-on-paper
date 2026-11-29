@@ -10,16 +10,34 @@
    "reason": "untouched report incl. auction price lines"
   },
   {
+   "path": "stage1/build-benoist-grand-collector-stage1.mjs",
+   "sha256": "12500c862a17a300e8b9ba097fc239b7d63076af0b398a1fe864b73bd69f29a8",
+   "bytes": 78049,
+   "reason": "generator with embedded auction price strings and sale-house texts"
+  },
+  {
    "path": "stage1/data/01_flagship_catalogue_raisonne_stage1.original.json",
    "sha256": "1dc2ac4acff80cb5709bad6442d9b90d68e8b84a394cfec495779557be602f63",
    "bytes": 407971,
    "reason": "untouched Stage 1 catalogue including auction/antiquarian record text"
   },
   {
+   "path": "stage1/data/03_benoist_complete_albums_and_editions.json",
+   "sha256": "6173be719dc3b675dd0af20de2bf057fcd22d91e77b7bd7201fda5f9a91e8fac",
+   "bytes": 14187,
+   "reason": "album/edition sheet with auction estimates and hammer prices (estimate/realized fields)"
+  },
+  {
    "path": "stage2/01_BENOIST_DEEP_ATLAS_STAGE2_REPORT.original.md",
    "sha256": "e967360b22e7ef263f5718a5df9b485c70ab4b522662173bbf5ed4f4979d61d6",
    "bytes": 11325,
    "reason": "untouched report incl. auction price lines"
+  },
+  {
+   "path": "stage2/build-benoist-deep-atlas.mjs",
+   "sha256": "8c48d118e7d24924c8e84f6b1fe7aa3ecdb200a3913f67dabf14eb5416cfa212",
+   "bytes": 80905,
+   "reason": "generator with embedded auction records and computed-geometry (isEstablishedFact=false) blocks"
   },
   {
    "path": "stage2/data/02_historical_geometry_perspective_atlas.json",

@@ -29,6 +29,10 @@ MOVE = {
         "auction/dealer price records (hammer prices, estimates, lots) quoted from third-party sale pages; owner rule: no unverified prices as facts",
     "stage2/data/02_historical_geometry_perspective_atlas.json":
         "computed coordinates/azimuths/focal estimates flagged isEstablishedFact=false; owner rule: no computed coordinates as facts",
+    "stage1/data/03_benoist_complete_albums_and_editions.json":
+        "album/edition sheet with auction estimates and hammer prices (estimate/realized fields)",
+    "stage1/build-benoist-grand-collector-stage1.mjs": "generator with embedded auction price strings and sale-house texts",
+    "stage2/build-benoist-deep-atlas.mjs": "generator with embedded auction records and computed-geometry (isEstablishedFact=false) blocks",
 }
 REDACT_FIELD = "auctionAndAntiquarianRecords"
 REDACT_MD = ["stage1/01_BENOIST_GRAND_COLLECTOR_STAGE1_REPORT.md", "stage2/01_BENOIST_DEEP_ATLAS_STAGE2_REPORT.md"]

@@ -828,7 +828,7 @@ async function init(){
     if (!userMode) view = place?.guide_view === "originals" && document.body.classList.contains("guided") ? "originals" : "slider";
     return loadPair(id);
   };
-  const onLoadError = err => { $("verdict").textContent = t("loadErr") + err; };
+  const onLoadError = err => { $("stage").removeAttribute("aria-busy"); $("verdict").textContent = t("loadErr") + err; };
   sel.onchange = () => show(sel.value).catch(onLoadError);
   window.addEventListener("hashchange", (ev) => {
     // read the id from the event, not from location: a finishing load of an older pair rewrites location.hash with replaceState

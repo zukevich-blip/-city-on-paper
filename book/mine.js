@@ -40,6 +40,7 @@
   }
   const toUrl = (blob) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(blob); });
   const fromUrl = (u) => { const m = DURL.exec(u); if (!m) return null; const bin = atob(u.slice(u.indexOf(",") + 1)), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: "image/" + m[1] }); };
+  const digest = async (blob) => { try { const b = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer()); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); } catch (e) { return ""; } };
   const fmtMB = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + " МБ";
   const markBackup = () => { try { localStorage.setItem(BACKUP_KEY, new Date().toISOString().slice(0, 10)); } catch (e) { /* ignore */ } };
   const lastBackup = () => { try { return localStorage.getItem(BACKUP_KEY) || ""; } catch (e) { return ""; } };
@@ -64,7 +65,7 @@
       if (!info) return;
       if (!(await B.minePhotos.available())) { info.hidden = false; info.textContent = "Фото листов недоступны: этот браузер не даёт сохранять данные сайта (приватный режим?). Описания листов работают."; return; }
       let rows = []; try { rows = await pAll(); } catch (e) { /* ignore */ }
-      const byId = new Map(rows.map((r) => [r.id, r])), urls = [];
+      (window.__mineUrls || []).forEach((u) => URL.revokeObjectURL(u)); const byId = new Map(rows.map((r) => [r.id, r])), urls = window.__mineUrls = [];
       let est = ""; try { if (navigator.storage && navigator.storage.estimate) { const q = await navigator.storage.estimate(); est = ` Занято сайтом: ${fmtMB(q.usage || 0)} из ~${fmtMB(q.quota || 0)}.`; } } catch (e) { /* ignore */ }
       const last = lastBackup();
       info.hidden = false;
@@ -79,7 +80,7 @@
         box.querySelectorAll(".mpdel").forEach((b) => b.addEventListener("click", async () => { const d2 = load(), x = d2.items.find((y) => y.id === b.dataset.id); if (x) { x.photos = (x.photos || []).filter((i) => i !== b.dataset.p); x.updated = Date.now(); save(d2); } await pDel(b.dataset.p).catch(() => {}); draw("Фото убрано."); }));
         box.querySelectorAll(".mpadd").forEach((inp) => inp.addEventListener("change", async () => {
           const file = inp.files[0]; inp.value = ""; if (!file) return;
-          try { const { blob, w, h } = await normalize(file), id = pid(); await pPut({ id, blob, w, h, added: Date.now() });
+          try { const { blob, w, h } = await normalize(file), id = pid(); await pPut({ id, blob, w, h, hash: await digest(blob), added: Date.now() });
             try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) { /* ignore */ }
             const d2 = load(), x = d2.items.find((y) => y.id === inp.dataset.id); if (x) { x.photos = [...(x.photos || []), id].slice(0, MAXP_ITEM); x.updated = Date.now(); save(d2); } draw("Фото сохранено в этом браузере. Скачайте копию с фото, чтобы не потерять."); }
           catch (err) { draw(err && err.message && !/^(no-idb|idb|tx)$/.test(err.message) ? err.message : "Не удалось сохранить фото: нет места или браузер запрещает хранение."); }
@@ -106,7 +107,7 @@
       document.getElementById("mForm").addEventListener("submit", (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const d2 = load(); if (d2.items.length >= MAX) return draw("Предел записей достигнут."); d2.items.push(clean({ ...f, h: f.h.replace(",", "."), w: f.w.replace(",", "."), status: "have" })); save(d2); draw("Добавлено."); });
       document.querySelectorAll(".mdel").forEach((b) => b.addEventListener("click", async () => { const d2 = load(), gone = d2.items.find((x) => x.id === b.dataset.id); d2.items = d2.items.filter((x) => x.id !== b.dataset.id); save(d2); if (gone) for (const i of gone.photos || []) await pDel(i).catch(() => {}); draw("Убрано."); }));
       document.querySelectorAll(".mlink").forEach((b) => b.addEventListener("click", () => { const d2 = load(), it = d2.items.find((x) => x.id === b.dataset.id); if (it) { it.fund = b.dataset.f; it.updated = Date.now(); save(d2); } draw("Связано по вашему подтверждению."); }));
-      document.getElementById("mClear").addEventListener("click", () => { if (confirm("Удалить всю вашу коллекцию и фото из этого браузера? Скачанные файлы это не затронет.")) { save({ v: 1, items: [] }); pClear().catch(() => {}).then(() => draw("Очищено.")); } });
+      document.getElementById("mClear").addEventListener("click", () => { if (confirm("Удалить всю вашу коллекцию и фото из этого браузера? Скачанные файлы это не затронет.")) { save({ v: 1, items: [] }); pClear().then(() => draw("Очищено."), () => draw("Описания удалены, но фото стереть не удалось: очистите данные сайта в настройках браузера.")); } });
       document.getElementById("mExport").addEventListener("click", () => { const blob = new Blob([JSON.stringify({ v: 1, kind: "city-on-paper-my-collection", exported: new Date().toISOString().slice(0, 10), items: load().items.map((x) => ({ ...x, photos: [] })) }, null, 1)], { type: "application/json" }); saveBlob(blob, `moya-kollekciya-${new Date().toISOString().slice(0, 10)}.json`); markBackup(); draw("Файл коллекции скачан (без фото)."); });
       document.getElementById("mExportP").addEventListener("click", async () => { try { const d2 = load(), rows = (await pAll()).filter((r) => d2.items.some((x) => (x.photos || []).includes(r.id))), photos = [];
           for (const r of rows) photos.push({ id: r.id, w: r.w, h: r.h, data: await toUrl(r.blob) });
@@ -114,14 +115,18 @@
       document.getElementById("mImport").addEventListener("change", async (e) => {
         const f = e.target.files[0]; e.target.value = ""; if (!f) return; if (f.size > MAXIMPORT) return draw("Файл слишком большой.");
         try { const j = JSON.parse(await f.text()); if (!j || ![1, 2].includes(j.v) || !Array.isArray(j.items)) throw new Error("format"); const d2 = load(); let add = 0, upd = 0, ph = 0, badPh = 0;
-          const stored = new Set(); let have = 0; try { have = (await pAll()).length; } catch (er) { have = MAXP; }
-          if (j.v === 2 && Array.isArray(j.photos)) for (const r of j.photos.slice(0, MAXP)) {
-            try { if (!r || !PID.test(r.id) || typeof r.data !== "string" || r.data.length > MAXB64 || have >= MAXP) { badPh++; continue; }
-              const blob = fromUrl(r.data); if (!blob) { badPh++; continue; } const bmp = await decode(blob); if (!(bmp.width || bmp.naturalWidth)) { badPh++; continue; } if (bmp.close) bmp.close();
-              await pPut({ id: r.id, blob, w: Math.min(12000, Number(r.w) || 0), h: Math.min(12000, Number(r.h) || 0), added: Date.now() }); stored.add(r.id); have++; ph++; } catch (er) { badPh++; }
+          const byId = new Map(); if (j.v === 2 && Array.isArray(j.photos)) for (const r of j.photos.slice(0, MAXP)) if (r && PID.test(r.id) && typeof r.data === "string" && r.data.length <= MAXB64) byId.set(r.id, r.data);
+          let rows = []; try { rows = await pAll(); } catch (er) { rows = []; }
+          const remap = new Map(), want = [];
+          for (const raw of j.items.slice(0, MAX)) { if (raw && typeof raw === "object") for (const id of clean(raw).photos) { if (!byId.has(id)) badPh++; else if (!want.includes(id)) want.push(id); } }
+          for (const old of want) {  // only photos an imported item points at; always re-encoded (drops metadata) and stored under a new id (never overwrites)
+            try { const blob = fromUrl(byId.get(old)); if (!blob) { badPh++; continue; } const n = await normalize(blob), hash = await digest(n.blob), same = rows.find((r) => r.hash && r.hash === hash);
+              if (same) { remap.set(old, same.id); continue; } if (rows.length >= MAXP) { badPh++; continue; }
+              const rec = { id: pid(), blob: n.blob, w: n.w, h: n.h, hash, added: Date.now() }; await pPut(rec); rows.push(rec); remap.set(old, rec.id); ph++; } catch (er) { badPh++; }
           }
-          for (const raw of j.items.slice(0, MAX)) { if (!raw || typeof raw !== "object") continue; const x = clean(raw), cur = d2.items.find((y) => y.id === x.id), pics = x.photos.filter((i) => stored.has(i));
+          for (const raw of j.items.slice(0, MAX)) { if (!raw || typeof raw !== "object") continue; const x = clean(raw), cur = d2.items.find((y) => y.id === x.id), pics = x.photos.map((i) => remap.get(i)).filter(Boolean);
             if (!cur) { if (d2.items.length < MAX) { x.photos = pics; d2.items.push(x); add++; } } else { if (x.updated > cur.updated) { const keep = cur.photos || []; Object.assign(cur, x); cur.photos = keep; upd++; } cur.photos = [...new Set([...(cur.photos || []), ...pics])].slice(0, MAXP_ITEM); } }
+          const used = new Set(d2.items.flatMap((x) => x.photos || [])); for (const r of rows) if (!used.has(r.id)) await pDel(r.id).catch(() => {});  // no orphan blobs
           save(d2); draw(`Загружено: новых ${add}, обновлено ${upd}${j.v === 2 ? `, фото ${ph}${badPh ? `, отклонено ${badPh}` : ""}` : ""}.`); } catch (err) { draw("Файл не похож на файл коллекции этого музея."); }
       });
       photoPass(d);

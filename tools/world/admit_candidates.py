@@ -60,6 +60,8 @@ def main() -> int:
     for x in v["records"]:
         if x["verdict"] != "ADMIT":
             continue
+        if re.search(r"\bBenois\b(?!\s+t)", x["file"]):  # 'Benois tBayot' is a typo for 'Benoist' (Artist field agrees); a bare 'Benois' is the Benois family spelling
+            continue  # file name spells 'Benois' (Benois family/Russian architect possible): identity too weak to admit without a human check
         who = "Félix Benoist" if x["person_claimed"] == "felix" else "Philippe Benoist"
         credit = re.sub(r"\s+", " ", x.get("credit") or "")[:90]
         artist = re.sub(r"\s+", " ", x.get("author_field") or "")
