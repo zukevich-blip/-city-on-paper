@@ -927,6 +927,18 @@
      "confidence": null,
      "file": "flat.json"
     }
+   ],
+   "mount": [
+    {
+     "height_mm": 326.0,
+     "width_mm": 525.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320050912/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
    ]
   },
   "edition": [
@@ -963,6 +975,18 @@
     {
      "height_mm": 315.0,
      "width_mm": 453.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320074413/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 325.0,
+     "width_mm": 497.0,
      "source_url": "https://apicollections.parismusees.paris.fr/iiif/320074413/manifest",
      "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
      "source_credibility": "institutional",
@@ -3041,6 +3065,18 @@
     {
      "height_mm": 305.0,
      "width_mm": 414.0,
+     "source_url": "https://apicollections.parismusees.paris.fr/iiif/320089731/manifest",
+     "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+     "source_credibility": "institutional",
+     "needs_review": false,
+     "confidence": null,
+     "file": "flat.json"
+    }
+   ],
+   "mount": [
+    {
+     "height_mm": 325.0,
+     "width_mm": 500.0,
      "source_url": "https://apicollections.parismusees.paris.fr/iiif/320089731/manifest",
      "source_name": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
      "source_credibility": "institutional",

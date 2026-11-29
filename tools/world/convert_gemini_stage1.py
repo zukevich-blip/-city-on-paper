@@ -10,7 +10,7 @@ import re
 import sys
 from pathlib import Path
 
-PAIR = re.compile(r"(Oeuvre|Œuvre|Montage|Support|sheet|Sheet|image|Image|plate|Plate|Feuille|Trait carr[ée]|Cuvette)\s*-?\s*(Hauteur|Height)\s*([\d.,]+)\s*(cm|in|mm)?\s*;?\s*\1\s*-?\s*(Largeur|Width)\s*([\d.,]+)\s*(cm|in|mm)?", re.I)
+PAIR = re.compile(r"(Oeuvre|Œuvre|Montage(?: du mus[ée]e)?|Support|sheet|Sheet|image|Image|plate|Plate|Feuille|Trait carr[ée]|Cuvette)\s*-?\s*(Hauteur|Height)\s*([\d.,]+)\s*(cm|in|mm)?\s*;?\s*\1\s*-?\s*(Largeur|Width)\s*([\d.,]+)\s*(cm|in|mm)?", re.I)
 # Paris Musées labels: Oeuvre = the work as measured by the museum (image area or sheet NOT stated -> "work"); Montage = mount; Feuille = sheet; Trait carré = image frame line; Cuvette = plate mark
 BASIS = {"oeuvre": "work", "œuvre": "work", "image": "image", "trait carré": "image", "trait carre": "image", "montage": "mount", "support": "mount", "sheet": "sheet", "feuille": "sheet", "plate": "plate", "cuvette": "plate"}
 UNIT = {"cm": 10.0, "in": 25.4, "mm": 1.0, None: 10.0}
@@ -20,7 +20,7 @@ def measurements(raw: str | None) -> list[tuple[str, float, float]]:
     out = []
     for m in PAIR.finditer(raw or ""):
         k = UNIT.get((m[4] or m[7] or "").lower() or None, 10.0)
-        out.append((BASIS[m[1].lower()], round(float(m[3].replace(",", ".")) * k, 1), round(float(m[6].replace(",", ".")) * k, 1)))
+        out.append((BASIS["montage" if m[1].lower().startswith("montage") else m[1].lower()], round(float(m[3].replace(",", ".")) * k, 1), round(float(m[6].replace(",", ".")) * k, 1)))
     return out
 
 
