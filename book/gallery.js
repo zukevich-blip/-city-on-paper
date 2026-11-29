@@ -197,6 +197,25 @@
       <dl class="facts"><dt>Название</dt><dd>${E(w.to)}</dd><dt>Автор</dt><dd>${E(w.a)}</dd><dt>Дата</dt><dd>${E(w.d || "в записи не указана")}</dd><dt>Музей</dt><dd>${E(w.m)}, ${E(w.n)}</dd><dt>Права</dt><dd>${E(B.rightsShort(w.r))}</dd><dt>Оригинал</dt><dd><a href="${E(B.safe(w.u))}" target="_blank" rel="noopener">запись в музее ↗</a></dd></dl>
       ${related(g, w).map(([t, l]) => `<h2>${E(t)}</h2><div class="rail" role="list">${l.map((x) => `<a role="listitem" class="gt rt" href="#/art/${E(x.id)}"><img src="${E(x.th)}" alt="${E(ruTitle(x))}" loading="lazy" width="150" height="${Math.round(150 * x.h / x.w)}"><span class="gcap"><b>${E(B.cut(ruTitle(x), 30))}</b></span></a>`).join("")}</div>`).join("")}
       ${B.dock(nx ? { href: "#/art/" + nx.id, t: B.cut(ruTitle(nx), 24), small: "Дальше" } : { href: "#/gallery", t: "В галерею" }, pv ? { href: "#/art/" + pv.id, t: B.cut(ruTitle(pv), 20) } : { href: "#/gallery", t: "Галерея" })}</div>`;
+    const similar = document.createElement("button");
+    similar.type = "button";
+    similar.className = "btn ghost";
+    similar.textContent = "Похожие изображения";
+    const panel = document.createElement("section");
+    panel.hidden = true;
+    panel.setAttribute("aria-live", "polite");
+    const sidebar = document.querySelector(".artctl");
+    sidebar.append(similar);
+    sidebar.after(panel);
+    similar.addEventListener("click", async () => {
+      try {
+        const { showSimilar } = await import("./visual.js");
+        if (panel.isConnected) await showSimilar(panel, id);
+      } catch {
+        panel.hidden = false;
+        panel.textContent = "Подборка сейчас недоступна.";
+      }
+    });
     const fig = document.getElementById("artfig");
     document.getElementById("artFull").addEventListener("click", () => { fig.classList.toggle("fs"); if (fig.requestFullscreen && fig.classList.contains("fs")) fig.requestFullscreen().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen(); });
     fig.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) fig.classList.remove("fs"); });
