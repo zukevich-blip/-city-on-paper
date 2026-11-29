@@ -225,6 +225,25 @@ def main() -> int:
             add({"id": r["id"], "t": r["title"].split(" / ")[0][:120], "to": r["title"][:200], "a": r["who"], "ak": "benoist", "d": None, "k": kind, "kr": kind_ru,  # the package years are subject years or scan dates, not print dates: not shown as the work's date
                  "c": r["city"], "set": "benoist", "m": r["holder"].split(" · ")[0], "n": r["src_id"], "u": r["record_url"].replace("http://", "https://"), "r": rights,
                  "src": GIMG / (r["id"] + ".jpg"), "link": None, "img_key": "gm:" + r["id"]})
+    # 6b. v1.1: Commons files verified against their own metadata (tools.world.verify_candidates -> admit_candidates)
+    v11 = ROOT / "data/research/benoist/v11-admitted/accepted.json"
+    if v11.exists():
+        import time
+        for r in json.loads(v11.read_text(encoding="utf-8"))["records"]:
+            dest = GIMG / (r["id"] + ".jpg")
+            got = None
+            for k in range(6):
+                got = fetch(r["image_url"], dest, max_side=1000, quality=78, tries=1)
+                if got:
+                    break
+                time.sleep(5 * (k + 1))  # Wikimedia answers 429 to bursts
+            if not got:
+                print("no image:", r["id"])
+                continue
+            _, kind, kind_ru = classify(r["title"], None)
+            add({"id": r["id"], "t": r["title"][:120], "to": r["title"][:200], "a": r["artist_credit"][:90] if r["who"].split()[-1] in r["artist_credit"] else r["who"], "ak": "benoist", "d": None,
+                 "k": kind, "kr": kind_ru, "c": classify(r["title"], None)[0], "set": "benoist", "m": r["holder"].split(" · ")[0], "n": r["src_id"][:60],
+                 "u": r["record_url"], "r": r["rights"], "src": dest, "link": None, "img_key": "cv:" + r["id"]})
     out = []
     # 7. masters (Doré, Roberts, Allom, Turner, Rossini, Atget, Prokudin-Gorsky, Hau, Ukhtomsky, Premazzi): curated, rights from the holder's flag
     from tools.world.masters_gate import curated

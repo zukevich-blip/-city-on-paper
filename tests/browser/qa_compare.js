@@ -409,7 +409,7 @@ async function originalWipeChecks(browser, vp) {
   check(`${vp.name}: the map link opens the associated landmark`,
     (await page.locator("#pairMap").getAttribute("href")).endsWith("/epoch/paris/Q330564/map"));
   await page.locator("#pairEditor").click();
-  await page.waitForFunction(() => document.getElementById("backToPair").hash === "#madeleine-benoist-carnavalet");
+  await page.waitForFunction(() => document.getElementById("backToPair")?.hash === "#madeleine-benoist-carnavalet");
   check(`${vp.name}: manual adjustment opens the chosen pair and keeps the way back`,
     (await page.locator("#backToPair").getAttribute("href")).endsWith("?journey=1#madeleine-benoist-carnavalet"));
   await page.close();

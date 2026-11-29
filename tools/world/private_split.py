@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Tier split for the Gemini research packages (v1.1).
 
 Public repository  : converted, source-attributed data + bibliographic research + tools (no prices, no computed geometry).

@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Verify Gemini Benoist candidates against Wikimedia Commons file metadata (v1.1).
 
 in : data/collection/candidates.json (14 clean Commons candidates)
@@ -123,7 +124,6 @@ def assess(rec: dict, page: dict | None, fund: dict) -> dict:
     else:
         lic_class = "unclear"
     # duplicates
-    url_key = urllib.parse.unquote(em.get("_",""))
     dup = []
     file_url = "https://commons.wikimedia.org/wiki/" + title.replace(" ", "_")
     if urllib.parse.unquote(file_url).lower() in fund["urls"]:
@@ -149,8 +149,16 @@ def assess(rec: dict, page: dict | None, fund: dict) -> dict:
         "date_field": em.get("DateTimeOriginal") or None,
         "categories": cats[:12], "identity_evidence": who, "homonym_flag": homonym.group(0) if homonym else None,
         "mime": ii.get("mime"), "width": ii.get("width"), "height": ii.get("height"), "sha1": ii.get("sha1"),
-        "original_url": ii.get("url"), "thumb_status": st, "duplicates": dup,
+        "original_url": ii.get("url"), "thumb_url": thumb, "thumb_status": st, "duplicates": dup,
     })
+    flags = []
+    if re.search(r"frond|google art project|photograph|photo\b", blob, re.I):
+        flags.append("role review: file also credits a photographer/digitiser; Benoist is the print's draughtsman or lithographer, not the photographer")
+    if re.search(r"cc[-\s]by[-\s]sa", lic, re.I):
+        flags.append("share-alike licence: credit line and licence link required on the sheet page")
+    if em.get("Artist") and not re.search(r"benoist", em.get("Artist", ""), re.I):
+        flags.append("Artist field does not name Benoist; identity rests on title/description")
+    r["flags"] = flags
     # verdict (first failing gate wins)
     if rec["set"] == "coauthor":
         r["verdict"], r["reason"] = "HOLD_COAUTHOR", "Gemini: co-author album, not a Benoist work; stays in album library only"
@@ -162,6 +170,8 @@ def assess(rec: dict, page: dict | None, fund: dict) -> dict:
         r["verdict"], r["reason"] = "HOLD_IDENTITY", "file metadata names only the surname; identity of the Benoist not confirmed"
     elif dup:
         r["verdict"], r["reason"] = "HOLD_DUPLICATE", "; ".join(dup)
+    elif st == 429:
+        r["verdict"], r["reason"] = "RECHECK_IMAGE", "thumbnail check rate-limited by Wikimedia (429), not a missing image; rerun with --retry-image"
     elif st != 200:
         r["verdict"], r["reason"] = "HOLD_IMAGE", f"thumbnail HEAD returned {st}"
     else:
@@ -169,7 +179,35 @@ def assess(rec: dict, page: dict | None, fund: dict) -> dict:
     return r
 
 
+def retry_images() -> int:
+    path = ROOT / "data/collection/candidate-verification.json"
+    out = json.loads(path.read_text(encoding="utf-8"))
+    for x in out["records"]:
+        if x["verdict"] != "RECHECK_IMAGE":
+            continue
+        for _ in range(3):
+            time.sleep(25)
+            st, _b = get(x["thumb_url"], tries=2, head=True)
+            if st != 429:
+                break
+        x["thumb_status"] = st
+        if st == 200:
+            x["verdict"], x["reason"] = "ADMIT", "open licence, identity named in file metadata, image reachable (rechecked), not in fund"
+        elif st != 429:
+            x["verdict"], x["reason"] = "HOLD_IMAGE", f"thumbnail HEAD returned {st}"
+        print(x["gemini_id"], x["verdict"], flush=True)
+        path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    out["counts"] = {}
+    for x in out["records"]:
+        out["counts"][x["verdict"]] = out["counts"].get(x["verdict"], 0) + 1
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(out["counts"])
+    return 0
+
+
 def main() -> int:
+    if "--retry-image" in sys.argv:
+        return retry_images()
     fund = fund_index()
     recs = []
     for c in load_json("data/collection/candidates.json"):
@@ -185,6 +223,12 @@ def main() -> int:
         seen.add(pid)
         person = "philippe" if "PHILIPPE" in v else "felix" if "FELIX" in v else "coauthor"
         recs.append({"gid": d["old_id"], "pid": pid, "set": "coauthor" if person == "coauthor" else "deferred", "person": person})
+    overlaps = {}
+    clean_pids = {r["pid"] for r in recs if r["set"] == "clean14"}
+    for d in load_json("data/collection/deferred-resolution.json")["deferred"]:
+        pid = pageid_of(d["old_id"])
+        if d["gemini_verdict"].startswith("CONFIRMED") and pid in clean_pids and re.match(r"(gc-benoist|wm-v3)-", d["old_id"]):
+            overlaps[d["old_id"]] = f"cm-{pid} (same Commons page, counted once)"
     pages = commons([r["pid"] for r in recs])
     print(f"metadata for {len(pages)}/{len(recs)} pages", flush=True)
     results = []
@@ -199,12 +243,23 @@ def main() -> int:
             x["verdict"], x["reason"] = "HOLD_DUPLICATE", f"identical sha1 with {first[s]}"
         elif s:
             first.setdefault(s, x["gemini_id"])
+    def stem(t):
+        return re.sub(r"\d+|\W+", "", re.sub(r"\.(jpe?g|png)$", "", (t or "").replace("File:", ""), flags=re.I).lower())
+
+    groups: dict[str, list[dict]] = {}
+    for x in results:
+        if x["verdict"] in ("ADMIT", "RECHECK_IMAGE"):
+            groups.setdefault(stem(x.get("file")), []).append(x)
+    for g in groups.values():
+        if len(g) > 1:
+            for x in g:
+                x["flags"].append("possible same plate as " + ", ".join(y["gemini_id"] for y in g if y is not x) + " (similar file titles): decide before adding")
     counts: dict[str, int] = {}
     for x in results:
         counts[x["verdict"]] = counts.get(x["verdict"], 0) + 1
     out = {"version": 1, "source": "Wikimedia Commons API (imageinfo/extmetadata/categories)", "checked_on": time.strftime("%Y-%m-%d"),
            "rule": "ADMIT requires open licence + identity named in file metadata + image reachable + no fund duplicate; nothing is added to the fund by this script",
-           "counts": counts, "records": results}
+           "counts": counts, "intersections_removed": overlaps, "records": results}
     (ROOT / "data/collection/candidate-verification.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(counts)
     return 0

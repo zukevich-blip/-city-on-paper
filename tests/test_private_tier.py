@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """v1.1: Gemini research tiering. Private-tier files (prices, computed geometry) must not be in git or the public build."""
 import json
 import subprocess
