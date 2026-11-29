@@ -898,9 +898,19 @@
   }
 
   // ---------- router
+  const standalone = /^(gallery|art|table|guess|showcase|halls|hall)$/;
+  let bookLoading;
   function route() {
-    if (!D) return;
     const h = location.hash.replace(/^#\/?/, "").split("/");
+    if (!D && !standalone.test(h[0])) {
+      if (bookLoading) return;
+      bookLoading = load().then(route).catch(() => {
+        if (!standalone.test(location.hash.replace(/^#\/?/, "").split("/")[0])) {
+          $app.innerHTML = '<p class="bk-loading">Книга пока не открылась. Попробуйте обновить страницу или откройте <a href="../guides/">путеводители</a>.</p>';
+        }
+      }).finally(() => { bookLoading = null; });
+      return;
+    }
     const arg = decodeURIComponent(h.slice(1).join("/"));
     if (h[0] === "country") viewCountry(arg);
     else if (h[0] === "city") viewCity(arg);
@@ -926,5 +936,5 @@
   }
   window.CoPBook = Object.assign(window.CoPBook || { routes: {} }, { app: () => $app, esc, cut, safe, plural, dock, crumbs, setTitle, notFound, loadOsd });
   window.addEventListener("hashchange", route);
-  load().then(route).catch(() => { $app.innerHTML = '<p class="bk-loading">Книга пока не открылась. Попробуйте обновить страницу или откройте <a href="../guides/">путеводители</a>.</p>'; });
+  route();
 })();
