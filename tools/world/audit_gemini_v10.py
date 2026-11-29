@@ -39,7 +39,7 @@ def person(artist_raw: str | None, title: str) -> tuple[str | None, str]:
     raw = f"{artist_raw or ''} | {title}"
     if re.search(r"guillaume[\s-]+philippe", raw, re.I):
         return None, "excluded_other_person_guillaume_philippe_benoist"
-    p = re.search(r"philippe\s+benoist|benoist,\s*philippe|ph\.\s*benoist", raw, re.I)
+    p = re.search(r"philippe\s+benoist|benoist,\s*(?:philippe|ph\.)|ph\.\s*benoist", raw, re.I)
     f = re.search(r"f[ée]lix\s+benoist|benoist,\s*f[ée]lix|\bf\.\s*benoist", raw, re.I)
     if p and f:
         return None, "both_named_roles_unknown"
