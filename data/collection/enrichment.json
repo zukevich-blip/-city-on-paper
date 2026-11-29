@@ -1,7 +1,7 @@
 {
  "bs-parismusees-320289563": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 433.0,
      "width_mm": 600.0,
@@ -56,7 +56,7 @@
  },
  "bs-parismusees-320289583": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 375.0,
      "width_mm": 485.0,
@@ -111,7 +111,7 @@
  },
  "bs-parismusees-320291945": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 574.0,
      "width_mm": 405.0,
@@ -166,7 +166,7 @@
  },
  "bs-parismusees-320290399": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 418.0,
      "width_mm": 570.0,
@@ -209,7 +209,7 @@
  },
  "bs-parismusees-320288755": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 412.0,
      "width_mm": 544.0,
@@ -251,7 +251,7 @@
  },
  "bs-parismusees-320292326": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 415.0,
      "width_mm": 575.0,
@@ -294,7 +294,7 @@
  },
  "bs-parismusees-320292157": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 521.0,
      "width_mm": 369.0,
@@ -349,7 +349,7 @@
  },
  "bs-parismusees-320150715": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 427.0,
      "width_mm": 552.0,
@@ -379,7 +379,7 @@
  },
  "bs-parismusees-320290066": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 652.0,
      "width_mm": 500.0,
@@ -434,7 +434,7 @@
  },
  "bs-parismusees-320291197": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 410.0,
      "width_mm": 547.0,
@@ -489,7 +489,7 @@
  },
  "gm-parismusees-320288773": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 432.0,
      "width_mm": 542.0,
@@ -531,7 +531,7 @@
  },
  "bs-parismusees-320294285": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 415.0,
      "width_mm": 570.0,
@@ -586,7 +586,7 @@
  },
  "bs-parismusees-320290954": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 397.0,
      "width_mm": 575.0,
@@ -641,7 +641,7 @@
  },
  "bs-parismusees-320291211": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 404.0,
      "width_mm": 497.0,
@@ -696,7 +696,7 @@
  },
  "bs-parismusees-320291262": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 394.0,
      "width_mm": 573.0,
@@ -751,7 +751,7 @@
  },
  "bs-parismusees-200009791": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 328.0,
      "width_mm": 448.0,
@@ -806,7 +806,7 @@
  },
  "bs-parismusees-320175609": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 274.0,
      "width_mm": 378.0,
@@ -861,7 +861,7 @@
  },
  "bs-parismusees-320262846": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 308.0,
      "width_mm": 450.0,
@@ -916,7 +916,7 @@
  },
  "bs-parismusees-320050912": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 321.0,
      "width_mm": 488.0,
@@ -959,7 +959,7 @@
  },
  "bs-parismusees-320074413": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 315.0,
      "width_mm": 453.0,
@@ -989,7 +989,7 @@
  },
  "bs-parismusees-320175628": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 324.0,
      "width_mm": 486.0,
@@ -1044,7 +1044,7 @@
  },
  "bs-parismusees-320150835": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 384.0,
      "width_mm": 500.0,
@@ -1087,7 +1087,7 @@
  },
  "bs-parismusees-320209544": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 570.0,
      "width_mm": 799.0,
@@ -1130,7 +1130,7 @@
  },
  "bs-parismusees-320286237": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 572.0,
      "width_mm": 401.0,
@@ -1185,7 +1185,7 @@
  },
  "bs-parismusees-320298071": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 510.0,
      "width_mm": 1095.0,
@@ -1228,7 +1228,7 @@
  },
  "bs-parismusees-320298080": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 585.0,
      "width_mm": 845.0,
@@ -1271,7 +1271,7 @@
  },
  "bs-parismusees-320298085": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 710.0,
      "width_mm": 966.0,
@@ -1314,7 +1314,7 @@
  },
  "bs-parismusees-320299869": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 419.0,
      "width_mm": 573.0,
@@ -1456,7 +1456,7 @@
  },
  "bs-parismusees-320290166": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 420.0,
      "width_mm": 574.0,
@@ -1511,7 +1511,7 @@
  },
  "bs-parismusees-320290537": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 491.0,
      "width_mm": 642.0,
@@ -1566,7 +1566,7 @@
  },
  "bs-parismusees-320290060": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 638.0,
      "width_mm": 500.0,
@@ -1609,7 +1609,7 @@
  },
  "bs-parismusees-320290108": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 488.0,
      "width_mm": 641.0,
@@ -1664,7 +1664,7 @@
  },
  "bs-parismusees-320288930": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 318.0,
      "width_mm": 491.0,
@@ -1719,7 +1719,7 @@
  },
  "bs-parismusees-320290069": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 554.0,
      "width_mm": 434.0,
@@ -1774,7 +1774,7 @@
  },
  "bs-parismusees-320288694": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 405.0,
      "width_mm": 537.0,
@@ -1829,7 +1829,7 @@
  },
  "bs-parismusees-320289145": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 490.0,
      "width_mm": 644.0,
@@ -1884,7 +1884,7 @@
  },
  "bs-parismusees-320289156": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 392.0,
      "width_mm": 474.0,
@@ -1968,7 +1968,7 @@
  },
  "bs-parismusees-320293074": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 498.0,
      "width_mm": 685.0,
@@ -1998,7 +1998,7 @@
  },
  "bs-parismusees-320293136": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 342.0,
      "width_mm": 500.0,
@@ -2041,7 +2041,7 @@
  },
  "bs-parismusees-320293288": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 492.0,
      "width_mm": 642.0,
@@ -2096,7 +2096,7 @@
  },
  "bs-parismusees-320293500": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 324.0,
      "width_mm": 490.0,
@@ -2151,7 +2151,7 @@
  },
  "bs-parismusees-320293678": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 350.0,
      "width_mm": 452.0,
@@ -2193,7 +2193,7 @@
  },
  "bs-parismusees-320293393": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 299.0,
      "width_mm": 630.0,
@@ -2248,7 +2248,7 @@
  },
  "bs-parismusees-320293396": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 400.0,
      "width_mm": 568.0,
@@ -2303,7 +2303,7 @@
  },
  "bs-parismusees-320293399": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 299.0,
      "width_mm": 630.0,
@@ -2358,7 +2358,7 @@
  },
  "bs-parismusees-320289470": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 383.0,
      "width_mm": 574.0,
@@ -2413,7 +2413,7 @@
  },
  "bs-parismusees-320289647": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 420.0,
      "width_mm": 572.0,
@@ -2456,7 +2456,7 @@
  },
  "bs-parismusees-320292523": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 642.0,
      "width_mm": 491.0,
@@ -2511,7 +2511,7 @@
  },
  "bs-parismusees-320292527": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 395.0,
      "width_mm": 573.0,
@@ -2566,7 +2566,7 @@
  },
  "bs-parismusees-320292536": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 420.0,
      "width_mm": 573.0,
@@ -2621,7 +2621,7 @@
  },
  "bs-parismusees-320292641": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 570.0,
      "width_mm": 420.0,
@@ -2664,7 +2664,7 @@
  },
  "bs-parismusees-320292491": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 400.0,
      "width_mm": 572.0,
@@ -2719,7 +2719,7 @@
  },
  "bs-parismusees-320294429": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 482.0,
      "width_mm": 640.0,
@@ -2774,7 +2774,7 @@
  },
  "bs-parismusees-320290970": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 574.0,
      "width_mm": 397.0,
@@ -2829,7 +2829,7 @@
  },
  "bs-parismusees-320291273": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 415.0,
      "width_mm": 570.0,
@@ -2884,7 +2884,7 @@
  },
  "bs-parismusees-320288322": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 309.0,
      "width_mm": 464.0,
@@ -2939,7 +2939,7 @@
  },
  "bs-parismusees-320272359": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 323.0,
      "width_mm": 487.0,
@@ -3037,7 +3037,7 @@
  },
  "bs-parismusees-320089731": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 305.0,
      "width_mm": 414.0,
@@ -3080,7 +3080,7 @@
  },
  "bs-parismusees-320150228": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 385.0,
      "width_mm": 558.0,
@@ -3110,7 +3110,7 @@
  },
  "bs-parismusees-320150718": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 372.0,
      "width_mm": 559.0,
@@ -3140,7 +3140,7 @@
  },
  "bs-parismusees-320295801": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 490.0,
      "width_mm": 645.0,
@@ -3195,7 +3195,7 @@
  },
  "bs-parismusees-320293986": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 492.0,
      "width_mm": 642.0,
@@ -3250,7 +3250,7 @@
  },
  "bs-parismusees-320294396": {
   "physical": {
-   "image": [
+   "work": [
     {
      "height_mm": 322.0,
      "width_mm": 492.0,

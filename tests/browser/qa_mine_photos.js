@@ -1,11 +1,12 @@
 // «Моя коллекция»: фото собственных оттисков. Локальное хранение (IndexedDB), удаление EXIF/GPS, резервная копия с фото, безопасный импорт.
 // Usage: node tests/browser/qa_mine_photos.js http://127.0.0.1:8765/book/ [shots-dir]
-const { chromium } = require("playwright");
+const pw = require("playwright");
+const engine = process.argv[4] === "webkit" ? pw.webkit : pw.chromium;
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
-const [, , base, shots] = process.argv;
+const [, , base, shots] = process.argv; // 4th argument: chromium (default) or webkit
 if (!base) throw Error("Usage: qa_mine_photos.js <url of book/> [dir]");
 if (shots) fs.mkdirSync(shots, { recursive: true });
 let bad = 0;
@@ -29,7 +30,7 @@ open(sys.argv[1] + "/x.svg", "w").write("<svg xmlns='http://www.w3.org/2000/svg'
 const hasGps = (buf) => buf.includes(Buffer.from("Exif")) || buf.includes(Buffer.from("SecretCameraMaker")) || buf.includes(Buffer.from("GPS"));
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await engine.launch();
   for (const v of [{ name: "iphone-390", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, { name: "desktop-1280", viewport: { width: 1280, height: 900 } }]) {
     const ctx = await browser.newContext({ ...v, acceptDownloads: true }), page = await ctx.newPage(), errs = [], external = [];
     page.on("pageerror", (e) => errs.push(String(e)));

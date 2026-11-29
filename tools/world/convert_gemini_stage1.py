@@ -10,8 +10,9 @@ import re
 import sys
 from pathlib import Path
 
-PAIR = re.compile(r"(Oeuvre|Montage|Support|sheet|Sheet|image|Image|plate|Plate|Feuille)\s*-?\s*(Hauteur|Height)\s*([\d.,]+)\s*(cm|in|mm)?\s*;?\s*\1\s*-?\s*(Largeur|Width)\s*([\d.,]+)\s*(cm|in|mm)?", re.I)
-BASIS = {"oeuvre": "image", "image": "image", "montage": "mount", "support": "mount", "sheet": "sheet", "feuille": "sheet", "plate": "plate"}
+PAIR = re.compile(r"(Oeuvre|Œuvre|Montage|Support|sheet|Sheet|image|Image|plate|Plate|Feuille|Trait carr[ée]|Cuvette)\s*-?\s*(Hauteur|Height)\s*([\d.,]+)\s*(cm|in|mm)?\s*;?\s*\1\s*-?\s*(Largeur|Width)\s*([\d.,]+)\s*(cm|in|mm)?", re.I)
+# Paris Musées labels: Oeuvre = the work as measured by the museum (image area or sheet NOT stated -> "work"); Montage = mount; Feuille = sheet; Trait carré = image frame line; Cuvette = plate mark
+BASIS = {"oeuvre": "work", "œuvre": "work", "image": "image", "trait carré": "image", "trait carre": "image", "montage": "mount", "support": "mount", "sheet": "sheet", "feuille": "sheet", "plate": "plate", "cuvette": "plate"}
 UNIT = {"cm": 10.0, "in": 25.4, "mm": 1.0, None: 10.0}
 
 

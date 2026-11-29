@@ -9,7 +9,7 @@
    "gemini_id": "parismusees-320274915",
    "tier": "flagship_primary_museum",
    "fund_id": "bs-parismusees-320274915",
-   "dimension_basis": "image",
+   "dimension_basis": "work",
    "height_mm": 103.0,
    "width_mm": 260.0,
    "_file": "flat.json"

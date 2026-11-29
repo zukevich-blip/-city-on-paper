@@ -7,7 +7,7 @@
   B.sheetViewerUnmount = () => disposeViewer?.();
   const model = () => M || (M = fetch("sheet-model.json").then((r) => r.json()).then((d) => d.works).catch(() => ({})));
   const STEPS = [["list", "Лист"], ["stand", "Точка стояния"], ["then", "Тогда и сейчас"], ["around", "Вокруг"], ["inside", "Внутри"]];
-  const BASIS = { sheet: "лист целиком", image: "изображение (оттиск, «Oeuvre»)", plate: "оттиск с доски", mount: "музейный монтаж, подложка" };
+  const BASIS = { sheet: "лист целиком", work: "произведение, «Œuvre» музея: изображение или лист не уточнены", image: "изображение (в рамке, «trait carré»)", plate: "оттиск с доски", mount: "музейный монтаж, подложка" };
   const mm = (m) => `${m.height_mm} × ${m.width_mm} мм (${BASIS[m.basis] || "что измерено, не указано"}, <a href="${E(B.safe(m.source_url))}" target="_blank" rel="noopener">${E(m.source_name)} ↗</a>)`;
   const src = (o) => (o && o.source_url ? ` <a href="${E(B.safe(o.source_url))}" target="_blank" rel="noopener">источник ↗</a>` : "");
 
@@ -84,6 +84,15 @@
     if (!host) return; let g; try { g = await B.loadGallery(); } catch (e) { return; }
     const list = g.works.filter((x) => x.set === "benoist" && !x.id.startsWith("bs-")); if (!list.length) return;
     host.innerHTML = `<div class="lt-divider" aria-hidden="true"></div><h2>Ещё ${list.length} работ Бенуа из других собраний</h2><p class="small">Копии с Wikimedia Commons и записи других музеев. Права и источник указаны на странице каждой работы; кто что сделал, там же.</p><div class="gmasonry rare">${list.map((w) => `<a class="gt" href="#/sheet/${E(w.id)}"><img src="${E(w.th)}" alt="${E(B.cut(w.t, 60))}" loading="lazy" width="200" height="${Math.round(200 * w.h / w.w)}"><span class="gcap"><b>${E(B.cut(w.t, 40))}</b><span>${E(B.cut(w.a, 36))}</span></span></a>`).join("")}</div>`;
+  };
+  /* Related copies and disputed matches (tools.world.build_sheet_related): shown, never merged, never removed. */
+  let REL;
+  B.sheetRelated = (host, fid) => {
+    (REL || (REL = fetch("sheet-related.json").then((r) => r.json()).then((d) => d.related).catch(() => ({})))).then((R) => {
+      const list = R[fid]; if (!host || !host.isConnected || !list || !list.length) return;
+      const kinds = { same_holder_other_copy: "возможно другой экземпляр того же листа (то же собрание)", disputed: "спорное совпадение (другое собрание, не подтверждено)" };
+      host.innerHTML = `<h3>Похожие записи</h3><p class="small">Название почти совпадает. Это может быть тот же лист, другой оттиск или другой лист. Мы ничего не объединяли и не скрывали; решает проверка по оттиску.</p><ul class="lsv-rel">${list.map((r) => `<li><a href="${E(r.link)}">${E(r.title)}</a> <span class="small">${E(r.holder)} · ${E(kinds[r.kind] || "")}</span></li>`).join("")}</ul>`;
+    });
   };
   B.sheetModel = model; B.SHEET_STEPS = STEPS.map((x) => x[0]);
 })();

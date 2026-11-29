@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from tools.world.attribution import benoist_person  # noqa: E402
 
 KEYS_ID = ("fund_id", "target_id", "work_id", "id")
-BASIS = {"mount": "mount", "montage": "mount", "support": "mount", "mounted": "mount", "sheet": "sheet", "feuille": "sheet", "blatt": "sheet", "image": "image", "à vue": "image", "subject": "image", "plate": "plate", "cuvette": "plate", "plattenrand": "plate", "platemark": "plate"}
+BASIS = {"oeuvre": "work", "œuvre": "work", "work": "work", "trait carré": "image", "trait carre": "image", "mount": "mount", "montage": "mount", "support": "mount", "mounted": "mount", "sheet": "sheet", "feuille": "sheet", "blatt": "sheet", "image": "image", "à vue": "image", "subject": "image", "plate": "plate", "cuvette": "plate", "plattenrand": "plate", "platemark": "plate"}
 OPEN = re.compile(r"cc0|public domain|domaine public|no known|pdm|cc[ -]by(?![ -](nc|nd))|open access|etalab|licence ouverte", re.I)
 RESTRICTED = re.compile(r"\bnc\b|non[- ]?commercial|\bnd\b|no[- ]?deriv|all rights reserved|tous droits|©", re.I)
 INSTITUTIONAL = ("parismuseescollections.paris.fr", "rijksmuseum.nl", "loc.gov", "gallica.bnf.fr", "bnf.fr", "artic.edu", "metmuseum.org", "nga.gov", "clevelandart.org", "vam.ac.uk",

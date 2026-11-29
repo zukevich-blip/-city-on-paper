@@ -48,7 +48,7 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     // Gemini Stage 1 enrichment: size of the image and of the museum mount are shown apart, each with its source; unverified roles stay out
     await page.goto(base + "#/sheet/parismusees-320289563", { waitUntil: "domcontentloaded" }); await page.waitForFunction(() => /433 × 600/.test(document.querySelector(".lsv-four")?.textContent || ""), null, { timeout: 15000 });
     const sz = await page.locator(".lsv-four").innerText();
-    check(`${v.name}: image size and museum mount size are shown apart, each with its source, and the roles without a field source are not shown as facts`, /433 × 600 мм \(изображение/.test(sz) && /502 × 702 мм \(музейный монтаж/.test(sz) && /Paris Musées/.test(sz) && !/Daziaro/.test(sz) && /издатель и печатник в записи с ролью не названы/.test(sz));
+    check(`${v.name}: image size and museum mount size are shown apart, each with its source, and the roles without a field source are not shown as facts`, /433 × 600 мм \(произведение/.test(sz) && /502 × 702 мм \(музейный монтаж/.test(sz) && /Paris Musées/.test(sz) && !/Daziaro/.test(sz) && /издатель и печатник в записи с ролью не названы/.test(sz));
     // my collection
     await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".mine-btn");
     await page.locator('.mine-btn[data-st="have"]').click(); check(`${v.name}: «Есть у меня» is remembered on the page`, (await page.locator('.mine-btn[data-st="have"]').getAttribute("aria-pressed")) === "true");
@@ -80,6 +80,9 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     await geminiLink.click();
     await page.locator(`.artpage[data-art="${geminiId}"]`).waitFor();
     check(`${v.name}: saved Gemini fund ID opens the existing art route`, new URL(page.url()).hash === "#/art/" + geminiId);
+    await page.goto(base + "#/sheet/parismusees-320291197", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".lsv-rel", { timeout: 15000 });
+    const rel = await page.locator("#sheetRelated").innerText();
+    check(`${v.name}: nearly identical titles are shown as related records, marked unconfirmed, with links and nothing removed`, /Похожие записи/.test(rel) && /не подтверждено|решает проверка/.test(rel) && (await page.locator(".lsv-rel a").count()) >= 1);
     check(`${v.name}: no page errors`, errs.length === 0, errs.join(" | ")); await shot("71-mine");
     await ctx.close();
   }

@@ -94,6 +94,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install Pillow (qa_mine_photos.js builds its test photos with it)
+        run: python -m pip install Pillow==12.3.0
       - name: Install Playwright
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.2
@@ -373,6 +375,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow (test photos for qa_mine_photos.js)
+        run: python -m pip install Pillow==12.3.0
       - name: Install Playwright WebKit
         run: |
           npm install --no-save playwright@1.56.1
@@ -386,6 +393,7 @@ jobs:
           node tests/browser/qa_webkit.js http://127.0.0.1:8765/
           node tests/browser/qa_gallery_budget.js http://127.0.0.1:8765/book/ webkit
           node tests/browser/qa_spatial.js http://127.0.0.1:8765/book/ webkit
+          node tests/browser/qa_mine_photos.js http://127.0.0.1:8765/book/ "" webkit
 
   publish-pages:
     name: Publish source-checked museum preview (GitHub Pages)
