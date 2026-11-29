@@ -75,12 +75,14 @@ const SHEETS = SHEET_LIST.length;
     check(`${v.name}: Benoist hub shows every open museum sheet of the shipped list with rights and participants`, bs.n === expectedSheets && bs.ok && bs.rights && bs.roles, JSON.stringify(bs));
     check(`${v.name}: Benoist hub has no horizontal scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 4));
     await page.goto(base + "#/sheet/parismusees-320290066", { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#zoomimg");
-    const w0 = await page.locator("#zoomimg").evaluate((i) => i.getBoundingClientRect().width);
-    await page.locator("#zoomrange").fill("250");
-    const w1 = await page.locator("#zoomimg").evaluate((i) => i.getBoundingClientRect().width);
-    check(`${v.name}: sheet page zooms the whole sheet by slider and keeps the page unscrolled sideways`, w1 > w0 * 2.3 && (await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 4)), `${w0}→${w1}`);
-    check(`${v.name}: sheet page names holder, rights and a next sheet`, /CC0/.test(await page.locator(".facts").innerText()) && (await page.locator(".dock .btn").count()) >= 1);
+    await page.waitForSelector("#zoomimg", { state: "attached" }); // the plain image is hidden once the OpenSeadragon viewer has opened
+    await page.waitForFunction(() => window.__osd && window.__osd.world.getItemCount() === 1, null, { timeout: 15000 });
+    const w0 = await page.evaluate(() => window.__osd.viewport.getZoom());
+    await page.locator("#lsvIn").click(); await page.waitForTimeout(900);
+    const w1 = await page.evaluate(() => window.__osd.viewport.getZoom());
+    check(`${v.name}: sheet page opens the professional viewer, zooms by button and keeps the page unscrolled sideways`, w1 > w0 && (await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 4)), `${w0}→${w1}`);
+    check(`${v.name}: the label keeps copy, work, edition, state and size apart and says unknown where it is`, await page.waitForSelector(".lsv-four", { timeout: 8000 }).then(() => true, () => false) && /Экземпляр/.test(await page.locator(".lsv-four").innerText()) && /Состояние оттиска/.test(await page.locator(".lsv-four").innerText()));
+    check(`${v.name}: sheet page names holder, rights and a next sheet`, /CC0/.test(await page.locator("#sp-list .facts").innerText()) && (await page.locator(".dock .btn").count()) >= 1);
     await page.goto(base + "#/catalog", { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".cwlist li");
     const stat = await page.locator(".stats dd").allInnerTexts();
@@ -98,12 +100,12 @@ const SHEETS = SHEET_LIST.length;
     await page.locator('a.chip[href="#/catalog"][aria-current="page"]').waitFor();
     check(`${v.name}: register counts real sheets`, (await page.locator(".stats dd").last().innerText()) === String(SHEETS));
     check(`${v.name}: register has no horizontal scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 4));
-    await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "#/sheet/parismusees-320291945/around", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#placemap");
     check(`${v.name}: sheet with a pair embeds the compare tool and a map with the camera wedge`,
       (await page.locator('.cmpframe[src*="embed=1"]').count()) >= 1 && (await page.locator("#placemap path.leaflet-interactive").count()) >= 1);
     check(`${v.name}: sheet page offers the 1878 plan with transparency`, (await page.locator("#planBtn").isVisible()));
-    await page.goto(base + "#/sheet/parismusees-320290108", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "#/sheet/parismusees-320290108/then", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("[role=note]");
     check(`${v.name}: sheet without a photo says the viewpoint is not established`, /ракурс не установлен/.test((await page.locator("[role=note]").allInnerTexts()).join(" ")));
     await page.goto(base + "#/plate/64fa693216", { waitUntil: "domcontentloaded" });
@@ -139,23 +141,16 @@ const SHEETS = SHEET_LIST.length;
     check(`${v.name}: Notre-Dame offers several angles with date, author, camera and rights; picking one swaps the comparison`,
       nAng >= 2 && /Фото:/.test(metaA) && /CC/.test(metaA) && srcA !== srcB && (await page.locator('.angbtn[aria-pressed="true"]').count()) === 1, `${nAng} ${metaA.slice(0, 80)}`);
     check(`${v.name}: place page has the old-plan toggle and a link to the sheet story`, (await page.locator("#planBtn").count()) === 1 && (await page.locator('a[href^="#/sheet/"]').count()) >= 1);
-    await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#zoomimg");
-    await page.locator("#deepBtn").click();
+    await page.goto(base + "#/sheet/parismusees-320291945/around", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#zoomimg", { state: "attached" }); // the plain image is hidden once the OpenSeadragon viewer has opened
     await page.waitForFunction(() => window.__osd && window.__osd.viewport && window.__osd.world.getItemCount() === 1, null, { timeout: 15000 });
     const z0 = await page.evaluate(() => window.__osd.viewport.getZoom());
-    await page.locator("#deepIn").click();
+    await page.locator("#lsvIn").click();
     await page.waitForTimeout(900);
     const z1 = await page.evaluate(() => window.__osd.viewport.getZoom());
     check(`${v.name}: deep zoom (OpenSeadragon) opens the local original and zooms in`, z1 > z0, `${z0} -> ${z1}`);
-    await page.locator("#deepBtn").click();
-    await page.waitForSelector("#zoomimg");
-    await page.locator(".lens > summary").click();
-    await page.locator('.lensbtn[data-lens="edges"]').click();
-    await page.waitForSelector(".zoomwrap canvas", { timeout: 8000 });
-    const lensOk = (await page.locator(".zoomwrap canvas").count()) === 1 && (await page.locator("#zoomimg").evaluate((i) => getComputedStyle(i).display)) === "none";
-    await page.locator('.lensbtn[data-lens="orig"]').click();
-    check(`${v.name}: lens shows edges on screen and returns to the untouched original`, lensOk && (await page.locator(".zoomwrap canvas").count()) === 0 && (await page.locator("#zoomimg").evaluate((i) => getComputedStyle(i).display)) !== "none");
+    await page.locator("#lsvHome").click(); await page.waitForTimeout(900);
+    check(`${v.name}: «Весь лист» returns to the whole sheet`, Math.abs((await page.evaluate(() => window.__osd.viewport.getZoom())) - z0) < 0.05 * z0 + 0.01);
     check(`${v.name}: place map offers Google Maps, Street View and Earth links without leaving the book`, (await page.locator('.mapext a[href*="google.com/maps"]').count()) === 2 && (await page.locator('.mapext a[href*="earth.google.com"]').count()) === 1);
     await page.locator(".layers > summary").click();
     await page.waitForFunction(() => /контур/.test(document.getElementById("layNote").textContent), null, { timeout: 10000 });
@@ -177,14 +172,14 @@ const SHEETS = SHEET_LIST.length;
     await page.waitForFunction(() => { const i = document.querySelector(".planimg"); return i && /radial-gradient/.test(i.style.maskImage || i.style.webkitMaskImage || ""); });
     check(`${v.name}: loupe opens a window on the 1878 plan`, true);
     check(`${v.name}: layers panel has no horizontal scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 4));
-    await page.goto(base + "#/sheet/parismusees-320295651", { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#zoomimg");
+    await page.goto(base + "#/sheet/parismusees-320295651/inside", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#zoomimg", { state: "attached" }); // the plain image is hidden once the OpenSeadragon viewer has opened
     const goIn = (await page.locator('h2:has-text("Войти внутрь") + p + .plates a[href^="#/sheet/"]').count()) >= 1;
     await page.locator('h2:has-text("Войти внутрь") + p + .plates a').first().click();
     await page.waitForFunction(() => /int[eé]rieur/i.test(document.querySelector("main h1").innerText));
     check(`${v.name}: facade sheet leads inside, interior sheet leads back outside`, goIn && (await page.locator('h2:has-text("Снаружи того же здания")').count()) === 1 && /int[eé]rieur/i.test(await page.locator("main h1").first().innerText()));
     await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#zoomimg");
+    await page.waitForSelector("#zoomimg", { state: "attached" }); // the plain image is hidden once the OpenSeadragon viewer has opened
     check(`${v.name}: sheet links to its place story and to the comparison`, (await page.locator('a[href="#/place/notre-dame"]').count()) >= 1 && (await page.locator(".cmpframe").count()) === 1);
     await page.goto(base + "#/city/antverpen", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("h1");
@@ -208,7 +203,7 @@ const SHEETS = SHEET_LIST.length;
     const eximgs = await page.locator(".exfig img").count();
     check(`${v.name}: exhibition uses several kinds of spreads and has captions with source and rights`, kinds.length >= 3 && eximgs >= 8 && (await page.locator(".excap a[href^=http]").count()) >= 8, kinds.join(","));
     await page.locator(".exfig .eximg").first().click();
-    await page.waitForSelector("#zoomimg");
+    await page.waitForSelector("#zoomimg", { state: "attached" }); // the plain image is hidden once the OpenSeadragon viewer has opened
     check(`${v.name}: exhibition work opens large with museum, accession and rights`, /Права/.test(await page.locator("dl.facts").innerText()) && (await page.locator('dl.facts a[href^="http"]').count()) === 1);
     await page.goto(base + "#/album/paris-dans-sa-splendeur/0", { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".albumcover");
@@ -227,15 +222,15 @@ const SHEETS = SHEET_LIST.length;
       const bad = [];
       for (const sh of SHEET_LIST) {
         await page.goto(base + "#/sheet/" + sh.id, { waitUntil: "domcontentloaded" });
-        await page.waitForSelector("#zoomimg");
+        await page.waitForSelector("#zoomimg", { state: "attached" }); // the plain image is hidden once the OpenSeadragon viewer has opened
         await page.waitForFunction(() => { const i = document.getElementById("zoomimg"); return i && i.complete; }, null, { timeout: 8000 }).catch(() => {});
         const r = await page.evaluate(() => ({
           img: document.getElementById("zoomimg").naturalWidth,
           h1: document.querySelector("main h1").innerText.length,
           rights: !!document.querySelector('.facts a[href^="http"]'),
           orig: !!Array.from(document.querySelectorAll(".facts a")).find((a) => /карточка/.test(a.innerText) && /^https:/.test(a.href)),
-          route: !!document.querySelector(".cmpframe") || /ракурс не установлен/.test(document.body.innerText),
-          place: !!document.getElementById("placemap") || /пока не привязали/.test(document.body.innerText),
+          route: !!document.querySelector(".cmpframe") || /ракурс не установлен/.test(document.body.textContent),
+          place: !!document.getElementById("placemap") || /пока не привязали/.test(document.body.textContent),
           over: document.documentElement.scrollWidth > innerWidth + 4,
         }));
         if (!(r.img > 0 && r.h1 && r.rights && r.orig && r.route && r.place && !r.over)) bad.push(sh.id + ":" + JSON.stringify(r));

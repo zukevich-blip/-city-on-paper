@@ -7,7 +7,7 @@
   let X = null;
   const load = () => X || (X = fetch("inside.json").then((r) => r.json()));
   const ruTitle = (w) => B.cut(String(w.t || w.to || "Без названия").replace(/\s+/g, " "), 90);
-  const card = (w) => `<a class="gt rt" href="#/art/${E(w.id)}"><img src="${E(w.th)}" alt="${E(ruTitle(w))}" loading="lazy" width="150" height="${Math.round(150 * w.h / w.w)}"><span class="gcap"><b>${E(B.cut(ruTitle(w), 34))}</b><span>${E(B.cut(String(w.a).split(";")[0].replace(/\s*\(.*$/, ""), 28))}${w.y ? " · " + w.y : ""}</span></span></a>`;
+  const card = (w) => `<a role="listitem" class="gt rt" href="#/art/${E(w.id)}"><img src="${E(w.th)}" alt="${E(ruTitle(w))}" loading="lazy" width="150" height="${Math.round(150 * w.h / w.w)}"><span class="gcap"><b>${E(B.cut(ruTitle(w), 34))}</b><span>${E(B.cut(String(w.a).split(";")[0].replace(/\s*\(.*$/, ""), 28))}${w.y ? " · " + w.y : ""}</span></span></a>`;
   const credit = (x) => `<figcaption class="excap"><b>${E(x.caption)}</b><span class="small">${E(x.credit)} · ${E(x.licence)}${x.page && /^https:\/\/(?!api\.panoramax\.xyz\/api\/collections\/$)/.test(x.page) ? ` · <a href="${E(x.page)}" target="_blank" rel="noopener">источник ↗</a>` : ""}</span></figcaption>`;
   const fig = (x, cls = "") => `<figure class="exfig insfig ${cls}"><img src="${E(x.i)}" alt="${E(x.caption)}" loading="lazy">${credit(x)}</figure>`;
 
@@ -17,6 +17,7 @@
     const cover = (b) => { const w = g.by.get(b.facade[0]); return w ? w.i : (b.extras[0] || b.plan[0] || {}).i; };
     B.app().innerHTML = `<div class="page-enter"><section class="chead compact"><p class="eyebrow">Здания изнутри</p><h1>Внутри истории</h1><p class="lede">От фасада на литографии к двери, интерьеру, плану, разрезу и сегодняшнему состоянию. Только подлинные материалы: чего нет, то названо.</p></section>
       <div class="exlist">${d.buildings.map((b) => `<a class="exhall" href="#/inside/${E(b.id)}"><img src="${E(cover(b))}" alt="" loading="lazy"><span class="cap"><span class="where">${E(b.city)} · ${[b.interior.length + b.extras.length ? "интерьер" : "", b.plan.length ? "план" : "", b.section.length ? "разрез" : "", b.modern.length ? "сегодня" : ""].filter(Boolean).join(" · ") || "фасад"}</span><b>${E(b.title)}</b><span class="hook">${E(B.cut(b.lede, 130))}</span></span></a>`).join("")}</div>
+      <p class="btn-row"><a class="btn" href="#/lost">Внутри исчезнувших пространств →</a></p>
       <h2>Истории</h2><div class="exlist" id="storyList"></div>
       ${B.dock({ href: "#/cabinet", t: "Кабинет редкостей", small: "Дальше" }, { href: "#/", t: "Оглавление" })}</div>`;
     try { const S = await loadStories(); document.getElementById("storyList").innerHTML = S.stories.map((x) => { const f = (x.scenes && x.scenes[0] && x.scenes[0].work) || (x.turns && x.turns[0].work) || (x.pieces && x.pieces[0].work); const w = g.by.get(f); return `<a class="exhall" href="#/story/${E(x.id)}"><img src="${E(w ? w.i : "")}" alt="" loading="lazy"><span class="cap"><span class="where">${E(x.city)} · ${{ scenes: "сцены", dialogue: "диалог", biography: "биография здания" }[x.layout]}</span><b>${E(x.title)}</b><span class="hook">${E(B.cut(x.lede, 120))}</span></span></a>`; }).join(""); } catch (e) { /* stories are optional */ }

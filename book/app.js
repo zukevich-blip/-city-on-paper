@@ -324,7 +324,10 @@
         <div class="bsheets" id="bsheets">${D.sheets.map((s, n) => `<figure class="lt-sheet bsheet"${n >= 24 ? " hidden" : ""}><a class="lt-print zoomlink" href="#/sheet/${esc(s.id)}" aria-label="Открыть лист крупно: ${esc(s.title)}"><img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" width="900"></a>
           <figcaption class="lt-caption">${esc(s.title.split(" / ")[0])}<small>${s.creators && s.creators.length ? s.creators.map((c) => esc(c.role_ru) + ": " + esc(c.name)).join(" · ") : "По записи музея: " + s.participants.map(esc).join(" · ") + " (роли в записи не указаны)"}</small></figcaption>
           <p class="bs-meta">${esc(s.holder)} · ${esc(s.accession)} · <a href="${esc(safe(s.rights_url))}" target="_blank" rel="noopener">${esc(s.rights)}</a> · <a href="${esc(safe(s.record_url))}" target="_blank" rel="noopener">карточка музея</a>${s.extra_impressions ? " · в музее есть ещё " + plural(s.extra_impressions, "экземпляр", "экземпляра", "экземпляров") + " этого листа" : ""}</p></figure>`).join("")}</div>${D.sheets.length > 24 ? `<p class="btn-row"><button type="button" class="btn ghost" id="bsMore">Показать ещё листы</button></p>` : ""}` : ""}
+      <div id="bsExtra"></div>
+      <p class="btn-row"><a class="btn" href="#/mine">Моя коллекция →</a></p>
       ${dock({ href: cityLink(D.cities.get("paris")), t: "Париж с Бенуа", small: "Дальше" }, { href: "#/", t: "Оглавление" })}</div>`;
+    if (window.CoPBook.benoistExtra) window.CoPBook.benoistExtra(document.getElementById("bsExtra"));
     const bm = document.getElementById("bsMore");
     if (bm) bm.addEventListener("click", () => {
       const hid = [...document.querySelectorAll("#bsheets .bsheet[hidden]")];
@@ -389,10 +392,11 @@
       <div class="plates">${kin.map((x) => `<a class="pl" href="#/sheet/${esc(x.id)}"><img src="${esc(x.image)}" alt="" loading="lazy" width="400"><span class="t">${esc(cut(x.title.split(" / ")[0], 40))}</span><span class="s">${esc(x.holder)}</span></a>`).join("")}</div>`;
   }
   const placeForSheet = (sh) => D.places.find((x) => (x.related_sheet_ids || []).includes(sh.id)) || null;
-  function viewSheet(id) {
-    const i = D.sheets.findIndex((x) => x.id === id), sh = D.sheets[i];
-    if (!sh) return notFound();
-    const prev = D.sheets[i - 1], next = D.sheets[i + 1];
+  function viewSheet(arg, synth) {
+    const [id, stepRaw] = String(arg || "").split("/"); const step = window.CoPBook.SHEET_STEPS.includes(stepRaw) ? stepRaw : "list";
+    const i = synth ? synth._i : D.sheets.findIndex((x) => x.id === id), sh = synth || D.sheets[i];
+    if (!sh) return window.CoPBook.sheetFromFund(id).then((x) => (x ? viewSheet(arg, x) : notFound()));
+    const prev = synth ? synth._prev : D.sheets[i - 1], next = synth ? synth._next : D.sheets[i + 1];
     const title = sh.title.split(" / ")[0];
     const pl = placeForSheet(sh);
     setTitle(title); crumbs([{ t: "Книга", href: "#/" }, { t: "Листы Бенуа", href: "#/benoist" }, { t: cut(title, 28) }]);
@@ -400,24 +404,23 @@
       : (sh.participants || []).map((n) => `<li>${esc(n)}</li>`).join("") + `<li class="small">Роли в записи музея не указаны.</li>`;
     const more = (sh.impressions || []).map((m) => `<a href="${esc(safe(m.record_url))}" target="_blank" rel="noopener">${esc(m.accession)}</a>`).join(", ");
     $app.innerHTML = `<div class="page-enter plate">
-      <section class="chead"><p class="eyebrow">Лист ${i + 1} из ${D.sheets.length} · ${esc(sh.holder)}</p><h1>${esc(title)}</h1></section>
-      <figure class="lt-sheet"><div class="zoomwrap" id="zoomwrap" tabindex="0" aria-label="Лист крупно. Прокручивайте, чтобы рассмотреть детали"><img id="zoomimg" src="${esc(sh.image)}" alt="${esc(sh.title)}" width="1280"></div>
-        <div class="lt-tool zoomctl"><label for="zoomrange"><span class="lt-legend">Увеличение</span> <b id="zoomval">100%</b></label><input id="zoomrange" type="range" min="100" max="300" step="10" value="100"></div>
-        ${deepControls}
-        <details class="lt-tool lens"><summary>Рассмотреть иначе: контраст, тени, контур</summary><div class="lensrow" role="group" aria-label="Как рассмотреть лист">${[["orig", "Оригинал"], ["contrast", "Контраст"], ["shadow", "Тени"], ["edges", "Контур"]].map(([k, t]) => `<button type="button" class="btn ghost lensbtn" data-lens="${k}" aria-pressed="${k === "orig"}">${t}</button>`).join("")}</div><p class="small">Только показ на экране: файл не меняется. Это не научный снимок и не «реставрация».</p></details>
-        <figcaption class="lt-imprint"><span class="l">${esc(sh.holder)}</span><span class="c">${esc(sh.rights)}</span><span class="r">${esc(sh.accession)}</span></figcaption></figure>
+      <section class="chead"><p class="eyebrow">${synth ? `Работа Бенуа ${i + 1} из ${synth._n}` : `Лист ${i + 1} из ${D.sheets.length}`} · ${esc(sh.holder)}</p><h1>${esc(title)}</h1></section>
+      ${window.CoPBook.sheetViewer(sh)}
+      <div id="lsvLabel"></div>
+      ${window.CoPBook.sheetSteps(sh.id, step)}
+      <div class="sp" id="sp-list" role="tabpanel" aria-labelledby="st-list">
       <h2>Кто сделал лист</h2><ul class="facts-list">${who}</ul>
       <h2>Что известно</h2><dl class="facts"><dt>Техника</dt><dd>${esc(sh.technique || "в записи не указана")}</dd><dt>Права</dt><dd><a href="${esc(safe(sh.rights_url))}" target="_blank" rel="noopener">${esc(sh.rights)}</a></dd>
         <dt>Оригинал</dt><dd><a href="${esc(safe(sh.record_url))}" target="_blank" rel="noopener">карточка в собрании ↗</a></dd>${more ? `<dt>Другие экземпляры</dt><dd>${more}</dd>` : ""}</dl>
-      ${insideOutside(sh)}
-      ${pl ? `<h2>История места</h2><p><a class="btn ghost" href="#/place/${esc(pl.id)}">${esc(pl.name_ru)}: что стояло, что изменилось →</a></p>` : ""}
-      ${placeSection(D.sp[sh.id])}
-      ${compareSection(D.sp[sh.id])}
-      ${D.sp[sh.id] && D.sp[sh.id].place && Number.isFinite(D.sp[sh.id].place.lat) ? '<div id="anglesBox" class="anglesearch"></div>' : ""}
+${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История места: ${esc(pl.name_ru)} →</a></p>` : ""}</div>
+      <div class="sp" id="sp-stand" role="tabpanel" aria-labelledby="st-stand" hidden><h2>Точка стояния</h2><p class="small">Где стоял художник, мы не измеряли. Ниже: ближайшие современные снимки, направление которых близко к виду листа. Это оценка, а не измерение.</p>${D.sp[sh.id] && D.sp[sh.id].place && Number.isFinite(D.sp[sh.id].place.lat) ? '<div id="anglesBox" class="anglesearch"></div>' : '<p class="small">Для этого листа место не определено, искать ракурс не по чему.</p>'}</div>
+      <div class="sp" id="sp-then" role="tabpanel" aria-labelledby="st-then" hidden>${compareSection(D.sp[sh.id])}</div>
+      <div class="sp" id="sp-around" role="tabpanel" aria-labelledby="st-around" hidden><h2>Вокруг</h2>${placeSection(D.sp[sh.id])}<p class="btn-row"><a class="btn ghost" href="#/layers">Старые атласы на карте</a></p></div>
+      <div class="sp" id="sp-inside" role="tabpanel" aria-labelledby="st-inside" hidden><h2>Внутри</h2>${insideOutside(sh)}</div>
       ${dock(next ? { href: "#/sheet/" + next.id, t: cut(next.title.split(" / ")[0], 26), small: "Следующий лист" } : { href: "#/benoist", t: "Все листы Бенуа" }, prev ? { href: "#/sheet/" + prev.id, t: cut(prev.title.split(" / ")[0], 22) } : { href: "#/benoist", t: "Листы Бенуа" })}</div>`;
-    const range = document.getElementById("zoomrange"), im = document.getElementById("zoomimg"), val = document.getElementById("zoomval");
-    range.addEventListener("input", () => { im.style.width = range.value + "%"; val.textContent = range.value + "%"; });
-    wireLens(im); wireDeepZoom(sh.image, sh.title);
+    window.CoPBook.sheetViewerMount(sh);
+    window.CoPBook.sheetModel().then((M) => { const el = document.getElementById("lsvLabel"); if (el) el.innerHTML = window.CoPBook.sheetLabel(sh, M[sh.fund || "bs-" + sh.id], window.CoPBook.mineToggle ? window.CoPBook.mineToggle(sh.fund || "bs-" + sh.id) : ""); if (window.CoPBook.mineWire) window.CoPBook.mineWire(); });
+    window.CoPBook.sheetSpineWire(sh.id, step);
     mountPlace(D.sp[sh.id]); wireAngles(D.sp[sh.id]);
     const pe = D.sp[sh.id] && D.sp[sh.id].place;
     if (pe && Number.isFinite(pe.lat) && window.CoPBook && window.CoPBook.mountAngles) window.CoPBook.mountAngles(document.getElementById("anglesBox"), { lat: pe.lat, lon: pe.lon, title, image: sh.image, basis: "OpenStreetMap Nominatim, приблизительно" });
@@ -897,6 +900,8 @@
     document.addEventListener("keydown", window.__albumKey);
   }
 
+  { const sk = document.querySelector("a.skip"); if (sk) document.body.prepend(sk); } // the skip link is the first thing a keyboard user reaches, before the shared museum bar
+
   // ---------- router
   function route() {
     if (!D) return;
@@ -914,15 +919,16 @@
     else if (h[0] === "exhibitions") viewExhibitions();
     else if (h[0] === "exhibit") viewExhibit(arg);
     else if (h[0] === "exwork") viewExWork(arg);
-    else if (h[0] === "albums") viewAlbums();
-    else if (h[0] === "album") viewAlbum(h[1], h[2]);
+    else if (h[0] === "albums-legacy") viewAlbums();
+    else if (h[0] === "album-legacy") viewAlbum(h[1], h[2]);
     else if (h[0] === "work") viewWork(arg);
     else if (!h[0] || h[0] === "main" || h[0] === "toc") { viewHome(); if (h[0]) setTimeout(() => (document.getElementById(h[0]) || {}).scrollIntoView && document.getElementById(h[0]).scrollIntoView(), 30); }
     else if (window.CoPBook && window.CoPBook.routes && window.CoPBook.routes[h[0]]) window.CoPBook.routes[h[0]](arg);
     else notFound();
     document.body.classList.toggle("nodock", /^(table|guess|showcase)$/.test(h[0]));
+    try { if (/^(journey|lost|time)$/.test(h[0]) && h[1]) { const v = JSON.parse(localStorage.getItem("cop:visited") || "{}"); (v[h[0]] = v[h[0]] || []); if (!v[h[0]].includes(h[1])) { v[h[0]].push(h[1]); localStorage.setItem("cop:visited", JSON.stringify(v)); } } } catch (e) { /* private notes only; absent storage is fine */ }
     document.body.classList.toggle("ishome", !h[0] || h[0] === "main" || h[0] === "toc");
-    document.querySelectorAll(".bk-worlds a").forEach((a) => { const t = (a.getAttribute("href") || "").replace(/^#\//, "").split("/")[0], on = (h[0] === t) || (t === "benoist" && /^(benoist|sheet|country|city|plate|place|places)$/.test(h[0])) || (t === "gallery" && /^(gallery|art|halls|hall|showcase|albums|album|authors|author|exhibitions|exhibit|exwork|table|guess)$/.test(h[0])) || (t === "inside" && /^(inside|story)$/.test(h[0])) || (t === "cabinet" && /^(cabinet|walk|journeys|journey|techniques)$/.test(h[0])); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelectorAll(".bk-worlds a").forEach((a) => { const t = (a.getAttribute("href") || "").replace(/^#\//, "").split("/")[0], on = (h[0] === t) || (t === "benoist" && /^(benoist|sheet|country|city|plate|place|places)$/.test(h[0])) || (t === "gallery" && /^(gallery|art|halls|hall|showcase|albums|album|authors|author|exhibitions|exhibit|exwork|table|guess)$/.test(h[0])) || (t === "layers" && /^(layers|time)$/.test(h[0])) || (t === "inside" && /^(inside|story|lost)$/.test(h[0])) || (t === "cabinet" && /^(cabinet|walk|journeys|journey|techniques)$/.test(h[0])); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (h[0] !== "main" && h[0] !== "toc") window.scrollTo(0, 0);
     $app.focus({ preventScroll: true });
   }
