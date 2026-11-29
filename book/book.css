@@ -204,6 +204,7 @@ h2::before{display:none}
 .cw .th{display:block;width:96px;min-height:68px;border:1px solid var(--lt-sepia);background:var(--lt-wash)}.cw .th img{display:block;width:100%;height:auto}
 .cw .th.none{display:grid;place-items:center;font:italic 11px var(--lt-serif);color:var(--lt-ink-2);text-align:center;padding:4px}
 .cw b{font:400 16px/1.25 var(--lt-serif)}.cw .sub{display:block;font:13px/1.45 var(--lt-sans);color:var(--lt-ink-2)}
+.mphotos{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:6px 0}.mph{margin:0;display:grid;gap:4px;justify-items:start}.mph img{display:block;width:96px;height:auto;border:1px solid var(--lt-sepia);background:var(--lt-wash)}.mpadd-l{cursor:pointer}
 .plate figure .zoomwrap img{max-height:none;object-fit:fill;background:none}
 .plate figure .zoomwrap{padding:0}
 .plate .lt-imprint{grid-template-columns:1fr;gap:4px;text-align:center}.plate .lt-imprint .l,.plate .lt-imprint .r{text-align:center}.plate .lt-imprint .c{order:-1}

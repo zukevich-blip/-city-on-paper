@@ -86,7 +86,7 @@ def commons(pageids: list[int]) -> dict[int, dict]:
             "cllimit": "max", "clshow": "!hidden"})
         st, body = get(f"{API}?{q}")
         if st != 200:
-            print("API", st, chunk, file=sys.stderr)
+            print("API", st, chunk, file=sys.stderr, flush=True)
             continue
         for pid, p in json.loads(body)["query"]["pages"].items():
             out[int(pid)] = p
@@ -186,7 +186,11 @@ def main() -> int:
         person = "philippe" if "PHILIPPE" in v else "felix" if "FELIX" in v else "coauthor"
         recs.append({"gid": d["old_id"], "pid": pid, "set": "coauthor" if person == "coauthor" else "deferred", "person": person})
     pages = commons([r["pid"] for r in recs])
-    results = [assess(r, pages.get(r["pid"]), fund) for r in recs]
+    print(f"metadata for {len(pages)}/{len(recs)} pages", flush=True)
+    results = []
+    for r in recs:
+        results.append(assess(r, pages.get(r["pid"]), fund))
+        print(r["gid"], results[-1]["verdict"], flush=True)
     # same sha1 across candidates = duplicate pair; keep the first
     first: dict[str, str] = {}
     for x in results:
