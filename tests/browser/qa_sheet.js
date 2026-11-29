@@ -40,6 +40,7 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     await page.goto(base + "#/sheet/parismusees-320291945", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".mine-btn");
     await page.locator('.mine-btn[data-st="have"]').click(); check(`${v.name}: «Есть у меня» is remembered on the page`, (await page.locator('.mine-btn[data-st="have"]').getAttribute("aria-pressed")) === "true");
     await page.goto(base + "#/mine", { waitUntil: "domcontentloaded" }); await page.waitForSelector("#mForm");
+    check(`${v.name}: leaving the sheet releases its OpenSeadragon instance`, await page.evaluate(() => !window.__osd));
     check(`${v.name}: collection lists the marked sheet and the Jersey counter is a known 0 of 20`, /1/.test(await page.locator(".stats dd").first().innerText()) && /0 из 20/.test(await page.locator(".stats").innerText()) && /состав неизвестен/.test(await page.locator(".stats").innerText()));
     await page.fill('#mForm [name="title"]', "Colonne de la place Vendome"); await page.fill('#mForm [name="series"]', "Vues de Paris"); await page.fill('#mForm [name="plate"]', "7"); await page.selectOption('#mForm [name="state"]', "до подписи"); await page.fill('#mForm [name="h"]', "245"); await page.fill('#mForm [name="w"]', "320"); await page.fill('#mForm [name="note"]', "куплен на ярмарке, секретная цена 123");
     await page.locator('#mForm button[type="submit"]').click(); await page.waitForSelector(".mlink");
@@ -48,12 +49,24 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     const [dl] = await Promise.all([page.waitForEvent("download"), page.locator("#mExport").click()]); const f = path.join(os.tmpdir(), "cop-" + Date.now() + ".json"); await dl.saveAs(f);
     const exp = JSON.parse(fs.readFileSync(f, "utf8"));
     check(`${v.name}: export is a plain JSON file with both entries and the visitor's own fields`, exp.v === 1 && exp.items.length === 2 && exp.items.some((x) => x.state === "до подписи" && x.h === 245 && /секретная цена/.test(x.note)));
-    await page.locator("#mClear").click().catch(() => {}); page.once("dialog", (d) => d.accept()); await page.locator("#mClear").click(); await page.waitForFunction(() => /Очищено/.test(document.querySelector('[role="status"]').textContent));
+    page.once("dialog", (d) => d.accept()); await page.locator("#mClear").click(); await page.waitForFunction(() => /Очищено/.test(document.querySelector('[role="status"]').textContent));
     await page.setInputFiles("#mImport", f); await page.waitForFunction(() => /Загружено: новых 2/.test(document.querySelector('[role="status"]').textContent));
     check(`${v.name}: import brings the collection back without loss`, (await page.locator(".cwlist li").count()) === 2);
     fs.writeFileSync(f, "{not json"); await page.setInputFiles("#mImport", f); await page.waitForFunction(() => /не похож/.test(document.querySelector('[role="status"]').textContent));
     check(`${v.name}: a broken file is refused with a message, the collection stays`, (await page.locator(".cwlist li").count()) === 2);
     check(`${v.name}: nothing the visitor typed went over the network (only local files were requested)`, external.length === 0 || external.every((u) => !/секретная|123|Vendome/i.test(decodeURIComponent(u))), external.slice(0, 3).join(","));
+    const geminiId = "gm-parismusees-320288773";
+    await page.evaluate(id => {
+      const key = "cop:mine:v1";
+      const collection = JSON.parse(localStorage.getItem(key));
+      collection.items.push({ id: "integration-test", fund: id, title: id, status: "want" });
+      localStorage.setItem(key, JSON.stringify(collection));
+    }, geminiId);
+    await page.reload();
+    const geminiLink = page.locator(`.cwlist a.th[href="#/art/${geminiId}"]`);
+    await geminiLink.click();
+    await page.locator(`.artpage[data-art="${geminiId}"]`).waitFor();
+    check(`${v.name}: saved Gemini fund ID opens the existing art route`, new URL(page.url()).hash === "#/art/" + geminiId);
     check(`${v.name}: no page errors`, errs.length === 0, errs.join(" | ")); await shot("71-mine");
     await ctx.close();
   }

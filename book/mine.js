@@ -25,7 +25,9 @@
 
   async function view() {
     B.setTitle("Моя коллекция"); B.crumbs([{ t: "Книга", href: "#/" }, { t: "Листы Бенуа", href: "#/benoist" }, { t: "Моя коллекция" }]);
-    let g, M; try { [g, M] = await Promise.all([B.loadGallery(), B.sheetModel()]); } catch (e) { return B.notFound(); }
+    const hash = location.hash;
+    let g; try { g = await B.loadGallery(); } catch (e) { if (hash === location.hash) B.notFound(); return; }
+    if (hash !== location.hash) return;
     const fundList = g.works.filter((w) => w.set === "benoist");
     const draw = (msg) => {
       const d = load(), have = d.items.filter((x) => x.status === "have"), want = d.items.filter((x) => x.status === "want");
@@ -40,7 +42,7 @@
           <label>Состояние оттиска (как видите вы)<select name="state">${STATES.map((s) => `<option>${E(s)}</option>`).join("")}</select></label><label>Высота, мм<input name="h" inputmode="decimal"></label><label>Ширина, мм<input name="w" inputmode="decimal"></label><label>Заметка<textarea name="note" maxlength="600" rows="2"></textarea></label>
           <button class="btn" type="submit">Добавить</button><p class="small">Различия состояний вы описываете сами: это ваше наблюдение, а не вывод архива.</p></form>
         <h2>Ваши листы</h2>${d.items.length ? `<ul class="cwlist">${d.items.map((x) => { const w = linked(x); const sugg = !x.fund ? fundList.map((f) => ({ f, s: Math.max(jac(x.title, f.to), jac(x.title, f.t)) })).filter((o) => o.s >= 0.5).sort((a, b) => b.s - a.s).slice(0, 2) : [];
-          return `<li class="cw">${w ? `<a class="th" href="#/sheet/${E(w.id.replace(/^bs-/, ""))}"><img src="${E(w.th)}" alt="" width="96" loading="lazy"></a>` : '<span class="th none" aria-hidden="true">нет</span>'}<div><b>${E(w ? B.cut(w.t, 60) : x.title)}</b> <span class="sub">${x.status === "want" ? "ищу" : "есть"}${x.series ? " · " + E(x.series) : ""}${x.plate ? " № " + E(x.plate) : ""} · ${E(x.state)}${x.h ? " · " + x.h + "×" + x.w + " мм" : ""}</span>${x.note ? `<span class="sub">${E(x.note)}</span>` : ""}
+          return `<li class="cw">${w ? `<a class="th" href="${E(w.link || "#/art/" + w.id)}"><img src="${E(w.th)}" alt="" width="96" loading="lazy"></a>` : '<span class="th none" aria-hidden="true">нет</span>'}<div><b>${E(w ? B.cut(w.t, 60) : x.title)}</b> <span class="sub">${x.status === "want" ? "ищу" : "есть"}${x.series ? " · " + E(x.series) : ""}${x.plate ? " № " + E(x.plate) : ""} · ${E(x.state)}${x.h ? " · " + x.h + "×" + x.w + " мм" : ""}</span>${x.note ? `<span class="sub">${E(x.note)}</span>` : ""}
             ${sugg.map((o) => `<span class="sub">Возможное совпадение в нашем реестре: <a href="#/art/${E(o.f.id)}">${E(B.cut(o.f.t, 50))}</a> (сходство ${Math.round(o.s * 100)} %). <button class="btn ghost mlink" data-id="${E(x.id)}" data-f="${E(o.f.id)}" type="button">Это тот же лист</button></span>`).join("")}<button class="btn ghost mdel" data-id="${E(x.id)}" type="button">Убрать</button></div></li>`; }).join("")}</ul>` : '<p class="small">Пока пусто. Отметьте «Есть у меня» на странице любого листа или добавьте свой лист выше.</p>'}
         ${B.dock({ href: "#/benoist", t: "Листы Бенуа", small: "Дальше" }, { href: "#/", t: "Оглавление" })}</div>`;
       document.getElementById("mForm").addEventListener("submit", (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const d2 = load(); if (d2.items.length >= MAX) return draw("Предел записей достигнут."); d2.items.push(clean({ ...f, h: f.h.replace(",", "."), w: f.w.replace(",", "."), status: "have" })); save(d2); draw("Добавлено."); });
