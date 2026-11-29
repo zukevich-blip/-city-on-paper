@@ -398,3 +398,7 @@ body.ishome .bk-worlds{display:none!important}
 .lscrops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.lscrop{aspect-ratio:4/3;border:1px solid var(--lt-sepia,#c9b393);background-color:#e9dfc9;cursor:zoom-in;min-height:44px}
 .lsbig{aspect-ratio:4/3;max-height:70vh;width:100%;border:1px solid var(--lt-sepia,#c9b393);background-repeat:no-repeat;background-color:#e9dfc9}
 .leaflet-control-attribution a{text-decoration:underline}
+/* layered Paris */
+.lymap{height:min(62vh,560px);border:1px solid var(--lt-sepia,#c9b393);background:#e9dfc9;margin:8px 0}.lyctl{margin:8px 0}.lyctl input{width:100%;min-height:44px}
+.lycard{margin:12px 0;padding:12px;border:1px solid var(--lt-sepia,#c9b393);background:#fbf9f5}.lycard h3{margin:0 0 6px;font:400 22px var(--lt-serif)}
+.tmtick.lywin{white-space:normal;text-align:center;font-size:13px;line-height:1.2;min-width:96px}

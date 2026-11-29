@@ -5,7 +5,7 @@ const fs = require("fs");
 const [, , base] = process.argv;
 if (!base) throw Error("Usage: qa_a11y.js <url of book/>");
 let axeSrc; try { axeSrc = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"); } catch (e) { console.log("axe-core not installed; run: npm i axe-core@4.10.2"); process.exit(2); }
-const ROUTES = ["#/", "#/gallery", "#/art/bs-parismusees-320292326", "#/time", "#/time/madeleine", "#/lost/shtiglits", "#/albums", "#/album/paris-dans-sa-splendeur/0", "#/journey/italiya-xix", "#/authors", "#/author/felix-benoist", "#/techniques", "#/cabinet", "#/inside/madeleine", "#/today"];
+const ROUTES = ["#/", "#/gallery", "#/art/bs-parismusees-320292326", "#/layers", "#/time", "#/time/madeleine", "#/lost/shtiglits", "#/albums", "#/album/paris-dans-sa-splendeur/0", "#/journey/italiya-xix", "#/authors", "#/author/felix-benoist", "#/techniques", "#/cabinet", "#/inside/madeleine", "#/today"];
 const results = [];
 const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ? "PASS" : "FAIL"} ${name} ${detail}`); };
 (async () => {
