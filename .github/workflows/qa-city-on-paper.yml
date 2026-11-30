@@ -376,14 +376,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Re-check the thumbnails that Wikimedia rate-limited (one request per 25 s, 3 tries each, stdlib only)
-        run: python -m tools.world.verify_candidates --retry-image
+      - name: Fetch the thumbnails of admitted Commons candidates the repository does not hold yet (one request per 3 s, stdlib only)
+        run: python -m tools.world.fetch_admitted_images /tmp/cv-images
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: commons-candidate-recheck
-          path: data/collection/candidate-verification.json
-          retention-days: 14
+          name: commons-admitted-images
+          path: /tmp/cv-images
+          if-no-files-found: warn
+          retention-days: 7
 
   webkit-smoke:
     name: WebKit smoke (Safari engine, not a physical device)
