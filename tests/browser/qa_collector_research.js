@@ -86,6 +86,14 @@ const examples = [
             assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem("cop:collector-research:v1"))[key].height, id), "245");
           }
         }
+        if (variant === "plain" && id === "al-p065") {
+          await page.getByLabel("Начало полосы, %").fill("81");
+          await page.getByLabel("Конец полосы, %").fill("96");
+          await page.locator("[data-ocr]").click();
+          await page.waitForFunction(() => !document.querySelector("[data-ocr]").disabled, null, { timeout: 50000 });
+          item.ocrText = await page.locator("[data-inscription]").inputValue();
+          assert.match(item.ocrText, /CONSERVATOIRE/i);
+        }
         report.push(item);
         console.log(JSON.stringify(item));
       }

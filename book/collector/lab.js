@@ -63,7 +63,7 @@ function request(worker, photo, target) {
   });
 }
 
-async function recognize(source, section) {
+async function recognize(source, topPercent, bottomPercent) {
   if (!window.Tesseract) {
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -80,10 +80,16 @@ async function recognize(source, section) {
     workerBlobURL: false, cacheMethod: "none",
   });
   try {
-    const top = section === "lower" ? Math.round(source.height * 0.66) : 0;
-    const { data } = await worker.recognize(source, { rectangle: {
-      left: 0, top, width: source.width, height: source.height - top,
-    } });
+    const top = Math.round(source.height * topPercent / 100);
+    const height = Math.max(1, Math.round(source.height * bottomPercent / 100) - top);
+    const scale = Math.min(2, 1700 / Math.max(source.width, height));
+    const crop = canvas(Math.round(source.width * scale), Math.round(height * scale));
+    const ctx = crop.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, crop.width, crop.height);
+    ctx.drawImage(source, 0, top, source.width, height, 0, 0, crop.width, crop.height);
+    await worker.setParameters({ tessedit_pageseg_mode: window.Tesseract.PSM.SPARSE_TEXT });
+    const { data } = await worker.recognize(crop);
     return { text: data.text.trim(), confidence: data.confidence };
   } finally { await worker.terminate(); }
 }
@@ -100,7 +106,9 @@ export function mount(host, B) {
       <label>Прозрачность фотографии <input data-alpha type="range" min="0" max="100" value="50"></label>
       <p data-links class="btn-row"></p><div data-evidence></div>
       <p class="small">Оцените поля, бумагу и подписи отдельно. Размер в пикселях не позволяет определить размер листа в миллиметрах.</p>
-      <label>Область OCR <select data-region><option value="lower">Нижняя треть листа</option><option value="all">Весь лист</option></select></label>
+      <fieldset><legend>Область OCR · от верхнего края листа</legend>
+        <label>Начало полосы, % <input data-from type="number" min="0" max="96" value="80"></label>
+        <label>Конец полосы, % <input data-to type="number" min="4" max="100" value="100"></label></fieldset>
       <p><button type="button" class="btn ghost" data-ocr>Прочитать французскую надпись</button></p>
       <label>Текст надписи <textarea data-inscription rows="3" maxlength="4000"></textarea></label>
       <p data-ocr-status role="status" class="small"></p>
@@ -304,10 +312,16 @@ export function mount(host, B) {
   const ocr = find("[data-ocr]");
   ocr.onclick = async () => {
     const version = ticket, status = find("[data-ocr-status]");
+    const from = find("[data-from]"), to = find("[data-to]");
+    const start = from.valueAsNumber, end = to.valueAsNumber;
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end > 100 || end - start < 4) {
+      status.textContent = "Укажите начало и конец полосы от 0 до 100%. Высота полосы не менее 4%.";
+      return;
+    }
     ocr.disabled = true;
     status.textContent = "Распознаём надпись локально…";
     try {
-      const { text, confidence } = await recognize(alignment || photo, find("[data-region]").value);
+      const { text, confidence } = await recognize(alignment || photo, start, end);
       if (!active(version)) return;
       inscription.value = text.slice(0, 4000);
       status.textContent = text
