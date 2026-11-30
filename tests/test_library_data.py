@@ -65,6 +65,6 @@ def test_curator_review_findings_are_in_the_data():
     assert "Benoist" in p64["au"]["stone"]  # stone reading kept, the conflicting museum credit disclosed
     assert next(p for p in paris["plates"] if p["k"] == "81")["au"]["status"] == "non_benoist"
     p65 = next(p for p in paris["plates"] if p["k"] == "65")
-    assert [v["verified"] for v in p65["variants"]] == [True, False, False] and "Bachelier" in p65["au"]["stone"] and "Mathieu" in p65["variants"][1]["stone"]
+    assert [v["verified"] for v in p65["variants"]] == [False, True, False] and "Bachelier" in p65["au"]["stone"] and "Mathieu" in p65["variants"][0]["stone"]
     assert {p["k"] for p in paris["plates"] if p["au"]["checked"]} == {"64", "65", "81"}  # only what we read ourselves is called checked
     assert paris["year"] == "1861" and any(p["dup_of"] == "jersey" for p in bret["plates"])

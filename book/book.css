@@ -427,3 +427,4 @@ body.ishome .bk-worlds{display:none!important}
 .lib-tocl .lib-gap{padding:8px 10px;color:var(--lt-ink-2);font:italic 13px var(--lt-sans);background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(120,100,70,.12) 6px 7px)}
 .lib-roles{margin:8px 0}
 .libreader .thumbrail .th2 span{display:block;font:11px var(--lt-sans);text-align:center}
+.lib-states{margin:8px 0;padding-left:20px;display:grid;gap:10px}.lib-crop{max-width:100%;height:auto;border:1px solid var(--lt-sepia);background:var(--lt-wash)}

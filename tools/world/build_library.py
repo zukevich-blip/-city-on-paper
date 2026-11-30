@@ -138,9 +138,15 @@ def paris(idx) -> dict:
                "img": {"t": "iiif", "s": p["iiifImageServiceUrl"], "w": p["pixelWidth"], "h": p["pixelHeight"], "page": p["heidelbergViewerUrl"], "lic": "Public Domain Mark 1.0"}, "au": au, "fund": fid, "link": link}
         if key == "65":
             row["variants"] = [
-                {"label": "Экземпляр Heidelberg (Paris, quai des Augustins, 55)", "stone": q["verbatimStoneCredit"], "verified": True, "how": "прочитано нами на скане: «Félix Benoist del. Bachelier lith. Fig. par Bayot.», адрес «Nantes, lith. Charpentier, Edit. Paris, quai des Augustins, 55»", "url": p["heidelbergViewerUrl"]},
-                {"label": "BnF, Collection De Vinck 15575 (адрес quai Conti, 3): камень A", "stone": "A. Mathieu lith.", "verified": False, "how": "по пакету Stage 4; страницу BnF проверить не удалось (доступ закрыт защитой сайта)", "url": "https://gallica.bnf.fr/ark:/12148/btv1b53018698v"},
-                {"label": "Rijksmuseum RP-P-2015-26-1660: раскрашенный отдельный оттиск без номера и заголовка серии, тот же камень Bachelier", "stone": "Bachelier lith.", "verified": False, "how": "по пакету Stage 4 (сравнительная вырезка лежит в приватных материалах); нами не сверено", "url": "https://www.rijksmuseum.nl/en/collection/RP-P-2015-26-1660"}]
+                {"label": "Состояние 1, камень A", "institution": "BnF, Collection De Vinck", "shelfmark": "De Vinck 15575, ark:/12148/btv1b53018698v", "address": "Paris, quai Conti, 3", "stone": "A. Mathieu lith.", "verified": False,
+                 "how": "по пакету Stage 4; страницу BnF проверить не удалось (доступ закрыт защитой сайта); картинка не показывается: условия повторного использования не проверены",
+                 "rights": "условия указаны на странице записи BnF, нами не проверены", "url": "https://gallica.bnf.fr/ark:/12148/btv1b53018698v"},
+                {"label": "Состояние 2a, камень B: планша в альбоме", "institution": "Universitätsbibliothek Heidelberg", "shelfmark": "audiganne1861bd2, канвас 0164", "address": "Nantes, lith. Charpentier, Édit.-Paris, quai des Augustins, 55", "stone": q["verbatimStoneCredit"], "verified": True,
+                 "how": "прочитано нами на скане: «Félix Benoist del. Bachelier lith. Fig. par Bayot.»", "rights": "Public Domain Mark 1.0 (манифест библиотеки)", "url": p["heidelbergViewerUrl"],
+                 "crop": {"t": "iiif", "s": p["iiifImageServiceUrl"], "region": "pct:0,79.5,100,5", "w": 1400}},
+                {"label": "Состояние 2b, камень B: раскрашенный отдельный оттиск без номера и заголовка серии", "institution": "Rijksmuseum, Amsterdam", "shelfmark": "RP-P-2015-26-1660", "address": "quai des Augustins, 55 (по пакету)", "stone": "Bachelier lith.", "verified": False,
+                 "how": "по пакету Stage 4: тот же камень, что в экземпляре Heidelberg; подпись на оттиске нами не сверена. Права на изображение: CC0 по записи нашего фонда", "rights": "CC0 (по записи фонда: oa-wm-v3-84959614)", "url": "https://www.rijksmuseum.nl/en/collection/RP-P-2015-26-1660",
+                 "fund": "oa-wm-v3-84959614", "link": "#/art/oa-wm-v3-84959614", "thumb": "img/gallery/t/oa-wm-v3-84959614.jpg"}]
             row["variants_note"] = "Один рисунок Феликса Бенуа литографирован на двух разных камнях, известны три состояния. Метка «65» в манифесте Heidelberg у канваса 0103 относится к странице текста (с. 65), а не ко второму варианту планши."
         plates.append(row)
     hc = json.loads((ROOT / "data/library/heidelberg-covers.json").read_text(encoding="utf-8"))
