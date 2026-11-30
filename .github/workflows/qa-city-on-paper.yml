@@ -436,6 +436,7 @@ jobs:
       - name: WebKit smoke test
         run: |
           node tests/browser/qa_raisonne.js http://127.0.0.1:8765/book/ webkit
+          node tests/browser/qa_collector_research.js http://127.0.0.1:8765/book/ "" webkit
           node tests/browser/qa_webkit.js http://127.0.0.1:8765/
           node tests/browser/qa_gallery_budget.js http://127.0.0.1:8765/book/ webkit
           node tests/browser/qa_spatial.js http://127.0.0.1:8765/book/ webkit
