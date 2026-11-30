@@ -57,6 +57,9 @@
     save(d); document.querySelectorAll(".mine-btn").forEach((x) => { const i2 = d.items.find((y) => y.fund === f); x.setAttribute("aria-pressed", String(Boolean(i2 && i2.status === x.dataset.st))); });
   }));
 
+  B.mineSpecimens = () => load().items.filter(item => item?.status === "have" && item.id)
+    .map(({ id, title }) => ({ id, title }));
+
   B.mineCatalogueEntries = ids => {
     const keys = new Set(ids);
     return load().items.filter(item => keys.has(item?.fund));
@@ -73,8 +76,9 @@
       if (!info) return;
       if (!(await B.minePhotos.available())) { info.hidden = false; info.textContent = "Фото листов недоступны: этот браузер не даёт сохранять данные сайта (приватный режим?). Описания листов работают."; return; }
       let rows = []; try { rows = await pAll(); } catch (e) { /* ignore */ }
-      (window.__mineUrls || []).forEach((u) => URL.revokeObjectURL(u)); const byId = new Map(rows.map((r) => [r.id, r])), urls = window.__mineUrls = [];
       let est = ""; try { if (navigator.storage && navigator.storage.estimate) { const q = await navigator.storage.estimate(); est = ` Занято сайтом: ${fmtMB(q.usage || 0)} из ~${fmtMB(q.quota || 0)}.`; } } catch (e) { /* ignore */ }
+      if (!info.isConnected || !exp.isConnected) return;
+      (window.__mineUrls || []).forEach((u) => URL.revokeObjectURL(u)); const byId = new Map(rows.map((r) => [r.id, r])), urls = window.__mineUrls = [];
       const last = lastBackup();
       info.hidden = false;
       info.textContent = `Фото вашего экземпляра хранятся только в этом браузере и никуда не отправляются. Метаданные снимка, включая место съёмки, удаляются при сохранении. Лимит: ${MAXP_ITEM} фото на лист, ${MAXP} всего.${est} ${last ? "Последняя копия: " + last + "." : d.items.length ? "Копию вы ещё не скачивали." : ""} Safari может очистить данные сайта при долгом неиспользовании, поэтому скачивайте копию с фото.`;
@@ -103,7 +107,7 @@
       B.app().innerHTML = `<div class="page-enter"><section class="chead compact"><p class="eyebrow">Личное</p><h1>Моя коллекция</h1><p class="lede">Ваши листы Бенуа и список желаемого. Всё хранится только в этом браузере и никуда не отправляется. Мы не определяем подлинность и не оцениваем стоимость.</p></section>
         <p class="small" role="status" id="mMsg">${E(msg || "")}</p><p class="small" id="mPhotoInfo" hidden></p>
         <dl class="stats"><div><dt>Есть у вас</dt><dd>${have.length}</dd></div><div><dt>Ищете</dt><dd>${want.length}</dd></div><div><dt>Альбом Джерси</dt><dd>${jHave} из ${jersey.length}</dd></div><div><dt>Остальные серии</dt><dd>состав неизвестен</dd></div></dl>
-        <p class="btn-row"><a class="btn ghost" href="#/raisonne">Научный каталог</a><button class="btn" id="mExport" type="button">Скачать файл коллекции</button><button class="btn ghost" id="mExportP" type="button" hidden>Скачать копию с фото</button><label class="btn ghost" for="mImport">Загрузить файл</label><input type="file" id="mImport" accept="application/json,.json" hidden><button class="btn ghost" id="mClear" type="button">Очистить</button></p>
+        <p class="btn-row"><a class="btn ghost" href="#/raisonne">Научный каталог</a><a class="btn ghost" href="#/collector">Исследовать литографию</a><button class="btn" id="mExport" type="button">Скачать файл коллекции</button><button class="btn ghost" id="mExportP" type="button" hidden>Скачать копию с фото</button><label class="btn ghost" for="mImport">Загрузить файл</label><input type="file" id="mImport" accept="application/json,.json" hidden><button class="btn ghost" id="mClear" type="button">Очистить</button></p>
         <h2>Добавить свой лист</h2>
         <form id="mForm" class="mform"><label>Название на листе<input name="title" required maxlength="200"></label><label>Серия<input name="series" maxlength="120"></label><label>Номер планши<input name="plate" maxlength="20" inputmode="numeric"></label><label>Надпись на листе<input name="inscription" maxlength="300"></label><label>Издатель или печатник по подписи<input name="publisher" maxlength="160"></label>
           <label>Состояние оттиска (как видите вы)<select name="state">${STATES.map((s) => `<option>${E(s)}</option>`).join("")}</select></label><label>Высота, мм<input name="h" inputmode="decimal"></label><label>Ширина, мм<input name="w" inputmode="decimal"></label><label>Заметка<textarea name="note" maxlength="600" rows="2"></textarea></label>
@@ -111,6 +115,7 @@
         <h2>Ваши листы</h2>${d.items.length ? `<ul class="cwlist">${d.items.map((x) => { const w = linked(x); const sugg = !x.fund ? fundList.map((f) => ({ f, s: Math.max(jac(x.title, f.to), jac(x.title, f.t)) })).filter((o) => o.s >= 0.5).sort((a, b) => b.s - a.s).slice(0, 2) : [];
           return `<li class="cw">${w ? `<a class="th" href="${E(w.link || "#/art/" + w.id)}"><img src="${E(w.th)}" alt="" width="96" loading="lazy"></a>` : '<span class="th none" aria-hidden="true">нет</span>'}<div><b>${w ? E(B.cut(w.t, 60)) : /^lib:[a-z0-9-]+:[a-z0-9-]+$/.test(x.fund || "") ? `<a href="#/library/${E(x.fund.split(":")[1])}/${E(x.fund.split(":")[2])}">${E(x.title)}</a>` : E(x.title)}</b> <span class="sub">${x.status === "want" ? "ищу" : "есть"}${x.series ? " · " + E(x.series) : ""}${x.plate ? " № " + E(x.plate) : ""} · ${E(x.state)}${x.h ? " · " + x.h + "×" + x.w + " мм" : ""}</span>${x.note ? `<span class="sub">${E(x.note)}</span>` : ""}
             ${x.fund ? `<p class="small"><a href="${E(B.catalogueReference(x.fund))}">Сверить с научным каталогом</a></p>` : ""}
+            ${x.status === "have" ? `<p class="small"><a href="#/collector/${encodeURIComponent(x.id)}">Исследовать этот экземпляр</a></p>` : ""}
             ${sugg.map((o) => `<span class="sub">Возможное совпадение в нашем реестре: <a href="#/art/${E(o.f.id)}">${E(B.cut(o.f.t, 50))}</a> (сходство ${Math.round(o.s * 100)} %). <button class="btn ghost mlink" data-id="${E(x.id)}" data-f="${E(o.f.id)}" type="button">Это тот же лист</button></span>`).join("")}<div class="mphotos" data-item="${E(x.id)}" hidden></div><button class="btn ghost mdel" data-id="${E(x.id)}" type="button">Убрать</button></div></li>`; }).join("")}</ul>` : '<p class="small">Пока пусто. Отметьте «Есть у меня» на странице любого листа или добавьте свой лист выше.</p>'}
         ${B.dock({ href: "#/benoist", t: "Листы Бенуа", small: "Дальше" }, { href: "#/", t: "Оглавление" })}</div>`;
       document.getElementById("mForm").addEventListener("submit", (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const d2 = load(); if (d2.items.length >= MAX) return draw("Предел записей достигнут."); d2.items.push(clean({ ...f, h: f.h.replace(",", "."), w: f.w.replace(",", "."), status: "have" })); save(d2); draw("Добавлено."); });
