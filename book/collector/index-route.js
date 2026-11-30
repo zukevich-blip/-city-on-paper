@@ -1,6 +1,6 @@
 (function () {
   const B = window.CoPBook;
-  B.routes.collector = () => {
+  B.routes.collector = specimen => {
     const hash = location.hash;
     B.setTitle("Исследование литографии");
     B.crumbs([{ t: "Книга", href: "#/" }, { t: "Моя коллекция", href: "#/mine" }, { t: "Исследование литографии" }]);
@@ -17,7 +17,7 @@
         if (location.hash !== hash || !host.isConnected) return;
         start.hidden = true;
         host.hidden = false;
-        lab.mount(host, B);
+        lab.mount(host, B, specimen);
       } catch { if (host.isConnected) { start.textContent = "Повторить загрузку"; start.disabled = false; } }
     };
   };

@@ -1,5 +1,5 @@
 const relative = path => new URL(path, import.meta.url);
-const caseKey = "cop:collector-research:v1";
+import { appendResearch, backupResearch, history, restoreResearch } from "./history.js";
 
 function canvas(width, height) {
   const element = document.createElement("canvas");
@@ -94,9 +94,15 @@ async function recognize(source, topPercent, bottomPercent) {
   } finally { await worker.terminate(); }
 }
 
-export function mount(host, B) {
+export function mount(host, B, specimenId) {
   host.innerHTML = `<h2>Фотография и музейный образец</h2>
-    <details data-saved><summary>Сохранённые исследования</summary><div data-saved-list></div></details>
+    <label>Мой экземпляр <select data-specimen><option value="">Выберите экземпляр</option></select></label>
+    <p class="small"><a href="#/mine">Добавить лист в мою коллекцию</a></p>
+    <details data-saved><summary>Сохранённые исследования</summary><div data-saved-list></div>
+      <button class="btn ghost" type="button" data-backup>Скачать резервную копию исследований</button>
+      <label>Восстановить исследования <input type="file" data-restore accept="application/json,.json"></label>
+      <p class="small">Копия содержит наблюдения и результаты, фотографии хранятся отдельно.</p>
+      <p data-backup-status role="status"></p></details>
     <label>Фотография листа <input type="file" accept="image/*"></label>
     <p class="small">До 20 МБ. Лучше фотографировать весь лист при равномерном освещении.</p>
     <p data-progress role="status"></p><div data-preview></div><div data-results></div>
@@ -128,26 +134,56 @@ export function mount(host, B) {
   const stop = () => { worker?.terminate(); worker = null; };
   window.addEventListener("hashchange", stop, { once: true });
   const createWorker = () => new Worker(relative("vision.js"));
-  const records = () => JSON.parse(localStorage.getItem(caseKey) || "{}");
+  const specimen = find("[data-specimen]");
+  const specimens = new Map(B.mineSpecimens().map(row => [row.id, row]));
+  for (const row of specimens.values()) specimen.add(new Option(row.title || row.id, row.id));
+  if (specimens.has(specimenId)) specimen.value = specimenId;
+  const backupStatus = find("[data-backup-status]");
+  find("[data-backup]").onclick = () => {
+    try {
+      const url = URL.createObjectURL(new Blob([backupResearch()], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "benoist-research-backup.json";
+      host.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch { backupStatus.textContent = "Не удалось сохранить копию исследований."; }
+  };
+  find("[data-restore]").onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 8_000_000) throw Error("file size");
+      const text = await file.text();
+      if (!host.isConnected) return;
+      const count = restoreResearch(text);
+      backupStatus.textContent = `Добавлено исследований: ${count}. Предыдущая история сохранена.`;
+      listRecords();
+    } catch { backupStatus.textContent = "Не удалось импортировать копию. Существующая история сохранена."; }
+    finally { event.target.value = ""; }
+  };
 
   function listRecords() {
     const list = find("[data-saved-list]");
     let values;
-    try { values = Object.values(records()).sort((a, b) => b.recorded.localeCompare(a.recorded)); }
+    try { values = history().filter(row => !specimen.value || row.specimenId === specimen.value || !row.specimenId); }
     catch { list.textContent = "Сохранённые исследования недоступны."; return; }
     list.replaceChildren();
     if (!values.length) { list.textContent = "Сохранённых исследований пока нет."; return; }
     for (const item of values) {
       const card = document.createElement("details"), title = document.createElement("summary");
-      title.textContent = item.title;
+      title.textContent = `${item.specimenTitle || "Экземпляр не указан"} · ${item.title}`;
       card.append(title);
       const body = document.createElement("p");
-      body.textContent = [item.recorded.slice(0, 10), item.height && item.width ? `${item.height} × ${item.width} мм` : "", item.inscription, item.notes, item.registration && `Точки совмещения: ${item.registration.inliers} из ${item.registration.candidates}`].filter(Boolean).join(" · ");
+      body.textContent = [item.recorded.slice(0, 19).replace("T", " "), item.height && item.width ? `${item.height} × ${item.width} мм` : "", item.inscription, item.notes, item.registration && `Точки совмещения: ${item.registration.inliers} из ${item.registration.candidates}`].filter(Boolean).join(" · ");
       card.append(body);
       list.append(card);
     }
   }
   listRecords();
+  specimen.onchange = () => { listRecords(); fillFields(); };
 
   async function renderEvidence(id, version) {
     const output = find("[data-evidence]");
@@ -242,12 +278,7 @@ export function mount(host, B) {
       const sheet = Object.hasOwn(routes, row.id);
       find("[data-links]").innerHTML = `<a class="btn ghost" href="#/${sheet ? "sheet" : "art"}/${encodeURIComponent(sheet ? routes[row.id] : row.id)}">Музейный образец, OpenSeadragon и размеры</a>
         <a class="btn ghost" href="${B.esc(B.catalogueReference(row.id))}">Сверить издания, камни и состояния</a>`;
-      let earlier;
-      try { earlier = records()[row.id]; } catch { earlier = null; }
-      form.elements.height.value = earlier?.height || "";
-      form.elements.width.value = earlier?.width || "";
-      form.elements.notes.value = earlier?.notes || "";
-      inscription.value = earlier?.inscription || "";
+      fillFields();
       find("[data-ocr-status]").textContent = "";
       save.textContent = "";
       comparison.hidden = false;
@@ -330,18 +361,29 @@ export function mount(host, B) {
     } catch { if (active(version)) status.textContent = "OCR недоступен. Можно вписать надпись вручную."; }
     finally { ocr.disabled = false; }
   };
+  function fillFields() {
+    const owner = specimens.get(specimen.value);
+    let prior;
+    try { prior = owner && history().find(row => row.specimenId === owner.id && row.museumId === selected?.id); } catch { prior = null; }
+    form.elements.height.value = prior?.height || "";
+    form.elements.width.value = prior?.width || "";
+    form.elements.notes.value = prior?.notes || "";
+    inscription.value = prior?.inscription || "";
+    save.textContent = "";
+  }
+
   form.onsubmit = event => {
     event.preventDefault();
     if (!selected) return;
+    const owner = specimens.get(specimen.value);
+    if (!owner) { save.textContent = "Выберите собственный экземпляр из личной коллекции."; specimen.focus(); return; }
     try {
-      const current = records();
-      current[selected.id] = {
-        recorded: new Date().toISOString(), title: selected.title,
+      appendResearch({
+        specimenId: owner.id, specimenTitle: owner.title, museumId: selected.id, title: selected.title,
         height: form.elements.height.value, width: form.elements.width.value,
         notes: form.elements.notes.value, inscription: inscription.value,
         registration: observation,
-      };
-      localStorage.setItem(caseKey, JSON.stringify(current));
+      });
       save.textContent = "Исследование сохранено на этом устройстве.";
       listRecords();
     } catch { save.textContent = "Не удалось сохранить исследование."; }

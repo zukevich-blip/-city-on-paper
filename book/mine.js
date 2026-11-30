@@ -57,6 +57,9 @@
     save(d); document.querySelectorAll(".mine-btn").forEach((x) => { const i2 = d.items.find((y) => y.fund === f); x.setAttribute("aria-pressed", String(Boolean(i2 && i2.status === x.dataset.st))); });
   }));
 
+  B.mineSpecimens = () => load().items.filter(item => item?.status === "have" && item.id)
+    .map(({ id, title }) => ({ id, title }));
+
   B.mineCatalogueEntries = ids => {
     const keys = new Set(ids);
     return load().items.filter(item => keys.has(item?.fund));
@@ -112,6 +115,7 @@
         <h2>Ваши листы</h2>${d.items.length ? `<ul class="cwlist">${d.items.map((x) => { const w = linked(x); const sugg = !x.fund ? fundList.map((f) => ({ f, s: Math.max(jac(x.title, f.to), jac(x.title, f.t)) })).filter((o) => o.s >= 0.5).sort((a, b) => b.s - a.s).slice(0, 2) : [];
           return `<li class="cw">${w ? `<a class="th" href="${E(w.link || "#/art/" + w.id)}"><img src="${E(w.th)}" alt="" width="96" loading="lazy"></a>` : '<span class="th none" aria-hidden="true">нет</span>'}<div><b>${w ? E(B.cut(w.t, 60)) : /^lib:[a-z0-9-]+:[a-z0-9-]+$/.test(x.fund || "") ? `<a href="#/library/${E(x.fund.split(":")[1])}/${E(x.fund.split(":")[2])}">${E(x.title)}</a>` : E(x.title)}</b> <span class="sub">${x.status === "want" ? "ищу" : "есть"}${x.series ? " · " + E(x.series) : ""}${x.plate ? " № " + E(x.plate) : ""} · ${E(x.state)}${x.h ? " · " + x.h + "×" + x.w + " мм" : ""}</span>${x.note ? `<span class="sub">${E(x.note)}</span>` : ""}
             ${x.fund ? `<p class="small"><a href="${E(B.catalogueReference(x.fund))}">Сверить с научным каталогом</a></p>` : ""}
+            ${x.status === "have" ? `<p class="small"><a href="#/collector/${encodeURIComponent(x.id)}">Исследовать этот экземпляр</a></p>` : ""}
             ${sugg.map((o) => `<span class="sub">Возможное совпадение в нашем реестре: <a href="#/art/${E(o.f.id)}">${E(B.cut(o.f.t, 50))}</a> (сходство ${Math.round(o.s * 100)} %). <button class="btn ghost mlink" data-id="${E(x.id)}" data-f="${E(o.f.id)}" type="button">Это тот же лист</button></span>`).join("")}<div class="mphotos" data-item="${E(x.id)}" hidden></div><button class="btn ghost mdel" data-id="${E(x.id)}" type="button">Убрать</button></div></li>`; }).join("")}</ul>` : '<p class="small">Пока пусто. Отметьте «Есть у меня» на странице любого листа или добавьте свой лист выше.</p>'}
         ${B.dock({ href: "#/benoist", t: "Листы Бенуа", small: "Дальше" }, { href: "#/", t: "Оглавление" })}</div>`;
       document.getElementById("mForm").addEventListener("submit", (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const d2 = load(); if (d2.items.length >= MAX) return draw("Предел записей достигнут."); d2.items.push(clean({ ...f, h: f.h.replace(",", "."), w: f.w.replace(",", "."), status: "have" })); save(d2); draw("Добавлено."); });
