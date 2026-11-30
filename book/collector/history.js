@@ -2,7 +2,7 @@ const key = "cop:collector-research:v2";
 const legacyKey = "cop:collector-research:v1";
 const kind = "city-on-paper-collector-research";
 const fields = { id: 140, specimenId: 40, specimenTitle: 200, museumId: 140, title: 500,
-  recorded: 32, height: 24, width: 24, notes: 8000, inscription: 4000 };
+  recorded: 32, height: 24, width: 24, notes: 8000, inscription: 4000, inscriptionSource: 12 };
 
 function normalize(row) {
   if (!row || typeof row !== "object") throw Error("record");

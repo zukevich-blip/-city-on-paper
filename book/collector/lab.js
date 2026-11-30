@@ -138,6 +138,7 @@ export function mount(host, B, specimenId) {
       <p class="small">Копия содержит наблюдения и результаты, фотографии хранятся отдельно.</p>
       <p data-backup-status role="status"></p></details>
     <label>Фотография листа <input data-sheet-photo type="file" accept="image/*"></label>
+    <button class="btn ghost" type="button" data-unidentified>Исследовать без музейного образца</button>
     <button class="btn ghost" type="button" data-cancel hidden>Отменить обработку</button>
     <p class="small">До 20 МБ. Лучше фотографировать весь лист при равномерном освещении.</p>
     <p data-progress role="status"></p><div data-preview></div><div data-results></div>
@@ -173,7 +174,7 @@ export function mount(host, B, specimenId) {
   const progress = find("[data-progress]"), results = find("[data-results]"), comparison = find("[data-comparison]");
   const visual = find("[data-visual]"), fit = find("[data-fit]"), alpha = find("[data-alpha]"), mode = find("[data-mode]");
   const form = find("[data-record]"), inscription = find("[data-inscription]"), save = find("[data-save]");
-  let worker, photo, selected, alignment, target, overlay, observation, vision, detailOperation, ticket = 0;
+  let worker, photo, selected, alignment, target, overlay, observation, inscriptionSource = "", vision, detailOperation, ticket = 0;
   const originals = new Map();
   const cancel = find("[data-cancel]"), originalView = find("[data-original]");
   const active = version => host.isConnected && version === ticket;
@@ -301,6 +302,24 @@ export function mount(host, B, specimenId) {
     ctx.globalAlpha = 1;
   }
   mode.onchange = alpha.oninput = redraw;
+  find("[data-unidentified]").onclick = () => {
+    ticket++;
+    stop();
+    cancelDetail();
+    clearOriginal();
+    cancel.hidden = true;
+    selected = { id: "", title: "Образец не выбран" };
+    overlay = alignment = observation = null;
+    visual.replaceChildren();
+    find("[data-links]").replaceChildren();
+    find("[data-evidence]").replaceChildren();
+    fit.textContent = "Лист можно описать или прочитать его надписи без выбора музейного образца.";
+    alpha.disabled = mode.disabled = true;
+    fillFields();
+    ocr.disabled = fragment.disabled = false;
+    ocrStatus.textContent = "";
+    comparison.hidden = false;
+  };
 
   async function compare(row) {
     const version = ++ticket;
@@ -309,6 +328,7 @@ export function mount(host, B, specimenId) {
     clearOriginal();
     cancel.hidden = false;
     selected = row;
+    find("[data-ocr]").disabled = find("[data-fragment]").disabled = false;
     comparison.hidden = true;
     overlay = alignment = observation = null;
     find("[data-evidence]").replaceChildren();
@@ -376,6 +396,7 @@ export function mount(host, B, specimenId) {
     results.replaceChildren();
     find("[data-preview]").replaceChildren();
     if (!validPhoto(file)) {
+      cancel.hidden = true;
       progress.textContent = "Выберите изображение до 20 МБ.";
       return;
     }
@@ -474,6 +495,7 @@ export function mount(host, B, specimenId) {
       const { text, confidence } = await recognize(crop, signal);
       signal.throwIfAborted();
       inscription.value = text.slice(0, 4000);
+      inscriptionSource = source.value;
       ocrStatus.textContent = text
         ? `Предварительный OCR. Оценка движка ${Math.round(confidence)}%. Сверьте с фотографией и музейной записью. ${size}`
         : `Разборчивый текст не найден. ${size}`;
@@ -500,6 +522,7 @@ export function mount(host, B, specimenId) {
     form.elements.width.value = prior?.width || "";
     form.elements.notes.value = prior?.notes || "";
     inscription.value = prior?.inscription || "";
+    inscriptionSource = prior?.inscriptionSource || "";
     save.textContent = "";
   }
 
@@ -513,7 +536,7 @@ export function mount(host, B, specimenId) {
         specimenId: owner.id, specimenTitle: owner.title, museumId: selected.id, title: selected.title,
         height: form.elements.height.value, width: form.elements.width.value,
         notes: form.elements.notes.value, inscription: inscription.value,
-        registration: observation,
+        registration: observation, inscriptionSource,
       });
       save.textContent = "Исследование сохранено на этом устройстве.";
       listRecords();
