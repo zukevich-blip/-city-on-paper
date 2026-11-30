@@ -186,8 +186,8 @@
         ${sourceLink(entity?.digital) || "<p>Прямая ссылка на цифровой источник не указана.</p>"}
         ${crosswalk.quality.works_without_direct_image_url.includes(id) ? '<p class="small">В исследовательском пакете нет прямого URL изображения для этой записи.</p>' : ""}</section>
       <details class="rc-panel" open><summary>Рисунок и авторство</summary>
-        ${entity?.non_benoist ? "<p>В источнике эта работа включена в альбом без атрибуции Бенуа.</p>" : ""}
-        <p>${E(B.attributionEvidence(au))}</p>
+        ${!au && entity?.non_benoist ? "<p>В источнике эта работа включена в альбом без атрибуции Бенуа.</p>" : ""}
+        <p>${E([B.attributionEvidence(au), B.attributionConclusion(au)].filter(Boolean).join(" "))}</p>
         ${au?.basis ? `<p class="small">${E(au.basis)}. ${sourceLink(plate.img?.page)}</p>` : ""}
         ${roles ? `<ul>${roles}</ul>` : "<p>Роли в этой записи не указаны.</p>"}
         ${inscription ? `<p>Подпись на камне: <q>${E(inscription)}</q></p>` : ""}
