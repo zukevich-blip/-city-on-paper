@@ -103,7 +103,7 @@ async function accessibility(page) {
       await open("#/raisonne");
       await page.locator("#rcResults").waitFor();
       await delayedResponse;
-      assert.equal(await page.locator(".rc h1").innerText(), "Научный каталог Бенуа");
+      assert.equal(await page.locator(".rc h1").textContent(), "Научный каталог Бенуа");
       assert.deepEqual(errors, []);
       console.log(`PASS ${device.viewport.width}px catalogue facets, plate 65, ambiguous and missing links, local collection`);
       await context.close();
