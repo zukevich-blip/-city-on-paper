@@ -33,7 +33,7 @@ jobs:
         with:
           # Explicitly published public demonstration. Original research PRs
           # stay draft; never auto-follow their new commits.
-          ref: 1b7696a297e937415483c3aa20ca880b965f88f0
+          ref: b7bc92582c8a8f4ca14577c07b3efb4084215694
 
       - name: Verify exact approved test run before downloading
         id: source
@@ -43,8 +43,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RUN_ID=46342957318
-          EXPECTED_SHA=1b7696a297e937415483c3aa20ca880b965f88f0
+          RUN_ID=46359936238
+          EXPECTED_SHA=b7bc92582c8a8f4ca14577c07b3efb4084215694
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           gh api "repos/$GH_REPO/actions/runs/$RUN_ID" > /tmp/city-public-tested-run.json
           ACTUAL_SHA="$(python -c 'import json;print(json.load(open("/tmp/city-public-tested-run.json"))["head_sha"])')"
@@ -52,7 +52,7 @@ jobs:
           test "$ACTUAL_SHA" = "$EXPECTED_SHA"
           test "$CONCLUSION" = success
           count="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/artifacts" --jq '[.artifacts[] | select(.name=="city-on-paper-vnext-preview" and .expired==false)] | length')"
-          test "$count" -gt 0
+          test "$count" -eq 1
           echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
           echo "Publishing exact tested revision $EXPECTED_SHA from CI run $RUN_ID"
 
@@ -213,9 +213,9 @@ jobs:
           path=Path("public/PUBLIC_DEMO_REVISION.json")
           path.write_text(json.dumps({
             "kind": "public demonstration / research preview",
-            "source_revision": "1b7696a297e937415483c3aa20ca880b965f88f0",
+            "source_revision": "b7bc92582c8a8f4ca14577c07b3efb4084215694",
             "overlay_browser_qa": "not_used",
-            "qa_run": 46342957318,
+            "qa_run": 46359936238,
             "qa_conclusion": "success",
             "publication": "museum-safe allowlist",
             "scientific_acceptance": "research_draft_unverified"
