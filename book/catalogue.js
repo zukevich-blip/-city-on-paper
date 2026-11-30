@@ -21,7 +21,8 @@
   const roleNames = { drawer: "Рисовальщик", lithographer: "Литограф", figures: "Фигуры", afterSource: "По оригиналу", printerPublisher: "Печатник или издатель" };
   const normalize = text => String(text ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const unique = values => [...new Set(values)];
-  let catalogue;
+  let catalogue, navigation = 0;
+  const stableLink = row => workLink(row.key);
 
   const json = async url => {
     const response = await fetch(url);
@@ -31,19 +32,30 @@
 
   const load = () => catalogue || (catalogue = Promise.all([
     json("catalogue/entities.json"), json("catalogue/id-map.json"),
-  ]).then(([entities, crosswalk]) => {
+    json("catalogue/aliases.json"), json("catalogue/reviews.json"), json("catalogue/sheet-routes.json"),
+  ]).then(([entities, crosswalk, aliasFile, reviewFile, sheetRoutes]) => {
+    const aliases = aliasFile.aliases, reviews = reviewFile.reviews;
+    const retired = new Set(reviews.map(r => r.supersedes));
+    const redirected = new Map(reviews.filter(r => r.canonical && !retired.has(r.id)).flatMap(r => r.subjects
+      .filter(key => key !== r.canonical).map(key => [key, r.canonical])));
     const rows = Object.entries(crosswalk.works).map(([id, match]) => {
       const type = entities.drawings[id] ? "drawing" : entities.stones[id] ? "stone" : "work";
       const entity = (entities.drawings[id] || entities.stones[id] || entities.works[id]);
       const title = entity?.title || id;
       const roles = Object.values(entity?.roles || {}).flat().filter(Boolean);
       const accessions = match.specimens.map(key => entities.specimens[key]?.accession).filter(Boolean);
-      return { id, type, entity, title, match, search: normalize([id, title, ...roles, ...accessions, ...match.fund].join(" ")) };
+      return { id, key: aliases[id], type, entity, title, match, search: normalize([id, title, ...roles, ...accessions, ...match.fund].join(" ")) };
     });
-    return { entities, crosswalk, rows, by: new Map(rows.map(row => [row.id, row])) };
+    const byKey = new Map(rows.map(row => [row.key, row]));
+    const by = new Map(rows.flatMap(row => [[row.id, row], [row.key, row]]));
+    for (const [alias, key] of Object.entries(aliases)) {
+      const row = byKey.get(redirected.get(key) || key);
+      if (row) { by.set(alias, row); by.set(key, row); }
+    }
+    return { entities, crosswalk, sheetRoutes, reviews, rows: rows.filter(row => !redirected.has(row.key)), by };
   }).catch(error => { catalogue = null; throw error; }));
 
-  const fundLink = id => /^bs-[\w-]+$/.test(id) ? "#/sheet/" + encodeURIComponent(id.slice(3))
+  const fundLink = (id, routes) => Object.hasOwn(routes, id) ? "#/sheet/" + encodeURIComponent(routes[id])
     : "#/art/" + encodeURIComponent(id);
   const libraryLink = match => /^#\/library\/[\w-]+\/[\w-]+$/.test(match.library?.route || "") ? match.library.route : "";
   const hasViewer = row => Boolean(row.match.fund.length || libraryLink(row.match));
@@ -53,7 +65,28 @@
     ? `<a href="${E(B.safe(url))}" rel="noopener noreferrer" target="_blank">${E(title)} ↗</a>` : "";
   const crumb = (label) => B.crumbs([{ t: "Книга", href: "#/" }, { t: "Научный каталог", href: "#/raisonne" }, ...(label ? [{ t: label }] : [])]);
   const linkList = rows => `<ul class="rc-list">${rows.map(row =>
-    `<li><a href="${workLink(row.id)}">${E(row.title)}</a><small>${E(types[row.type])} · ${E(status(row))}</small></li>`).join("")}</ul>`;
+    `<li><a href="${stableLink(row)}">${E(row.title)}</a><small>${E(types[row.type])} · ${E(status(row))}</small></li>`).join("")}</ul>`;
+
+  const sourceName = url => {
+    const host = new URL(url).hostname.toLowerCase();
+    const domains = {
+      "wikimedia.org": "Wikimedia Commons", "bnf.fr": "BnF / Gallica", "rijksmuseum.nl": "Rijksmuseum",
+      "parismusees.paris.fr": "Paris Musées", "parismuseescollections.paris.fr": "Paris Musées",
+      "uni-heidelberg.de": "Universitätsbibliothek Heidelberg", "metmuseum.org": "The Met",
+      "vam.ac.uk": "Victoria and Albert Museum", "loc.gov": "Library of Congress",
+    };
+    return Object.entries(domains).find(([domain]) => host === domain || host.endsWith("." + domain))?.[1] || host;
+  };
+  const sourceLink = url => {
+    if (!/^https?:\/\//i.test(url || "")) return "";
+    try { return external(url, sourceName(url)); } catch { return ""; }
+  };
+  const qualityLabels = {
+    duplicate_digital_sources: "Группы записей с одним цифровым источником",
+    works_without_direct_image_url: "Записи без прямого URL изображения",
+    specimens_without_iiif_or_highres: "Экземпляры без IIIF или высокого разрешения",
+    specimens_without_licence: "Экземпляры без подтверждённой лицензии",
+  };
 
   function index({ rows, entities, crosswalk }) {
     B.setTitle("Научный каталог Бенуа");
@@ -62,15 +95,20 @@
     B.app().innerHTML = `<div class="page-enter rc"><section class="chead compact"><p class="eyebrow">Исследовательский кабинет</p><h1>Научный каталог Бенуа</h1>
       <p class="lede">Ищите листы по названию, автору или шифру. В карточках собраны сведения о рисунках, камнях, изданиях и музейных экземплярах.</p></section>
       <div class="rc-summary"><span><b>${rows.length}</b> записей</span><span><b>${crosswalk.counts.matched}</b> сопоставлены</span><span><b>${crosswalk.counts.catalogue_only}</b> только в каталоге</span></div>
+      <details class="rc-panel"><summary>Качество данных исследовательского пакета</summary><ul>
+      ${Object.entries(qualityLabels).map(([key, label]) => `<li>${E(label)} · ${crosswalk.quality[key].length}</li>`).join("")}</ul>
+      <p>Один цифровой файл может описываться в нескольких записях. Это не подтверждает совпадение физических оттисков.</p></details>
       <form class="rc-filters" role="search"><label>Поиск<input id="rcQuery" type="search" placeholder="Название, автор или шифр"></label>
       <label>Издание<select id="rcEdition"><option value="">Все издания</option>${options}</select></label>
-      <label>Доступ<select id="rcAccess"><option value="">Все записи</option><option value="open">Есть просмотр</option><option value="catalogue">Только в каталоге</option><option value="unavailable">Сопоставлено, просмотр недоступен</option></select></label></form>
+      <label>Доступ<select id="rcAccess"><option value="">Все записи</option><option value="open">Есть просмотр</option><option value="catalogue">Только в каталоге</option><option value="unavailable">Сопоставлено, просмотр недоступен</option></select></label>
+      <label>Вид<select id="rcView"><option value="text">Текстовый</option><option value="visual">С миниатюрами</option></select></label></form>
       <p id="rcCount" role="status"></p><div id="rcResults"></div><p class="rc-pages"><button type="button" class="btn ghost" id="rcPrev">← Назад</button><button type="button" class="btn ghost" id="rcNext">Дальше →</button></p>
       ${B.dock({ href: "#/mine", t: "Моя коллекция" }, { href: "#/cabinet", t: "Кабинет" })}</div>`;
     const byId = id => document.getElementById(id);
     const query = byId("rcQuery"), edition = byId("rcEdition"), access = byId("rcAccess");
     const prev = byId("rcPrev"), next = byId("rcNext"), pageSize = 36;
-    let offset = 0;
+    const view = byId("rcView");
+    let offset = 0, renderId = 0;
     function draw() {
       const q = normalize(query.value.trim());
       const found = rows.filter(row => (!q || row.search.includes(q)) &&
@@ -78,18 +116,40 @@
         (!access.value || (hasViewer(row) ? "open" : row.match.status === "matched" ? "unavailable" : "catalogue") === access.value));
       const page = found.slice(offset, offset + pageSize);
       byId("rcCount").textContent = found.length ? `${offset + 1}–${offset + page.length} из ${found.length}` : "Записей не найдено.";
-      byId("rcResults").innerHTML = linkList(page);
+      const result = byId("rcResults"), frame = ++renderId;
+      result.innerHTML = linkList(page);
+      result.classList.toggle("rc-visual", view.value === "visual");
+      if (view.value === "visual") {
+        const tiles = [...result.querySelectorAll("li")];
+        page.forEach(async (row, i) => {
+          const place = row.match.library;
+          const plate = place && await B.libraryCataloguePlate(place.album, place.key).catch(() => null);
+          if (frame !== renderId || !tiles[i].isConnected) return;
+          const img = plate?.img;
+          // Heidelberg serves size-limited thumbnails and explicitly labels their public-domain status.
+          if (img?.t !== "iiif" || img.lic !== "Public Domain Mark 1.0" ||
+              !img.s.startsWith("https://digi.ub.uni-heidelberg.de/iiif/")) return;
+          const thumb = new Image(240, 180);
+          thumb.alt = "";
+          thumb.loading = "lazy";
+          thumb.decoding = "async";
+          thumb.title = "Universitätsbibliothek Heidelberg · " + img.lic;
+          thumb.addEventListener("error", () => thumb.remove(), { once: true });
+          thumb.src = img.s + "/full/240,/0/default.jpg";
+          tiles[i].prepend(thumb);
+        });
+      }
       prev.disabled = offset === 0;
       next.disabled = offset + page.length >= found.length;
     }
-    for (const field of [query, edition, access]) field.addEventListener(field === query ? "input" : "change", () => { offset = 0; draw(); });
+    for (const field of [query, edition, access, view]) field.addEventListener(field === query ? "input" : "change", () => { offset = 0; draw(); });
     query.form.addEventListener("submit", event => event.preventDefault());
     prev.onclick = () => { offset -= pageSize; draw(); byId("rcCount").scrollIntoView(); };
     next.onclick = () => { offset += pageSize; draw(); byId("rcCount").scrollIntoView(); };
     draw();
   }
 
-  function detail({ entities, crosswalk, by }, row) {
+  function detail({ entities, crosswalk, by, sheetRoutes, reviews }, row, plate) {
     const { id, entity, match, title, type } = row;
     const subject = entity?.work || id;
     const stones = Object.entries(entities.stones).filter(([, stone]) => stone.work === subject);
@@ -98,29 +158,36 @@
     const specimenIds = unique([...match.specimens, ...Object.entries(entities.specimens)
       .filter(([, copy]) => copy.of_work === id || copy.of_stone === id || (type === "work" && stones.some(([key]) => key === copy.of_stone)))
       .map(([key]) => key)]);
-    const specimens = specimenIds.map(key => entities.specimens[key]).filter(copy => copy?.accession && external(copy.url, "Запись музея"));
+    const specimens = specimenIds.map(key => entities.specimens[key]).filter(copy => copy?.accession && sourceLink(copy.url));
     const hypotheses = entities.stone_reuse_hypotheses.filter(h => h.from === id || h.to === id);
-    const correction = crosswalk.quality.classification_corrections.find(item => item.work === id);
-    const roles = Object.entries(entity?.roles || {}).filter(([, names]) => [].concat(names || []).some(Boolean))
+    const decisions = reviews.filter(review => review.subjects.includes(row.key));
+    const au = plate?.au;
+    const researchRoles = Object.entries(entity?.roles || {});
+    const credited = au ? [["drawer", au.drawer], ["lithographer", au.lith], ["figures", au.figs]] : researchRoles;
+    const inscription = au ? au.stone : entity?.stone_inscription;
+    const roles = credited.filter(([, names]) => [].concat(names || []).some(Boolean))
       .map(([role, names]) => `<li><b>${E(roleNames[role] || "Роль в источнике")}</b> · ${E([].concat(names).join(", "))}</li>`).join("");
     const library = libraryLink(match);
     const owned = B.mineCatalogueEntries?.([...match.fund, match.library?.lib_id].filter(Boolean)) || [];
     B.setTitle(title);
     crumb(types[type]);
-    B.app().innerHTML = `<div class="page-enter rc"><section class="chead compact"><p class="eyebrow">${E(types[type])} · ${E(id)}</p>
+    B.app().innerHTML = `<div class="page-enter rc"><section class="chead compact"><p class="eyebrow">${E(types[type])} · ${E(row.key)}</p>
       <h1>${E(title)}</h1><p class="lede">${E(status(row))}${entity?.year ? " · " + E(entity.year) : ""}</p></section>
       <section class="rc-panel"><h2>Связь с фондом</h2>
         ${match.why_not_matched ? `<p>${E(reasons[match.why_not_matched] || "Причина указана в таблице соответствия.")}</p>` : ""}
-        ${correction ? "<p>Классификация спорная: в названии источника указан рисунок. Предложенная поправка ждёт редакционной сверки.</p>" : ""}
+        ${decisions.length ? `<details><summary>Редакционные решения</summary><ul>${decisions.map(review =>
+          `<li><time datetime="${E(review.date)}">${E(review.date)}</time> · ${E(review.basis)} ${review.sources.map(sourceLink).join(" · ")}</li>`).join("")}</ul></details>` : ""}
         ${match.basis.length ? `<p>Основание сопоставления: ${E(match.basis.map(key => basis[key] || key).join(" · "))}.</p>` : ""}
         ${match.library && !library ? "<p>Место в издании установлено. Просмотр этой планши пока недоступен.</p>" : ""}
         <p class="btn-row">${library ? `<a class="btn" href="${E(library)}">Планша в библиотеке</a>` : ""}
-        ${match.fund.map(key => `<a class="btn ghost" href="${fundLink(key)}">Запись фонда · ${E(key)}</a>`).join("")}</p>
-        ${external(entity?.digital, "Цифровая запись источника") || "<p>Прямая ссылка на цифровой источник не указана.</p>"}</section>
+        ${match.fund.map(key => `<a class="btn ghost" href="${fundLink(key, sheetRoutes)}">Запись фонда · ${E(key)}</a>`).join("")}</p>
+        ${sourceLink(entity?.digital) || "<p>Прямая ссылка на цифровой источник не указана.</p>"}</section>
       <details class="rc-panel" open><summary>Рисунок и авторство</summary>
         ${entity?.non_benoist ? "<p>В источнике эта работа включена в альбом без атрибуции Бенуа.</p>" : ""}
+        <p>${E(B.attributionEvidence(au))}</p>
+        ${au?.basis ? `<p class="small">${E(au.basis)}. ${sourceLink(plate.img?.page)}</p>` : ""}
         ${roles ? `<ul>${roles}</ul>` : "<p>Роли в этой записи не указаны.</p>"}
-        ${entity?.stone_inscription ? `<p>Подпись на камне: <q>${E(entity.stone_inscription)}</q></p>` : ""}
+        ${inscription ? `<p>Подпись на камне: <q>${E(inscription)}</q></p>` : ""}
         ${type === "stone" && by.has(subject) ? `<p><a href="${workLink(subject)}">Связанное произведение</a></p>` : ""}</details>
       <details class="rc-panel" open><summary>Литографские камни</summary>
         ${stones.length ? `<ul>${stones.map(([, stone]) => `<li><b>${E(stone.title)}</b> · ${stone.status === "read_by_us_on_heidelberg_scan" ? "Подпись сверена со сканом Гейдельберга" : "Сведения исследовательского пакета, требуют сверки"}${stone.inscription ? `<br><q>${E(stone.inscription)}</q>` : ""}</li>`).join("")}</ul>` : "<p>Камень в источниках не установлен.</p>"}
@@ -134,30 +201,41 @@
       <details class="rc-panel" open><summary>Оттиски и состояния</summary>
         ${subject === "BEN-PDS-PL-065" ? '<p><a href="#/library/paris-dans-sa-splendeur/65">Исследовательская карточка планши 65: три состояния, подписи и сопоставление</a></p>' : "<p>Подтверждённая последовательность состояний в этой записи не указана.</p>"}</details>
       <details class="rc-panel" open><summary>Экземпляры музеев</summary>
-        ${specimens.length ? `<ul class="rc-list">${specimens.map(copy => `<li><b>${E(copy.institution)}</b><small>${E(copy.accession)} · ${E(copy.licence || "Лицензия не указана")}</small>${external(copy.url, "Запись музея")}</li>`).join("")}</ul>` : "<p>Связанный музейный экземпляр с шифром и ссылкой не указан.</p>"}</details>
+        ${specimens.length ? `<ul class="rc-list">${specimens.map(copy => `<li><b>${E(copy.institution)}</b><small>${E(copy.accession)}</small>${sourceLink(copy.url)}
+        <small>${copy.licence ? E(copy.licence) + " · заявлено в исследовательском пакете, отдельно не подтверждено" : "Лицензия не подтверждена"}${!copy.highres && !copy.iiif ? " · IIIF и высокий размер не указаны" : ""}</small></li>`).join("")}</ul>` : "<p>Связанный музейный экземпляр с шифром и ссылкой не указан.</p>"}</details>
       ${owned.length ? `<section class="rc-panel" id="rcPersonal"><h2>Мои записи в этом браузере</h2>
         <ul>${owned.map(item => `<li>${E(item.title)} · ${item.status === "want" ? "ищу" : "есть"} · состояние: ${E(item.state || "не знаю")}${item.h && item.w ? ` · наблюдение: ${E(item.h)} × ${E(item.w)} мм` : ""}</li>`).join("")}</ul>
         <p class="small">Это ваши наблюдения. Подлинность и совпадение тиража требуют отдельной сверки.</p><a href="#/mine">Открыть мою коллекцию</a></section>` : ""}
+      <section class="rc-panel" id="rcNotes"></section>
       ${B.dock({ href: "#/raisonne", t: "Все записи" }, { href: "#/mine", t: "Моя коллекция" })}</div>`;
+    B.catalogueNotes(row.key, document.getElementById("rcNotes"));
   }
 
   const route = async (arg, reference = false) => {
-    const hash = location.hash;
+    const hash = location.hash, visit = ++navigation;
+    const current = () => location.hash === hash && visit === navigation;
     let data;
     try { data = await load(); } catch {
-      if (location.hash === hash) {
+      if (current()) {
         B.setTitle("Научный каталог");
         B.app().innerHTML = '<section class="chead"><h1>Научный каталог</h1><p role="status">Каталог пока недоступен. Обновите страницу.</p><a href="#/mine">Моя коллекция</a></section>';
       }
       return;
     }
-    if (location.hash !== hash) return;
+    if (!current()) return;
     if (!arg && !reference) return index(data);
-    if (!reference) return data.by.has(arg) ? detail(data, data.by.get(arg)) : B.notFound();
+    if (!reference) {
+      const row = data.by.get(arg);
+      if (!row) return B.notFound();
+      const place = row.match.library;
+      const plate = place && await B.libraryCataloguePlate(place.album, place.key).catch(() => null);
+      if (current()) detail(data, row, plate);
+      return;
+    }
     const keys = unique([...(Object.hasOwn(data.crosswalk.reverse, arg) ? data.crosswalk.reverse[arg] : []),
       ...data.rows.filter(row => row.match.library?.lib_id === arg).map(row => row.id)]);
-    const matches = keys.map(key => data.by.get(key)).filter(Boolean);
-    if (matches.length === 1) return location.replace(workLink(matches[0].id));
+    const matches = unique(keys.map(key => data.by.get(key)).filter(Boolean));
+    if (matches.length === 1) return location.replace(stableLink(matches[0]));
     B.setTitle("Соответствия в научном каталоге");
     crumb("Соответствия");
     B.app().innerHTML = `<div class="page-enter rc"><section class="chead compact"><p class="eyebrow">${E(arg)}</p><h1>Соответствия в научном каталоге</h1>

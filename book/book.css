@@ -444,3 +444,11 @@ body.ishome .bk-worlds{display:none!important}
 .rc-panel summary{font:1.23rem/1.35 var(--serif);cursor:pointer;padding:.45rem 0}
 .rc-panel li+li{margin-top:.55rem}
 @media(max-width:640px){.rc-filters{grid-template-columns:1fr}.rc-panel{padding:.75rem}}
+
+.rc-visual .rc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem; }
+.rc-visual .rc-list img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+#rcNotes label { display: block; }
+#rcNotes textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+#rcNotes input { max-width: 100%; }
+.rc-panel a:not(.btn) { color: var(--ink); text-decoration: underline; }
+.rc-panel .small, .rc-panel .rc-list small { color: var(--ink); }

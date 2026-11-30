@@ -395,7 +395,13 @@
   function viewSheet(arg, synth) {
     const [id, stepRaw] = String(arg || "").split("/"); const step = window.CoPBook.SHEET_STEPS.includes(stepRaw) ? stepRaw : "list";
     const i = synth ? synth._i : D.sheets.findIndex((x) => x.id === id), sh = synth || D.sheets[i];
-    if (!sh) return window.CoPBook.sheetFromFund(id).then((x) => (x ? viewSheet(arg, x) : notFound()));
+    if (!sh) {
+      const hash = location.hash;
+      return window.CoPBook.sheetFromFund(id).then(
+        x => { if (location.hash === hash) x ? viewSheet(arg, x) : notFound(); },
+        () => { if (location.hash === hash) notFound(); },
+      );
+    }
     const prev = synth ? synth._prev : D.sheets[i - 1], next = synth ? synth._next : D.sheets[i + 1];
     const title = sh.title.split(" / ")[0];
     const pl = placeForSheet(sh);

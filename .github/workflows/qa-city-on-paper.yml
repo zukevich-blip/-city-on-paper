@@ -99,7 +99,7 @@ jobs:
       - name: Install Playwright
         run: |
           npm install --no-save playwright@1.56.1 axe-core@4.10.2
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
       - name: Serve local museum
         run: |
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/city-http.log 2>&1 &
@@ -335,6 +335,8 @@ jobs:
           node tests/browser/qa_visitor_first.js http://127.0.0.1:8767/
           node tests/browser/qa_guides.js http://127.0.0.1:8767/
           node tests/browser/qa_book.js http://127.0.0.1:8767/book/
+          node tests/browser/qa_raisonne.js http://127.0.0.1:8767/book/
+          node tests/browser/qa_raisonne.js http://127.0.0.1:8767/book/ webkit
           node tests/browser/qa_first_impression.js http://127.0.0.1:8767/ /tmp/city-on-paper-screens
           node tests/browser/qa_atlas_studio.js http://127.0.0.1:8767/
           node tests/browser/qa_navigation_consilium.js http://127.0.0.1:8767/
@@ -424,7 +426,7 @@ jobs:
         run: python -m pip install Pillow==12.3.0
       - name: Install Playwright WebKit
         run: |
-          npm install --no-save playwright@1.56.1
+          npm install --no-save playwright@1.56.1 axe-core@4.10.2
           npx playwright install --with-deps webkit
       - name: Serve local museum
         run: |
@@ -432,6 +434,7 @@ jobs:
           sleep 3
       - name: WebKit smoke test
         run: |
+          node tests/browser/qa_raisonne.js http://127.0.0.1:8765/book/ webkit
           node tests/browser/qa_webkit.js http://127.0.0.1:8765/
           node tests/browser/qa_gallery_budget.js http://127.0.0.1:8765/book/ webkit
           node tests/browser/qa_spatial.js http://127.0.0.1:8765/book/ webkit
