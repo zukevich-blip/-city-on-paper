@@ -33,7 +33,7 @@ jobs:
         with:
           # Explicitly published public demonstration. Original research PRs
           # stay draft; never auto-follow their new commits.
-          ref: e8a8c4c5dd4994d98683def416c0b5ae68f51d19
+          ref: 1b7696a297e937415483c3aa20ca880b965f88f0
 
       - name: Verify exact approved test run before downloading
         id: source
@@ -43,8 +43,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RUN_ID=46323461377
-          EXPECTED_SHA=e8a8c4c5dd4994d98683def416c0b5ae68f51d19
+          RUN_ID=46342957318
+          EXPECTED_SHA=1b7696a297e937415483c3aa20ca880b965f88f0
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           gh api "repos/$GH_REPO/actions/runs/$RUN_ID" > /tmp/city-public-tested-run.json
           ACTUAL_SHA="$(python -c 'import json;print(json.load(open("/tmp/city-public-tested-run.json"))["head_sha"])')"
@@ -213,9 +213,9 @@ jobs:
           path=Path("public/PUBLIC_DEMO_REVISION.json")
           path.write_text(json.dumps({
             "kind": "public demonstration / research preview",
-            "source_revision": "e8a8c4c5dd4994d98683def416c0b5ae68f51d19",
+            "source_revision": "1b7696a297e937415483c3aa20ca880b965f88f0",
             "overlay_browser_qa": "not_used",
-            "qa_run": 46323461377,
+            "qa_run": 46342957318,
             "qa_conclusion": "success",
             "publication": "museum-safe allowlist",
             "scientific_acceptance": "research_draft_unverified"
