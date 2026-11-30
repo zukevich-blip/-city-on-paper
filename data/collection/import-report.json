@@ -2,8 +2,8 @@
  "records": 293,
  "enriched_works": 68,
  "works_with_conflicting_claims": 0,
- "candidates_clean": 12,
- "quarantined": 41,
+ "candidates_clean": 9,
+ "quarantined": 44,
  "claims_needing_source_review": 60,
  "reasons": [
   [
@@ -11,12 +11,12 @@
    22
   ],
   [
-   "restricted_licence_nc_nd_or_reserved_needs_owner_decision",
-   9
+   "duplicate_of_fund",
+   10
   ],
   [
-   "duplicate_of_fund",
-   7
+   "restricted_licence_nc_nd_or_reserved_needs_owner_decision",
+   9
   ],
   [
    "no_open_licence_marker",
