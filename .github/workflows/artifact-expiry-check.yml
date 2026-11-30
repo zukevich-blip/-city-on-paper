@@ -1,0 +1,41 @@
+name: Rollback artifact expiry check
+
+# Read-only. Reports when a pinned rollback artifact is missing, expired or close to expiry.
+# It never deploys, never re-runs QA and never edits the pin: a person renews it (docs/release/ROLLBACK.md).
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check pinned artifacts (5 days before expiry counts as a problem)
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python tools/release/check_artifacts.py --repo "$GITHUB_REPOSITORY" --days 5 | tee /tmp/check.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Open or update the issue when something needs renewal
+        if: steps.check.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Откат: артефакт истекает или недоступен"
+          body="$(printf 'Автоматическая проверка %s.\n\n```\n%s\n```\n\nОбновление: Actions → City on Paper vNext QA → Run workflow на защитной ветке `rollback/museum-live-...`, затем записать новый прогон в `docs/release/PINS.json` (docs/release/ROLLBACK.md). Деплой автоматически не запускается.' "$(date -u +%F)" "$(cat /tmp/check.txt)")"
+          n="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          exit 1
