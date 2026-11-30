@@ -2,7 +2,7 @@
 importScripts("vendor/opencv.js");
 
 const runtime = new Promise(resolve => self.cv.then(module => resolve({ module })));
-const index = fetch("index.json").then(response => {
+const loadIndex = () => fetch("index.json").then(response => {
   if (!response.ok) throw Error("index");
   return response.json();
 });
@@ -134,7 +134,7 @@ self.onmessage = async ({ data }) => {
     const photo = extract(cv, data.photo, owned);
     const result = data.target
       ? register(cv, photo, extract(cv, data.target, owned), owned)
-      : rank(cv, photo, data.hashes, (await index).rows, owned);
+      : rank(cv, photo, data.hashes, (await loadIndex()).rows, owned);
     self.postMessage({ id: data.id, result, heapBytes: cv.HEAPU8?.byteLength || null }, result?.pixels ? [result.pixels.buffer] : []);
   } catch {
     self.postMessage({ id: data.id, error: true });

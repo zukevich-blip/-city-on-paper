@@ -20,6 +20,41 @@ async function decode(url) {
   return resized;
 }
 
+const validPhoto = file => file.size <= 20_000_000 && /^image\/(jpeg|png|webp|avif|heif|heic)$/.test(file.type);
+
+async function originalCrop(file, { left, right, top, bottom }, signal) {
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+  try {
+    image.src = url;
+    await interrupt(image.decode(), signal);
+    const x = Math.floor(image.naturalWidth * left / 100);
+    const y = Math.floor(image.naturalHeight * top / 100);
+    const width = Math.ceil(image.naturalWidth * right / 100) - x;
+    const height = Math.ceil(image.naturalHeight * bottom / 100) - y;
+    if (image.naturalWidth * image.naturalHeight > 64_000_000 ||
+        width * height > 4_000_000 || Math.max(width, height) > 6000) throw Error("crop");
+    const crop = canvas(width, height);
+    const ctx = crop.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(image, x, y, width, height, 0, 0, width, height);
+    return crop;
+  } finally {
+    image.removeAttribute("src");
+    URL.revokeObjectURL(url);
+  }
+}
+
+function interrupt(promise, signal) {
+  if (signal.aborted) return Promise.reject(signal.reason);
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason);
+    signal.addEventListener("abort", abort, { once: true });
+    promise.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort));
+  });
+}
+
 function hashes(photo) {
   const sample = canvas(9, 8), ctx = sample.getContext("2d", { willReadFrequently: true });
   const results = [];
@@ -45,51 +80,50 @@ function hashes(photo) {
   return results;
 }
 
-function request(worker, photo, target) {
-  const data = input => {
+function request(worker, photo, target, signal) {
+  const pixels = input => {
     const { width, height } = input;
     return { width, height, pixels: input.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, width, height).data };
   };
-  const message = { id: 1, photo: data(photo), target: target ? data(target) : null, hashes: target ? [] : hashes(photo) };
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(Error("timeout")), 45000);
-    worker.onmessage = ({ data }) => {
-      clearTimeout(timer);
-      if (data.error) reject(Error("vision"));
-      else resolve(data);
-    };
-    worker.onerror = () => { clearTimeout(timer); reject(Error("worker")); };
+  const message = { id: 1, photo: pixels(photo), target: target ? pixels(target) : null, hashes: target ? [] : hashes(photo) };
+  let timer;
+  const response = new Promise((resolve, reject) => {
+    timer = setTimeout(() => reject(Error("timeout")), 45000);
+    worker.onmessage = ({ data }) => data.error ? reject(Error("vision")) : resolve(data);
+    worker.onerror = () => reject(Error("worker"));
     worker.postMessage(message, [message.photo.pixels.buffer, ...(message.target ? [message.target.pixels.buffer] : [])]);
+  });
+  return interrupt(response, signal).finally(() => {
+    clearTimeout(timer);
+    worker.onmessage = worker.onerror = null;
   });
 }
 
-async function recognize(source, topPercent, bottomPercent) {
+let tesseractScript;
+async function recognize(crop, signal) {
   if (!window.Tesseract) {
-    await new Promise((resolve, reject) => {
+    tesseractScript ||= new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = relative("vendor/tesseract.min.js");
       script.onload = resolve;
       script.onerror = reject;
       document.head.append(script);
-    });
+    }).catch(error => { tesseractScript = null; throw error; });
+    await interrupt(tesseractScript, signal);
   }
+  signal.throwIfAborted();
   const vendor = relative("vendor/");
-  const worker = await window.Tesseract.createWorker("fra", 1, {
+  const started = window.Tesseract.createWorker("fra", 1, {
     workerPath: new URL("worker.min.js", vendor).href, langPath: vendor.href,
     corePath: new URL("tesseract-core-lstm.wasm.js", vendor).href,
     workerBlobURL: false, cacheMethod: "none",
   });
+  // The library exposes its worker only when initialization has completed.
+  started.then(worker => { if (signal.aborted) return worker.terminate(); }).catch(() => {});
+  const worker = await interrupt(started, signal);
   try {
-    const top = Math.round(source.height * topPercent / 100);
-    const height = Math.max(1, Math.round(source.height * bottomPercent / 100) - top);
-    const scale = Math.min(2, 1700 / Math.max(source.width, height));
-    const crop = canvas(Math.round(source.width * scale), Math.round(height * scale));
-    const ctx = crop.getContext("2d");
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, crop.width, crop.height);
-    ctx.drawImage(source, 0, top, source.width, height, 0, 0, crop.width, crop.height);
-    await worker.setParameters({ tessedit_pageseg_mode: window.Tesseract.PSM.SPARSE_TEXT });
-    const { data } = await worker.recognize(crop);
+    await interrupt(worker.setParameters({ tessedit_pageseg_mode: window.Tesseract.PSM.SPARSE_TEXT }), signal);
+    const { data } = await interrupt(worker.recognize(crop), signal);
     return { text: data.text.trim(), confidence: data.confidence };
   } finally { await worker.terminate(); }
 }
@@ -103,7 +137,8 @@ export function mount(host, B, specimenId) {
       <label>Восстановить исследования <input type="file" data-restore accept="application/json,.json"></label>
       <p class="small">Копия содержит наблюдения и результаты, фотографии хранятся отдельно.</p>
       <p data-backup-status role="status"></p></details>
-    <label>Фотография листа <input type="file" accept="image/*"></label>
+    <label>Фотография листа <input data-sheet-photo type="file" accept="image/*"></label>
+    <button class="btn ghost" type="button" data-cancel hidden>Отменить обработку</button>
     <p class="small">До 20 МБ. Лучше фотографировать весь лист при равномерном освещении.</p>
     <p data-progress role="status"></p><div data-preview></div><div data-results></div>
     <section data-comparison hidden><h3>Сравнение</h3><p data-fit></p>
@@ -112,10 +147,19 @@ export function mount(host, B, specimenId) {
       <label>Прозрачность фотографии <input data-alpha type="range" min="0" max="100" value="50"></label>
       <p data-links class="btn-row"></p><div data-evidence></div>
       <p class="small">Оцените поля, бумагу и подписи отдельно. Размер в пикселях не позволяет определить размер листа в миллиметрах.</p>
-      <fieldset><legend>Область OCR · от верхнего края листа</legend>
+      <fieldset><legend>Оригинальный снимок для просмотра и OCR</legend>
+        <label>Снимок <select data-source><option value="sheet">Лист целиком</option><option value="caption">Подпись</option><option value="margin">Поля</option><option value="back">Оборот</option></select></label>
+        <label>Снять подпись отдельно <input data-detail="caption" type="file" accept="image/*" capture="environment"></label>
+        <label>Снять поля отдельно <input data-detail="margin" type="file" accept="image/*" capture="environment"></label>
+        <label>Снять оборот отдельно <input data-detail="back" type="file" accept="image/*" capture="environment"></label>
+        <p class="small">Координаты фрагмента задаются в процентах от края исходного снимка. При просмотре 100% один пиксель снимка занимает один пиксель холста.</p>
+        <label>Левая граница, % <input data-left type="number" min="0" max="99" value="0"></label>
+        <label>Правая граница, % <input data-right type="number" min="1" max="100" value="100"></label>
         <label>Начало полосы, % <input data-from type="number" min="0" max="96" value="80"></label>
         <label>Конец полосы, % <input data-to type="number" min="4" max="100" value="100"></label></fieldset>
-      <p><button type="button" class="btn ghost" data-ocr>Прочитать французскую надпись</button></p>
+      <p class="btn-row"><button type="button" class="btn ghost" data-fragment>Открыть фрагмент 100%</button>
+        <button type="button" class="btn ghost" data-ocr>Прочитать французскую надпись</button></p>
+      <div data-original class="collector-original" tabindex="0" aria-label="Полноразмерный фрагмент" hidden></div>
       <label>Текст надписи <textarea data-inscription rows="3" maxlength="4000"></textarea></label>
       <p data-ocr-status role="status" class="small"></p>
       <form data-record><fieldset><legend>Мои наблюдения</legend>
@@ -129,10 +173,35 @@ export function mount(host, B, specimenId) {
   const progress = find("[data-progress]"), results = find("[data-results]"), comparison = find("[data-comparison]");
   const visual = find("[data-visual]"), fit = find("[data-fit]"), alpha = find("[data-alpha]"), mode = find("[data-mode]");
   const form = find("[data-record]"), inscription = find("[data-inscription]"), save = find("[data-save]");
-  let worker, photo, selected, alignment, target, overlay, observation, ticket = 0;
+  let worker, photo, selected, alignment, target, overlay, observation, vision, detailOperation, ticket = 0;
+  const originals = new Map();
+  const cancel = find("[data-cancel]"), originalView = find("[data-original]");
   const active = version => host.isConnected && version === ticket;
-  const stop = () => { worker?.terminate(); worker = null; };
-  window.addEventListener("hashchange", stop, { once: true });
+  const stop = () => { vision?.abort(); vision = null; worker?.terminate(); worker = null; };
+  const clearOriginal = () => {
+    const old = originalView.querySelector("canvas");
+    if (old) old.width = old.height = 0;
+    originalView.replaceChildren();
+    originalView.hidden = true;
+  };
+  const cancelDetail = () => { detailOperation?.abort(); detailOperation = null; };
+  cancel.onclick = () => {
+    ticket++;
+    stop();
+    cancelDetail();
+    cancel.hidden = true;
+    find("[data-ocr]").disabled = find("[data-fragment]").disabled = false;
+    progress.textContent = "Обработка отменена.";
+    find("[data-ocr-status]").textContent = "";
+  };
+  window.addEventListener("hashchange", () => {
+    stop();
+    cancelDetail();
+    originals.clear();
+    clearOriginal();
+    for (const surface of [photo, target, alignment, overlay]) if (surface) surface.width = surface.height = 0;
+    photo = alignment = target = overlay = null;
+  }, { once: true });
   const createWorker = () => new Worker(relative("vision.js"));
   const specimen = find("[data-specimen]");
   const specimens = new Map(B.mineSpecimens().map(row => [row.id, row]));
@@ -236,6 +305,9 @@ export function mount(host, B, specimenId) {
   async function compare(row) {
     const version = ++ticket;
     stop();
+    cancelDetail();
+    clearOriginal();
+    cancel.hidden = false;
     selected = row;
     comparison.hidden = true;
     overlay = alignment = observation = null;
@@ -250,7 +322,8 @@ export function mount(host, B, specimenId) {
       target = reference;
       worker = createWorker();
       const start = performance.now();
-      const { result, heapBytes } = await request(worker, photo, target);
+      vision = new AbortController();
+      const { result, heapBytes } = await request(worker, photo, target, vision.signal);
       if (!active(version)) return;
       stop();
       progress.dataset.alignMs = String(Math.round(performance.now() - start));
@@ -286,21 +359,28 @@ export function mount(host, B, specimenId) {
       renderEvidence(row.id, version);
     } catch {
       if (active(version)) { stop(); progress.textContent = "Не удалось открыть или совместить музейный образец."; }
-    }
+    } finally { if (active(version)) cancel.hidden = true; }
   }
 
-  find('input[type="file"]').onchange = async event => {
+  find("[data-sheet-photo]").onchange = async event => {
     const file = event.target.files[0];
     if (!file) return;
     const version = ++ticket;
     stop();
+    cancelDetail();
+    clearOriginal();
+    originals.clear();
+    find("[data-source]").value = "sheet";
+    for (const input of host.querySelectorAll("[data-detail]")) input.value = "";
     comparison.hidden = true;
     results.replaceChildren();
     find("[data-preview]").replaceChildren();
-    if (file.size > 20_000_000 || !/^image\/(jpeg|png|webp|avif|heif|heic)$/.test(file.type)) {
+    if (!validPhoto(file)) {
       progress.textContent = "Выберите изображение до 20 МБ.";
       return;
     }
+    originals.set("sheet", file);
+    cancel.hidden = false;
     progress.textContent = "Ищем сходство с работами Бенуа…";
     const objectURL = URL.createObjectURL(file);
     try {
@@ -312,7 +392,8 @@ export function mount(host, B, specimenId) {
       find("[data-preview]").append(photo);
       worker = createWorker();
       const start = performance.now();
-      const { result, heapBytes } = await request(worker, photo);
+      vision = new AbortController();
+      const { result, heapBytes } = await request(worker, photo, null, vision.signal);
       if (!active(version)) return;
       stop();
       progress.dataset.searchMs = String(Math.round(performance.now() - start));
@@ -337,30 +418,80 @@ export function mount(host, B, specimenId) {
       results.append(list);
     } catch {
       if (active(version)) { stop(); progress.textContent = "Не удалось обработать фотографию в этом браузере."; }
-    } finally { URL.revokeObjectURL(objectURL); }
+    } finally { URL.revokeObjectURL(objectURL); if (active(version)) cancel.hidden = true; }
   };
 
-  const ocr = find("[data-ocr]");
-  ocr.onclick = async () => {
-    const version = ticket, status = find("[data-ocr-status]");
-    const from = find("[data-from]"), to = find("[data-to]");
-    const start = from.valueAsNumber, end = to.valueAsNumber;
-    if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end > 100 || end - start < 4) {
-      status.textContent = "Укажите начало и конец полосы от 0 до 100%. Высота полосы не менее 4%.";
+  const ocr = find("[data-ocr]"), fragment = find("[data-fragment]"), source = find("[data-source]");
+  const ocrStatus = find("[data-ocr-status]");
+  const bounds = () => Object.fromEntries([["left","left"], ["right","right"], ["top","from"], ["bottom","to"]]
+    .map(([axis, name]) => [axis, find(`[data-${name}]`).valueAsNumber]));
+  function switchSource() {
+    cancelDetail();
+    clearOriginal();
+    cancel.hidden = true;
+    ocr.disabled = fragment.disabled = false;
+    find("[data-left]").value = 0;
+    find("[data-right]").value = 100;
+    find("[data-from]").value = source.value === "sheet" ? 80 : 0;
+    find("[data-to]").value = 100;
+    ocrStatus.textContent = "";
+  }
+  source.onchange = switchSource;
+  for (const input of host.querySelectorAll("[data-detail]")) input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return;
+    if (!validPhoto(file)) { ocrStatus.textContent = "Выберите изображение до 20 МБ."; return; }
+    originals.set(input.dataset.detail, file);
+    source.value = input.dataset.detail;
+    switchSource();
+  };
+
+  async function inspect(recognizeText) {
+    const file = originals.get(source.value);
+    const region = bounds();
+    if (!file) { ocrStatus.textContent = "Сначала добавьте этот снимок."; return; }
+    if (!Object.values(region).every(value => value >= 0 && value <= 100) ||
+        region.right <= region.left || region.bottom <= region.top) {
+      ocrStatus.textContent = "Проверьте границы фрагмента от 0 до 100%.";
       return;
     }
-    ocr.disabled = true;
-    status.textContent = "Распознаём надпись локально…";
+    const operation = detailOperation = new AbortController();
+    const { signal } = operation;
+    cancel.hidden = false;
+    ocr.disabled = fragment.disabled = true;
+    clearOriginal();
+    ocrStatus.textContent = "Читаем исходный фрагмент локально…";
     try {
-      const { text, confidence } = await recognize(alignment || photo, start, end);
-      if (!active(version)) return;
+      const crop = await originalCrop(file, region, signal);
+      signal.throwIfAborted();
+      crop.setAttribute("role", "img");
+      crop.setAttribute("aria-label", "Фрагмент исходного снимка");
+      originalView.append(crop);
+      originalView.hidden = false;
+      const size = `${crop.width} × ${crop.height} px в исходном разрешении.`;
+      ocrStatus.textContent = size;
+      if (!recognizeText) return;
+      const { text, confidence } = await recognize(crop, signal);
+      signal.throwIfAborted();
       inscription.value = text.slice(0, 4000);
-      status.textContent = text
-        ? `Предварительный OCR. Оценка движка ${Math.round(confidence)}%. Сверьте с фотографией и музейной записью.`
-        : "Разборчивый текст не найден. Можно вписать надпись вручную.";
-    } catch { if (active(version)) status.textContent = "OCR недоступен. Можно вписать надпись вручную."; }
-    finally { ocr.disabled = false; }
-  };
+      ocrStatus.textContent = text
+        ? `Предварительный OCR. Оценка движка ${Math.round(confidence)}%. Сверьте с фотографией и музейной записью. ${size}`
+        : `Разборчивый текст не найден. ${size}`;
+    } catch (error) {
+      if (!signal.aborted) ocrStatus.textContent = error.message === "crop"
+        ? "Выберите меньший фрагмент, чтобы сохранить исходное разрешение."
+        : "Фрагмент недоступен. Надпись можно вписать вручную.";
+    } finally {
+      if (detailOperation === operation) {
+        detailOperation = null;
+        cancel.hidden = true;
+        ocr.disabled = fragment.disabled = false;
+      }
+    }
+  }
+  ocr.onclick = () => inspect(true);
+  fragment.onclick = () => inspect(false);
+
   function fillFields() {
     const owner = specimens.get(specimen.value);
     let prior;

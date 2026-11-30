@@ -459,3 +459,6 @@ body.ishome .bk-worlds{display:none!important}
 #collectorLab textarea { display: block; width: 100%; font: inherit; }
 #collectorLab [data-results] img { object-fit: contain; }
 #collectorLab fieldset { min-inline-size: 0; }
+
+#collectorLab .collector-original { max-height: 24rem; overflow: auto; }
+#collectorLab .collector-original canvas { max-width: none; max-height: none; }
