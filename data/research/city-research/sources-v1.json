@@ -1,0 +1,49 @@
+{
+  "schema": "city-research-sources-v1",
+  "compiled": "2026-11-30",
+  "rule": "A source is 'verified' only for what was actually requested or read; rights are copied from the holder's own statement, never assumed. 'candidate' entries are leads with no rights claim.",
+  "verified": [
+    {
+      "id": "ign-wmts-ortho-current",
+      "kind": "aerial/satellite raster tiles (current)",
+      "service": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}",
+      "checked": "tile z17 x66382 y45085 (Paris, Madeleine area) returned HTTP 200 image/jpeg, header access-control-allow-origin: *, no key",
+      "rights": "GetCapabilities states: Conditions Générales d'Utilisation at https://cartes.gouv.fr/cgu; Fees: none. Record the licence text from that page before publishing.",
+      "use": "current aerial base for modern/surviving/new building comparison next to Verniquet/Jacoubet/Atlas municipal layers"
+    },
+    {
+      "id": "ign-wmts-ortho-1950-1965",
+      "kind": "historical aerial photographs 1950-1965",
+      "layer_id": "ORTHOIMAGERY.ORTHOPHOTOS.1950-1965",
+      "checked": "layer listed in GetCapabilities ('Photographies aériennes historiques 1950-1965'); a tile request at z17 with TILEMATRIXSET=PM returned HTTP 400 (zoom or matrix set outside its limits)",
+      "rights": "same CGU as above (cartes.gouv.fr/cgu); confirm",
+      "todo": "read TileMatrixSetLimits for this layer in GetCapabilities and request a tile inside them"
+    },
+    {
+      "id": "ign-wmts-plan-ign",
+      "kind": "current IGN city plan",
+      "layer_id": "GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2",
+      "checked": "layer listed in GetCapabilities; tile not requested",
+      "rights": "same CGU; confirm"
+    },
+    {
+      "id": "ign-wmts-ortho-1980-1995",
+      "kind": "historical aerial photographs 1980-1995",
+      "layer_id": "ORTHOIMAGERY.ORTHOPHOTOS.1980-1995",
+      "checked": "layer listed in GetCapabilities; tile not requested",
+      "rights": "same CGU; confirm"
+    }
+  ],
+  "already_in_the_museum": [
+    "SODUCO/Allmaps atlas annotations (Verniquet 1789, Jacoubet 1836, Atlas municipal 1868/1888/1900) in book/layers.js",
+    "Panoramax street photographs CC BY-SA 4.0 in poc/compare/pairs and book/time.json",
+    "Paris Musées / Rijksmuseum / LoC sheets of Benoist in the fund",
+    "OpenStreetMap Nominatim building positions in book/places.json"
+  ],
+  "candidates_no_rights_claim": [
+    {"lead": "Wikimedia Commons geo-tagged photographs and categories for Madeleine, Notre-Dame, Sainte-Chapelle, Louvre, Tuileries", "how": "API geosearch + per-file extmetadata (licence, author) via tools/world/verify_candidates.py logic; run from CI, not from the sandbox (429)"},
+    {"lead": "Mapillary street imagery near the stand points", "how": "check API terms and licence per image before use"},
+    {"lead": "Architectural drawings, plans, sections of the five buildings (restoration of Notre-Dame and Sainte-Chapelle, Madeleine, Louvre/Tuileries building history)", "how": "search Gallica, Commons, Archives nationales and the Médiathèque du patrimoine (POP/Mérimée/Palissy); copy shelfmark, URL and the record's own rights statement; Gallica pages are closed to the sandbox (HTTP 403), so check from a browser or CI"},
+    {"lead": "Interior photographs for facade-to-interior pairs (nave of the Madeleine, nave of Notre-Dame, upper chapel of the Sainte-Chapelle)", "how": "same per-file licence check"}
+  ]
+}
