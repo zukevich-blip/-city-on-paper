@@ -91,10 +91,11 @@
   function index({ rows, entities, crosswalk }) {
     B.setTitle("Научный каталог Бенуа");
     crumb();
+    const matched = rows.filter(row => row.match.status === "matched").length;
     const options = Object.entries(entities.editions).map(([id, edition]) => `<option value="${E(id)}">${E(edition.title)}</option>`).join("");
     B.app().innerHTML = `<div class="page-enter rc"><section class="chead compact"><p class="eyebrow">Исследовательский кабинет</p><h1>Научный каталог Бенуа</h1>
       <p class="lede">Ищите листы по названию, автору или шифру. В карточках собраны сведения о рисунках, камнях, изданиях и музейных экземплярах.</p></section>
-      <div class="rc-summary"><span><b>${rows.length}</b> записей</span><span><b>${crosswalk.counts.matched}</b> сопоставлены</span><span><b>${crosswalk.counts.catalogue_only}</b> только в каталоге</span></div>
+      <div class="rc-summary"><span><b>${rows.length}</b> записей</span><span><b>${matched}</b> сопоставлены</span><span><b>${rows.length - matched}</b> только в каталоге</span></div>
       <details class="rc-panel"><summary>Качество данных исследовательского пакета</summary><ul>
       ${Object.entries(qualityLabels).map(([key, label]) => `<li>${E(label)} · ${crosswalk.quality[key].length}</li>`).join("")}</ul>
       <p>Один цифровой файл может описываться в нескольких записях. Это не подтверждает совпадение физических оттисков.</p></details>
