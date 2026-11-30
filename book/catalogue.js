@@ -242,6 +242,21 @@
       <p>${matches.length ? "У этой записи несколько соответствий. Откройте нужную карточку." : "Для этой записи пока нет соответствия."}</p></section>
       ${linkList(matches)}${B.dock({ href: "#/raisonne", t: "Поиск по каталогу" }, { href: "#/mine", t: "Моя коллекция" })}</div>`;
   };
+  B.catalogueEvidence = async fund => {
+    const { entities, crosswalk, by } = await load();
+    return Promise.all((crosswalk.reverse[fund] || []).map(async id => {
+      const row = by.get(id), place = row?.match.library;
+      if (!row) return null;
+      const plate = place && await B.libraryCataloguePlate(place.album, place.key).catch(() => null);
+      const work = row.entity?.work || row.id;
+      return {
+        title: row.title, link: stableLink(row), inscription: plate?.au ? plate.au.stone : row.entity?.stone_inscription,
+        evidence: B.attributionEvidence(plate?.au),
+        editions: Object.values(entities.editions).filter(edition => edition.appearances.some(a => a.work === work)).map(edition => edition.title),
+        stones: Object.values(entities.stones).filter(stone => stone.work === work).map(stone => stone.inscription).filter(Boolean),
+      };
+    })).then(rows => rows.filter(Boolean));
+  };
   B.catalogueReference = id => "#/raisonne-ref/" + encodeURIComponent(id);
   B.routes.raisonne = route;
   B.routes["raisonne-ref"] = arg => route(arg, true);

@@ -915,7 +915,7 @@ ${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История ме
   { const sk = document.querySelector("a.skip"); if (sk) document.body.prepend(sk); } // the skip link is the first thing a keyboard user reaches, before the shared museum bar
 
   // ---------- router
-  const standalone = /^(gallery|art|table|guess|showcase|halls|hall|mine|library|raisonne|raisonne-ref)$/;
+  const standalone = /^(gallery|art|table|guess|showcase|halls|hall|mine|library|raisonne|raisonne-ref|collector)$/;
   let bookLoading;
   function route() {
     window.CoPBook.sheetViewerUnmount?.();

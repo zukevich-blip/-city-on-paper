@@ -337,6 +337,7 @@ jobs:
           node tests/browser/qa_book.js http://127.0.0.1:8767/book/
           node tests/browser/qa_raisonne.js http://127.0.0.1:8767/book/
           node tests/browser/qa_raisonne.js http://127.0.0.1:8767/book/ webkit
+          node tests/browser/qa_collector_research.js http://127.0.0.1:8767/book/
           node tests/browser/qa_first_impression.js http://127.0.0.1:8767/ /tmp/city-on-paper-screens
           node tests/browser/qa_atlas_studio.js http://127.0.0.1:8767/
           node tests/browser/qa_navigation_consilium.js http://127.0.0.1:8767/
