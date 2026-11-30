@@ -1,0 +1,81 @@
+{
+  "packageId": "stage4-07-biographical-authority-and-kinship-audit",
+  "generatedAt": "2026-11-30T00:00:13.415Z",
+  "kinshipAudit": {
+    "kinshipStatus": "unproven_no_documentary_evidence_of_kinship",
+    "previousErrorCorrected": "Earlier drafts and many 19th/20th-century auction catalogues informally referred to Philippe Benoist and Félix Benoist as \"frères Benoist\" (\"братья Бенуа\") and cited BnF’s legacy estimate \"1813–1905?\" for Philippe Benoist. Primary civil registry acts and international library authority files do NOT establish any sibling or family relationship between Philippe Benoist (born Geneva, 1813) and Félix Benoist (born Saumur, 1818).",
+    "editorialPolicyAdopted": "All references to \"братья Бенуа\" / \"both_brothers_joint\" are eliminated across Stage 4 data, reports, and UI. Joint works are typed as \"philippe_and_felix_joint\" (\"совместная работа Филиппа Бенуа и Феликса Бенуа; родство документально не доказано\")."
+  },
+  "artists": [
+    {
+      "artistId": "artist-philippe-benoist",
+      "fullName": "Philippe Benoist",
+      "verifiedLifeDates": "1813–1896",
+      "birth": {
+        "year": 1813,
+        "place": "Geneva (Switzerland)",
+        "parents": "Louis Georges Benoist (sous-lieutenant au 23e régiment d’infanterie, Base Léonore LH/179/78) and Jeanne Charlotte Martin"
+      },
+      "death": {
+        "exactDate": "1896-11-01",
+        "ageAtDeath": 83,
+        "place": "Vincennes (Val-de-Marne, France)",
+        "burial": "Cimetière de Montmartre (Paris)",
+        "primaryCivilArchiveCitation": "Archives municipales de Vincennes, État civil, registre des décès année 1896, acte de décès n° 363 (vue 388/410)",
+        "legacyDateCorrected": "Corrects BnF legacy estimate \"1813–1905?\" and antiquarian estimate \"1813–1881\"."
+      },
+      "familyAndCareer": {
+        "marriage": "Married Rose Joséphine Habdey (1821–1904) in Paris, February 1851.",
+        "training": "Pupil of Louis Daguerre (architectural perspective & diorama painting).",
+        "salonActivity": "Exhibited at the Paris Salon from 1836 to 1890; honorable mentions in 1861 and 1886 (Bibliothèque nationale, Inventaire du fonds français après 1800, Gallica ark:/12148/bpt6k5488531x/f211.item)."
+      },
+      "authorityIdentifiers": {
+        "wikidata": "Q26309223",
+        "wikidataUrl": "https://www.wikidata.org/wiki/Q26309223",
+        "bnfArk": "ark:/12148/cb14962134k",
+        "bnfUrl": "https://catalogue.bnf.fr/ark:/12148/cb14962134k",
+        "viaf": "56881644",
+        "viafUrl": "https://viaf.org/viaf/56881644/",
+        "isni": "0000 0001 0904 6484",
+        "ulan": "500009717",
+        "rkd": "6585",
+        "gnd": "13267985X",
+        "locLccn": "n88662257",
+        "britishMuseumId": "64033"
+      }
+    },
+    {
+      "artistId": "artist-felix-benoist",
+      "fullName": "Félix Benoist",
+      "verifiedLifeDates": "1818–1896",
+      "birth": {
+        "exactDate": "1818-04-15",
+        "place": "Saumur (Maine-et-Loire, France)",
+        "primaryCivilArchiveCitation": "Archives départementales de Maine-et-Loire, État civil de Saumur, acte de naissance dressé le 16 avril 1818 (vue 79/182)"
+      },
+      "death": {
+        "exactDate": "1896-09-20",
+        "ageAtDeath": 78,
+        "place": "Nantes (Loire-Inférieure / Loire-Atlantique, France)",
+        "primaryCivilArchiveCitation": "Archives municipales de Nantes, 2e canton, registre des décès année 1896, acte de décès n° 396 dressé le 21 septembre 1896 (vue 68/93)",
+        "archivalNote": "The Nantes 1896 death certificate erroneously states Angers as birthplace, whereas the contemporaneous 1818 civil birth act proves Saumur."
+      },
+      "familyAndCareer": {
+        "career": "Architectural draughtsman, watercolourist, and lithographer closely associated with Nantes publisher-printer Pierre Henri Charpentier and his son Henri-Désiré Charpentier (1806–1883). Lead on-site draughtsman for Nantes et la Loire-Inférieure (1850), La Normandie illustrée (1852–1855), Paris dans sa splendeur (1861–1863, with Philippe Benoist), Nice et Savoie (1864), La Bretagne contemporaine (1865–1867), Album de l’Île de Jersey (1870), and Rome dans sa grandeur (1870)."
+      },
+      "authorityIdentifiers": {
+        "wikidata": "Q277187",
+        "wikidataUrl": "https://www.wikidata.org/wiki/Q277187",
+        "bnfArk": "ark:/12148/cb118912350",
+        "bnfUrl": "https://catalogue.bnf.fr/ark:/12148/cb118912350",
+        "viaf": "100910075",
+        "viafUrl": "https://viaf.org/viaf/100910075/",
+        "isni": "0000 0001 1816 4490",
+        "ulan": "500104203",
+        "rkd": "456733",
+        "gnd": "1186999322",
+        "locLccn": "n87817098"
+      }
+    }
+  ]
+}

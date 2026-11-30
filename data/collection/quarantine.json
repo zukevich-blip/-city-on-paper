@@ -509,6 +509,46 @@
  },
  {
   "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lithograph_of_Porto_di_Ripetta_by_Philippe_Benoist_(Rome_dans_sa_grandeur_-1870).jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-74637563",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Lithograph_of_Porto_di_Ripetta_by_Philippe_Benoist_(Rome_dans_sa_grandeur_-1870).jpg",
+   "gemini_id": "cm-74637563",
+   "tier": "flagship_primary_museum",
+   "title": "Lithograph of Porto di Ripetta by Philippe Benoist (Rome dans sa grandeur -1870)",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist",
+   "rights": "Public domain",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:cv-74637563"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Philippe_Benoist_-_Rome_dans_sa_grandeur_-_Campo_Vaccino_(1865).jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-74612361",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Philippe_Benoist_-_Rome_dans_sa_grandeur_-_Campo_Vaccino_(1865).jpg",
+   "gemini_id": "cm-74612361",
+   "tier": "flagship_primary_museum",
+   "title": "Philippe Benoist - Rome dans sa grandeur - Campo Vaccino (1865)",
+   "artist": "Philippe Benoist (1813–ca. 1905)",
+   "credit": "Philippe Benoist",
+   "rights": "Public domain",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:cv-74612361"
+  ]
+ },
+ {
+  "record": {
    "source_url": "https://commons.wikimedia.org/wiki/File:Zicht_op_Napels_vanaf_de_haven_van_Mergellina_Naples._Vue_g%C3%A9n%C3%A9rale_prise_de_Mergellina_Napoli._Veduta_generale_presa_da_Mergellina_(titel_op_object)_Monumenten_in_Itali%C3%AB_(serietitel)_L%27Italie_monumentale_et_artistique,_RP-P-1908-253.jpg",
    "source_name": "Rijksmuseum, Amsterdam (via Commons)",
    "holder": "Rijksmuseum, Amsterdam (via Commons)",
@@ -793,6 +833,26 @@
   "kind": "enrichment",
   "reasons": [
    "fund_id_copy_mismatch:accession"
+  ]
+ },
+ {
+  "record": {
+   "source_url": "https://commons.wikimedia.org/wiki/File:Chateau_chateaubriant_1850.jpg",
+   "source_name": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "holder": "Открытый архив оригинальных альбомов XIX века (Wikimedia Commons)",
+   "accession": "Commons-25044320",
+   "record_url": "https://commons.wikimedia.org/wiki/File:Chateau_chateaubriant_1850.jpg",
+   "gemini_id": "cm-25044320",
+   "tier": "flagship_primary_museum",
+   "title": "Chateau chateaubriant 1850",
+   "artist": "Félix Benoist (1818–1896)",
+   "credit": "Félix Benoist; Henri Charpentier",
+   "rights": "Public domain",
+   "_file": "flat.json"
+  },
+  "kind": "candidate",
+  "reasons": [
+   "duplicate_of_fund:cv-25044320"
   ]
  }
 ]

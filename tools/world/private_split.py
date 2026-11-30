@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -33,9 +34,25 @@ MOVE = {
         "album/edition sheet with auction estimates and hammer prices (estimate/realized fields)",
     "stage1/build-benoist-grand-collector-stage1.mjs": "generator with embedded auction price strings and sale-house texts",
     "stage2/build-benoist-deep-atlas.mjs": "generator with embedded auction records and computed-geometry (isEstablishedFact=false) blocks",
+    "stage3/packages/benoist-complete-albums/07_verified_auction_lots_direct_urls.json": "auction/dealer lots with prices and direct lot URLs",
+    "stage3/packages/benoist-complete-albums/08_geometry_dossiers_reproducible_math.json": "geometry dossiers: control points, vanishing lines, computed hypotheses (epistemicStatus=hypothesis)",
+    "stage3/scripts/build-benoist-complete-albums.mjs": "generator with embedded auction records and geometry blocks",
+    "stage4/packages/benoist-catalogue-raisonne/05_separate_research_packages_index.json": "index of the private market/geometry packages (names auction records)",
+    "stage4/public/research-lab/benoist-catalogue-raisonne.json": "UI copy of the catalogue with market references",
+    "stage4/scripts/build-benoist-catalogue-raisonne.mjs": "generator embedding market references",
+    "stage4/evidence/pl65_three_states_proof.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_01.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_02.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_03.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_04.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_05.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
 }
 REDACT_FIELD = "auctionAndAntiquarianRecords"
-REDACT_MD = ["stage1/01_BENOIST_GRAND_COLLECTOR_STAGE1_REPORT.md", "stage2/01_BENOIST_DEEP_ATLAS_STAGE2_REPORT.md"]
+# top-level keys dropped from a public JSON (the untouched original goes to the private tier)
+DROP_KEYS = {"stage3/packages/benoist-complete-albums/04_rome_dans_sa_grandeur_reconstruction.json": ["libraryAndAuctionEvidence", "totals"],
+             "stage3/packages/benoist-complete-albums/05_bretagne_contemporaine_reconstruction.json": ["collationSources"]}
+REDACT_MD = ["stage4/docs/01_BENOIST_CATALOGUE_RAISONNE_STAGE4_REPORT.md", "stage3/docs/benoist-complete-albums/01_BENOIST_COMPLETE_ALBUMS_STAGE3_REPORT.md", "stage1/01_BENOIST_GRAND_COLLECTOR_STAGE1_REPORT.md", "stage2/01_BENOIST_DEEP_ATLAS_STAGE2_REPORT.md"]
+PRICE_LINE = re.compile(r"€|auction|аукцион|Sotheby|Tajan|Drouot|Christie|Osenat|lot\b|молоток", re.I)
 MD_NOTE = "_[строка с ценами/оценками аукционов перенесена в приватный контур, см. PRIVATE_MANIFEST.json]_"
 
 
@@ -96,6 +113,25 @@ def split() -> int:
         if priv_copy.exists():
             entries[red["original_private_copy"]] = {"path": red["original_private_copy"], "sha256": sha(priv_copy), "bytes": priv_copy.stat().st_size,
                                                       "reason": "untouched Stage 1 catalogue including auction/antiquarian record text"}
+    key_red = list(old.get("dropped_keys", []))
+    for rel, keys in DROP_KEYS.items():
+        pub = BASE / rel
+        orig_rel = rel.replace(".json", ".original.json")
+        rec = next((x for x in key_red if x["path"] == rel), None)
+        if rec:
+            if (PRIVATE / orig_rel).exists():
+                entries[orig_rel] = {"path": orig_rel, "sha256": sha(PRIVATE / orig_rel), "bytes": (PRIVATE / orig_rel).stat().st_size, "reason": "untouched file incl. market/evidence blocks"}
+            continue
+        if not pub.exists():
+            continue
+        (PRIVATE / orig_rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pub, PRIVATE / orig_rel)
+        data = json.loads(pub.read_text(encoding="utf-8"))
+        for k in keys:
+            data.pop(k, None)
+        pub.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        key_red.append({"path": rel, "dropped": keys, "original_sha256": sha(PRIVATE / orig_rel), "public_sha256": sha(pub), "original_private_copy": orig_rel})
+        entries[orig_rel] = {"path": orig_rel, "sha256": sha(PRIVATE / orig_rel), "bytes": (PRIVATE / orig_rel).stat().st_size, "reason": "untouched file incl. market/evidence blocks"}
     md_red = []
     for rel in REDACT_MD:
         pub = BASE / rel
@@ -111,12 +147,12 @@ def split() -> int:
         (PRIVATE / orig_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(pub, PRIVATE / orig_rel)
         lines = pub.read_text(encoding="utf-8").split("\n")
-        n = sum("€" in ln for ln in lines)
-        pub.write_text("\n".join(MD_NOTE if "€" in ln else ln for ln in lines), encoding="utf-8")
+        n = sum(bool(PRICE_LINE.search(ln)) for ln in lines)
+        pub.write_text("\n".join(MD_NOTE if PRICE_LINE.search(ln) else ln for ln in lines), encoding="utf-8")
         md_red.append({"path": rel, "lines_replaced": n, "original_sha256": sha(PRIVATE / orig_rel), "public_sha256": sha(pub), "original_private_copy": orig_rel})
         entries[orig_rel] = {"path": orig_rel, "sha256": sha(PRIVATE / orig_rel), "bytes": (PRIVATE / orig_rel).stat().st_size, "reason": "untouched report incl. auction price lines"}
     out = {"version": 1, "policy": "docs/consilium/PRIVATE_RESEARCH_20261129.md", "private_root": "data/private/gemini-collector/ (gitignored)",
-           "private_files": sorted(entries.values(), key=lambda e: e["path"]), "redacted_public_file": red, "redacted_reports": md_red}
+           "private_files": sorted(entries.values(), key=lambda e: e["path"]), "redacted_public_file": red, "redacted_reports": md_red, "dropped_keys": key_red}
     MANIFEST.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"private files: {len(entries)}; redacted: {red.get('records_cleared')} record(s)")
     return 0
@@ -160,9 +196,15 @@ def verify() -> int:
             walk(json.loads(p.read_text(encoding="utf-8")))
             if left:
                 bad.append("auction text still present in public catalogue")
+    for r3 in m.get("dropped_keys", []):
+        p3 = BASE / r3["path"]
+        if not p3.exists() or sha(p3) != r3["public_sha256"]:
+            bad.append(f"public JSON with dropped keys changed: {r3['path']}")
+        elif any(k in json.loads(p3.read_text(encoding="utf-8")) for k in r3["dropped"]):
+            bad.append(f"dropped key present again: {r3['path']}")
     for r2 in m.get("redacted_reports", []):
         p2 = BASE / r2["path"]
-        if not p2.exists() or sha(p2) != r2["public_sha256"] or "€" in p2.read_text(encoding="utf-8"):
+        if not p2.exists() or sha(p2) != r2["public_sha256"] or PRICE_LINE.search(p2.read_text(encoding="utf-8").replace(MD_NOTE, "")):
             bad.append(f"report not redacted or changed: {r2['path']}")
     for b in bad:
         print("FAIL", b)

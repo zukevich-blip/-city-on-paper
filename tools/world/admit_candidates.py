@@ -54,6 +54,10 @@ def rights_of(x: dict) -> str:
     return f"{x['licence']} (Commons, проверено по метаданным файла)"
 
 
+# the Commons Artist field is cut or garbled for these files; the credit is restated from the file title and marked as such
+CREDIT_OVERRIDE = {56624294: "Philippe Benoist; Adolphe Bayot (по названию файла Commons)"}
+
+
 def main() -> int:
     v = json.loads(SRC.read_text(encoding="utf-8"))
     recs = []
@@ -67,7 +71,7 @@ def main() -> int:
         artist = re.sub(r"\s+", " ", x.get("author_field") or "")
         recs.append({
             "id": f"cv-{x['pageid']}", "src_id": x["file"].replace("File:", ""), "title": title_of(x["file"]),
-            "artist_credit": artist_pieces(artist)[:200] or who, "who": who,
+            "artist_credit": CREDIT_OVERRIDE.get(x["pageid"]) or artist_pieces(artist)[:200] or who, "who": who,
             "basis": "named_in_commons_file_metadata", "city": None, "year": None,
             "holder": "Wikimedia Commons" + (f" · {credit}" if credit else ""),
             "record_url": x["file_url"], "image_url": x["thumb_url"],

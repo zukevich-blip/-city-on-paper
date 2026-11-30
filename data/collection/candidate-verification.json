@@ -4,8 +4,7 @@
  "checked_on": "2026-11-29",
  "rule": "ADMIT requires open licence + identity named in file metadata + image reachable + no fund duplicate; nothing is added to the fund by this script",
  "counts": {
-  "ADMIT": 22,
-  "RECHECK_IMAGE": 8,
+  "ADMIT": 30,
   "HOLD_DUPLICATE": 5,
   "HOLD_COAUTHOR": 9
  },
@@ -156,13 +155,13 @@
    "sha1": "a6661fc3dbba407e8ac3100c711eeae6aeecc2de",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Benoist_Philippe-Bayo_-_Palais_du_Luxembourg_-_Pavillon_de_l%27entr%C3%A9e_principale_sur_la_rue_de_Vaugirard_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Benoist_Philippe-Bayo_-_Palais_du_Luxembourg_-_Pavillon_de_l%27entr%C3%A9e_principale_sur_la_rue_de_Vaugirard_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumb_status": 429,
+   "thumb_status": 200,
    "duplicates": [],
    "flags": [
     "role review: file also credits a photographer/digitiser; Benoist is the print's draughtsman or lithographer, not the photographer"
    ],
-   "verdict": "RECHECK_IMAGE",
-   "reason": "thumbnail check rate-limited by Wikimedia (429), not a missing image; rerun with --retry-image"
+   "verdict": "ADMIT",
+   "reason": "open licence, identity named in file metadata, image reachable (rechecked), not in fund"
   },
   {
    "gemini_id": "cm-74637563",
@@ -198,11 +197,11 @@
    "sha1": "802b6f668d84e3a03e66c1a2afd5fdba598cdcf6",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Lithograph_of_Porto_di_Ripetta_by_Philippe_Benoist_%28Rome_dans_sa_grandeur_-1870%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Lithograph_of_Porto_di_Ripetta_by_Philippe_Benoist_%28Rome_dans_sa_grandeur_-1870%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumb_status": 429,
+   "thumb_status": 200,
    "duplicates": [],
    "flags": [],
-   "verdict": "RECHECK_IMAGE",
-   "reason": "thumbnail check rate-limited by Wikimedia (429), not a missing image; rerun with --retry-image"
+   "verdict": "ADMIT",
+   "reason": "open licence, identity named in file metadata, image reachable (rechecked), not in fund"
   },
   {
    "gemini_id": "cm-74612361",
@@ -240,11 +239,11 @@
    "sha1": "3611415a1920e3055078b46c32bcd01dffd05db5",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Philippe_Benoist_-_Rome_dans_sa_grandeur_-_Campo_Vaccino_%281865%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Philippe_Benoist_-_Rome_dans_sa_grandeur_-_Campo_Vaccino_%281865%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumb_status": 429,
+   "thumb_status": 200,
    "duplicates": [],
    "flags": [],
-   "verdict": "RECHECK_IMAGE",
-   "reason": "thumbnail check rate-limited by Wikimedia (429), not a missing image; rerun with --retry-image"
+   "verdict": "ADMIT",
+   "reason": "open licence, identity named in file metadata, image reachable (rechecked), not in fund"
   },
   {
    "gemini_id": "cm-119699837",
@@ -309,14 +308,14 @@
    "sha1": "c757813d506e23c38c4f99218f145caff2373828",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Benoist%2C_F%C3%A9lix._Nice_et_Savoie%2C_sites_pittoresques%2C_monuments%2C_description_et_histoire._Parigi%2C_Charpentier%2C_1864.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Benoist%2C_F%C3%A9lix._Nice_et_Savoie%2C_sites_pittoresques%2C_monuments%2C_description_et_histoire._Parigi%2C_Charpentier%2C_1864.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumb_status": 429,
+   "thumb_status": 200,
    "duplicates": [],
    "flags": [
     "share-alike licence: credit line and licence link required on the sheet page",
     "Artist field does not name Benoist; identity rests on title/description"
    ],
-   "verdict": "RECHECK_IMAGE",
-   "reason": "thumbnail check rate-limited by Wikimedia (429), not a missing image; rerun with --retry-image"
+   "verdict": "ADMIT",
+   "reason": "open licence, identity named in file metadata, image reachable (rechecked), not in fund"
   },
   {
    "gemini_id": "cm-90371940",
@@ -464,13 +463,13 @@
    "sha1": "866d977fc72f2fd2cadfe7602002261aa660b992",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Frond%2C_Benoist_-_Antigo_Col%C3%A9gio_dos_Jesu%C3%ADtas_em_Salvador%2C_Bahia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Frond%2C_Benoist_-_Antigo_Col%C3%A9gio_dos_Jesu%C3%ADtas_em_Salvador%2C_Bahia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumb_status": 429,
+   "thumb_status": 200,
    "duplicates": [],
    "flags": [
     "role review: file also credits a photographer/digitiser; Benoist is the print's draughtsman or lithographer, not the photographer"
    ],
-   "verdict": "RECHECK_IMAGE",
-   "reason": "thumbnail check rate-limited by Wikimedia (429), not a missing image; rerun with --retry-image"
+   "verdict": "ADMIT",
+   "reason": "open licence, identity named in file metadata, image reachable (rechecked), not in fund"
   },
   {
    "gemini_id": "cm-15758378",
@@ -504,13 +503,13 @@
    "sha1": "852bf326fa5cc4b5fe7ff2dbfa2c6ae746284725",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Frond%2C_Benoist_-_Passeio_P%C3%BAblico%2C_Salvador%2C_Bahia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Frond%2C_Benoist_-_Passeio_P%C3%BAblico%2C_Salvador%2C_Bahia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumb_status": 429,
+   "thumb_status": 200,
    "duplicates": [],
    "flags": [
     "role review: file also credits a photographer/digitiser; Benoist is the print's draughtsman or lithographer, not the photographer"
    ],
-   "verdict": "RECHECK_IMAGE",
-   "reason": "thumbnail check rate-limited by Wikimedia (429), not a missing image; rerun with --retry-image"
+   "verdict": "ADMIT",
+   "reason": "open licence, identity named in file metadata, image reachable (rechecked), not in fund"
   },
   {
    "gemini_id": "cm-25044320",
@@ -540,11 +539,11 @@
    "sha1": "57bbcf413842fb16ac1f30a8438210c494f8cba1",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Chateau_chateaubriant_1850.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Chateau_chateaubriant_1850.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumb_status": 429,
+   "thumb_status": 200,
    "duplicates": [],
    "flags": [],
-   "verdict": "RECHECK_IMAGE",
-   "reason": "thumbnail check rate-limited by Wikimedia (429), not a missing image; rerun with --retry-image"
+   "verdict": "ADMIT",
+   "reason": "open licence, identity named in file metadata, image reachable (rechecked), not in fund"
   },
   {
    "gemini_id": "wm-v3-84985287",
@@ -1339,11 +1338,11 @@
    "sha1": "8c8ce3f7a562f7d04d86b76889cd42d25f00decb",
    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Chateau_Clisson_au_XIXe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Chateau_Clisson_au_XIXe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumb_status": 429,
+   "thumb_status": 200,
    "duplicates": [],
    "flags": [],
-   "verdict": "RECHECK_IMAGE",
-   "reason": "thumbnail check rate-limited by Wikimedia (429), not a missing image; rerun with --retry-image"
+   "verdict": "ADMIT",
+   "reason": "open licence, identity named in file metadata, image reachable (rechecked), not in fund"
   },
   {
    "gemini_id": "gc-benoist-104224098",

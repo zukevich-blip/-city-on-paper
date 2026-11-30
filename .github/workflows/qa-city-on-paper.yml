@@ -134,6 +134,7 @@ jobs:
           node tests/browser/qa_layers.js http://127.0.0.1:8765/book/
           node tests/browser/qa_sheet.js http://127.0.0.1:8765/book/
           node tests/browser/qa_mine_photos.js http://127.0.0.1:8765/book/
+          node tests/browser/qa_library.js http://127.0.0.1:8765/book/
           node tests/browser/qa_a11y.js http://127.0.0.1:8765/book/
           node tests/browser/qa_gallery.js http://127.0.0.1:8765/book/
           node tests/browser/qa_gallery_budget.js http://127.0.0.1:8765/book/
@@ -362,6 +363,27 @@ jobs:
         with:
           name: then-now-qa-screenshots
           path: /tmp/city-on-paper-screens
+          retention-days: 7
+
+  commons-recheck:
+    name: Commons image recheck (polite, from the runner's address)
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the thumbnails of admitted Commons candidates the repository does not hold yet (one request per 3 s, stdlib only)
+        run: python -m tools.world.fetch_admitted_images /tmp/cv-images
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commons-admitted-images
+          path: /tmp/cv-images
+          if-no-files-found: warn
           retention-days: 7
 
   webkit-smoke:
