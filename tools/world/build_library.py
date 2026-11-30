@@ -146,7 +146,7 @@ def paris(idx) -> dict:
                  "crop": {"t": "iiif", "s": p["iiifImageServiceUrl"], "region": "pct:0,79.5,100,5", "w": 1400}},
                 {"label": "Состояние 2b, камень B: раскрашенный отдельный оттиск без номера и заголовка серии", "institution": "Rijksmuseum, Amsterdam", "shelfmark": "RP-P-2015-26-1660", "address": "quai des Augustins, 55 (по пакету)", "stone": "Bachelier lith.", "verified": False,
                  "how": "по пакету Stage 4: тот же камень, что в экземпляре Heidelberg; подпись на оттиске нами не сверена. Права на изображение: CC0 по записи нашего фонда", "rights": "CC0 (по записи фонда: oa-wm-v3-84959614)", "url": "https://www.rijksmuseum.nl/en/collection/RP-P-2015-26-1660",
-                 "fund": "oa-wm-v3-84959614", "link": "#/art/oa-wm-v3-84959614", "thumb": "img/gallery/t/oa-wm-v3-84959614.jpg"}]
+                 "fund": "oa-wm-v3-84959614", "link": "#/art/oa-wm-v3-84959614", "thumb": "img/gallery/t/oa-wm-v3-84959614.jpg", "registration": registration()}]
             row["variants_note"] = "Один рисунок Феликса Бенуа литографирован на двух разных камнях, известны три состояния. Метка «65» в манифесте Heidelberg у канваса 0103 относится к странице текста (с. 65), а не ко второму варианту планши."
         plates.append(row)
     hc = json.loads((ROOT / "data/library/heidelberg-covers.json").read_text(encoding="utf-8"))
@@ -209,8 +209,17 @@ def rome(idx) -> dict:
             "source": {"name": "Wikimedia Commons", "rights": "Public domain (по странице файла Commons)"}}
 
 
+def registration() -> dict | None:
+    f = ROOT / "data/library/plate65-registration.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
 def finish(a: dict) -> dict:
+    gal = {w["id"]: w for w in json.loads((ROOT / "book/gallery.json").read_text(encoding="utf-8"))["works"]}
     for p in a["plates"]:
+        w = gal.get(p.get("fund") or "")
+        if not p.get("img") and w and w.get("i"):  # a plate we hold ourselves (open licence, verified): show our own file
+            p["img"] = {"t": "local", "src": w["th"], "full": w["i"], "w": w["w"], "h": w["h"], "page": w["u"], "lic": w["r"]}
         p["slug"] = re.sub(r"[^0-9a-z]+", "-", p["k"].lower()).strip("-")
     return a
 

@@ -48,6 +48,9 @@ def test_links_resolve_and_images_name_their_holder():
                 assert p["fund"] in G and p["link"].startswith(("#/sheet/", "#/art/"))
             img = p["img"]
             if img:
+                if img["t"] == "local":  # our own verified open-licence file
+                    assert (ROOT / "book" / img["src"]).exists() and (ROOT / "book" / img["full"]).exists()
+                    continue
                 assert (img["t"] == "iiif" and img["s"].startswith("https://digi.ub.uni-heidelberg.de/iiif/2/")) or (img["t"] == "commons" and img["thumb"].startswith("https://upload.wikimedia.org/wikipedia/commons/thumb/") and "{w}" in img["thumb"])
 
 

@@ -366,8 +366,8 @@ jobs:
           retention-days: 7
 
   commons-recheck:
-    name: Commons image recheck (polite, from the runner's address)
-    if: ${{ github.event_name == 'pull_request' }}
+    name: Commons image recheck (polite, from the runner's address; only when the PR carries the label commons-fetch)
+    if: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'commons-fetch') }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 30
@@ -385,6 +385,25 @@ jobs:
           path: /tmp/cv-images
           if-no-files-found: warn
           retention-days: 7
+
+  commons-rare-search:
+    name: Commons search for rare Benoist sheets (12 queries; only when the PR carries the label rare-search)
+    if: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'rare-search') }}
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m tools.world.search_rare_commons /tmp/rare-search.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commons-rare-search
+          path: /tmp/rare-search.json
+          retention-days: 14
 
   webkit-smoke:
     name: WebKit smoke (Safari engine, not a physical device)

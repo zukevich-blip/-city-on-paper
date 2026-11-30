@@ -27,7 +27,7 @@ def test_fund_is_not_renumbered_and_shared_ids_are_the_known_double_listings():
 
 def test_gaps_are_not_works_and_albums_are_covered():
     assert not any(c.startswith("BEN-JRS-PL-2") and int(c.rsplit("-", 1)[1]) >= 21 for c in M["works"])
-    assert M["counts"]["canonical_works"] == 397 and M["counts"]["matched"] >= 300
+    assert M["counts"]["canonical_works"] == 397 and M["counts"]["matched"] >= 350 and M["counts"]["catalogue_only"] <= 45
     assert all(M["works"][f"BEN-PDS-PL-{n:03d}"]["library"] for n in range(1, 101) if f"BEN-PDS-PL-{n:03d}" in M["works"])
 
 
@@ -38,3 +38,31 @@ def test_package_defects_found_by_the_review_are_listed_not_hidden():
     assert len(q["stone_reuse_edges"]) == 6 and all(e["typed_as"] == "stone_reuse_hypothesis" and e["status"] == "unconfirmed" for e in q["stone_reuse_edges"])
     c = q["classification_corrections"]
     assert len(c) == 1 and c[0]["proposed"] == "original_drawing" and c[0]["status"].startswith("proposed")
+
+
+def test_every_unmatched_work_says_why_and_the_reasons_are_known():
+    allowed = {"original_drawing_not_in_fund", "edition_or_stone_variant_not_a_separate_sheet", "museum_item_not_in_fund_licence_or_rights_unverified",
+               "commons_file_not_in_fund_needs_licence_and_author_check", "museum_specimen_not_in_fund", "no_digital_copy_in_fund"}
+    for cid, r in M["works"].items():
+        assert (r["status"] == "catalogue_only") == bool(r["why_not_matched"]), cid
+        assert r["why_not_matched"] is None or r["why_not_matched"] in allowed
+    assert M["works"]["BEN-PDS-PL-060bis"]["library"]["key"] == "60 bis" and M["works"]["BEN-PDS-MAP-071"]["library"]["key"] == "71"
+
+
+E = json.loads((ROOT / "book/catalogue/entities.json").read_text(encoding="utf-8"))
+
+
+def test_entities_are_kept_apart_and_consistent():
+    works, stones, drawings, ed, spec = E["works"], E["stones"], E["drawings"], E["editions"], E["specimens"]
+    assert len(works) + len(drawings) + 1 == 397  # the one remaining package entry is the stone-A variant, not a work
+    assert not set(works) & set(drawings) and not set(works) & set(stones)
+    assert {"BEN-PDS-PL-065-STONE-A-MATHIEU", "BEN-PDS-PL-065-STONE-B-BACHELIER"} == set(stones)
+    assert stones["BEN-PDS-PL-065-STONE-B-BACHELIER"]["status"] == "read_by_us_on_heidelberg_scan" and stones["BEN-PDS-PL-065-STONE-A-MATHIEU"]["status"].startswith("package_claim")
+    assert sum(len(e["appearances"]) for e in ed.values()) == 294
+    for e in ed.values():
+        for ap in e["appearances"]:
+            assert ap["work"] in works or ap["work"] in drawings, ap
+    for sid, s in spec.items():
+        assert (s["of_work"] in works or s["of_work"] in drawings) != bool(s["of_stone"] and s["of_stone"] in stones), sid
+    assert len(E["stone_reuse_hypotheses"]) == 6 and all(h["status"] == "unconfirmed" for h in E["stone_reuse_hypotheses"])
+    assert not any(k.startswith("BEN-JRS-PL-2") and int(k.rsplit("-", 1)[1]) >= 21 for k in works)

@@ -44,10 +44,10 @@ def main() -> int:
         cid = w["canonicalWorkId"]
         rec = {"fund": [], "library": None, "specimens": [], "basis": []}
         # 1. album + plate number
-        mm = re.fullmatch(r"BEN-(PDS|NS|JRS)-PL-(\d+)", cid)
+        mm = re.fullmatch(r"BEN-(PDS|NS|JRS)-(?:PL|MAP)-(\d+)(bis)?", cid)
         if mm:
             a = {"PDS": "paris-dans-sa-splendeur", "NS": "nice-et-savoie", "JRS": "jersey"}[mm[1]]
-            k = str(int(mm[2]))
+            k = str(int(mm[2])) + (" bis" if mm[3] else "")
             if k in lib_idx[a]:
                 p = lib_idx[a][k]
                 rec["library"] = {"album": a, "key": k, "route": f"#/library/{a}/{p['slug']}" if a != "nice-et-savoie" else None, "lib_id": f"lib:{a}:{k}"}
@@ -61,6 +61,13 @@ def main() -> int:
                 if fid not in rec["fund"]:
                     rec["fund"].append(fid)
                     rec["basis"].append("same Commons file")
+        # 2b. same Commons file already shown in a library album
+        if t and not rec["library"]:
+            for a, L in lib.items():
+                for p in L["plates"]:
+                    if p.get("img") and commons_title(p["img"].get("page")) == t:
+                        rec["library"] = {"album": a, "key": p["k"], "route": f"#/library/{a}/{p['slug']}" if a != "nice-et-savoie" else None, "lib_id": f"lib:{a}:{p['k']}"}
+                        rec["basis"].append("same Commons file in library")
         # 3. museum node
         ms = re.fullmatch(r"BEN-S1-([A-Z]+)-(.+)", cid)
         if ms:
@@ -80,7 +87,39 @@ def main() -> int:
                     if pre + sid in fund and pre + sid not in ent[cid]["fund"]:
                         ent[cid]["fund"].append(pre + sid)
                         ent[cid]["basis"].append("specimen stage1 record id")
+    acc = defaultdict(list)
+    for w in fund.values():
+        if w.get("n"):
+            acc[re.sub(r"\W+", "", str(w["n"]).lower())].append(w["id"])
+    for s_ in specs:
+        cid = s_["canonicalWorkId"]
+        key = re.sub(r"\W+", "", str(s_.get("inventoryNumber") or "").split(" (")[0].lower())
+        if cid in ent and key and key in acc:
+            for fid in acc[key]:
+                if fid not in ent[cid]["fund"]:
+                    ent[cid]["fund"].append(fid)
+                    ent[cid]["basis"].append("specimen accession = fund accession")
+    spec_of = {s_["canonicalWorkId"]: s_ for s_ in specs}
+    wk = {w["canonicalWorkId"]: w for w in works}
+    for cid, rec in ent.items():
+        rec["status"] = "matched" if rec["fund"] or rec["library"] else "catalogue_only"
+        if rec["status"] == "catalogue_only":
+            w, sp = wk[cid], spec_of.get(cid)
+            if w["entityType"] == "original_drawing":
+                why = "original_drawing_not_in_fund"
+            elif w["entityType"] == "reissue_or_edition_variant":
+                why = "edition_or_stone_variant_not_a_separate_sheet"
+            elif sp and re.search(r"victoria|v&a|metropolitan|met\b", sp["institution"], re.I):
+                why = "museum_item_not_in_fund_licence_or_rights_unverified"
+            elif "commons.wikimedia.org" in (w.get("primaryDigitalRef") or ""):
+                why = "commons_file_not_in_fund_needs_licence_and_author_check"
+            elif sp:
+                why = "museum_specimen_not_in_fund"
+            else:
+                why = "no_digital_copy_in_fund"
+            rec["why_not_matched"] = why
     for rec in ent.values():
+        rec.setdefault("why_not_matched", None)
         rec["status"] = "matched" if rec["fund"] or (rec["library"] and rec["library"]["lib_id"]) else "catalogue_only"
     reverse: dict[str, list[str]] = defaultdict(list)
     for cid, rec in ent.items():
@@ -105,7 +144,7 @@ def main() -> int:
     quality["classification_corrections"] = corrections
     out = {"rule": "points from canonical works to existing ids only; the fund is not replaced; personal collections keep their keys", "counts": {
         "canonical_works": len(works), "matched": sum(1 for r in ent.values() if r["status"] == "matched"), "catalogue_only": sum(1 for r in ent.values() if r["status"] == "catalogue_only"),
-        "fund_ids_pointed_at": len(reverse), "fund_ids_with_several_works": sum(1 for v in reverse.values() if len(v) > 1)},
+        "unmatched_by_reason": dict(Counter(r["why_not_matched"] for r in ent.values() if r["why_not_matched"])), "fund_ids_pointed_at": len(reverse), "fund_ids_with_several_works": sum(1 for v in reverse.values() if len(v) > 1)},
         "works": ent, "reverse": dict(reverse), "quality": quality}
     (ROOT / "book/catalogue").mkdir(exist_ok=True)
     (ROOT / "book/catalogue/id-map.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

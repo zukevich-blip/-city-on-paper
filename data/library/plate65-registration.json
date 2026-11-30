@@ -1,0 +1,1 @@
+{"method": "SIFT + RANSAC homography on a 700 px Heidelberg preview vs the 658x1000 Rijksmuseum image (our CC0 copy)", "good_matches": 823, "inliers": 758, "inlier_ratio": 0.921, "residual_median_px": 0.48, "residual_p90_px": 1.5}
