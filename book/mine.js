@@ -122,7 +122,7 @@
           for (const r of rows) photos.push({ id: r.id, w: r.w, h: r.h, data: await toUrl(blobOf(r)) });
           saveBlob(new Blob([JSON.stringify({ v: 2, kind: "city-on-paper-my-collection", exported: new Date().toISOString().slice(0, 10), items: d2.items, photos })], { type: "application/json" }), `moya-kollekciya-s-foto-${new Date().toISOString().slice(0, 10)}.json`); markBackup(); draw(`Копия с фото скачана: ${photos.length} фото.`); } catch (err) { draw("Не удалось собрать копию с фото."); } });
       document.getElementById("mImport").addEventListener("change", async (e) => {
-        const f = e.target.files[0]; e.target.value = ""; if (!f) return; if (f.size > MAXIMPORT) return draw("Файл слишком большой.");
+        const f = e.target.files[0]; if (!f) return; if (f.size > MAXIMPORT) return draw("Файл слишком большой.");
         try { const j = JSON.parse(await f.text()); if (!j || ![1, 2].includes(j.v) || !Array.isArray(j.items)) throw new Error("format"); const d2 = load(); let add = 0, upd = 0, ph = 0, badPh = 0;
           const byId = new Map(); if (j.v === 2 && Array.isArray(j.photos)) for (const r of j.photos.slice(0, MAXP)) if (r && PID.test(r.id) && typeof r.data === "string" && r.data.length <= MAXB64) byId.set(r.id, r.data);
           let rows = []; try { rows = await pAll(); } catch (er) { rows = []; }
