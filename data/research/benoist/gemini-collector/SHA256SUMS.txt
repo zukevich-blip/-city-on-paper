@@ -2,3 +2,4 @@
 0002c3b1ac1e2d227aafb40a346df2ce7856f8061ed2e6fec87b55f0ea9a5124  city-on-paper-benoist-deep-atlas-stage2.zip
 6878026c2fc71e7afa1a9d56d1186566d794902fcfa7247ae17bfc1fab9ff58f  city-on-paper-benoist-complete-albums-stage3.zip
 664c1bdcf5e648a3f4d6727e9657da9826eff59e931b6f6c7498e1c8a0efbece  city-on-paper-benoist-catalogue-raisonne-stage4.zip
+e509087678254193a3269719ef537e269cac270c31e1788669b6e7105f268be0  city-on-paper-benoist-catalogue-raisonne-stage4-corrective.zip (supersedes the 664c1bdc… Stage 4 archive)

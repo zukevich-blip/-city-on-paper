@@ -89,26 +89,62 @@
   },
   {
    "path": "stage4/docs/01_BENOIST_CATALOGUE_RAISONNE_STAGE4_REPORT.original.md",
-   "sha256": "fef5976290f21aa5da520ff8702a6dc266dc01f9432a0be46831c0305d770908",
-   "bytes": 15119,
+   "sha256": "54a78ae97252892071ff63a1e31cc4c96e1f89d8c92df1c4b43def4cb6535a71",
+   "bytes": 17119,
    "reason": "untouched report incl. auction price lines"
   },
   {
+   "path": "stage4/evidence/nice_105_signatures_sheet_01.jpg",
+   "sha256": "f7d1ef4deaf9e1ddc8be7e00571d8ac662da2896a04829532fa6f4bdb9614fae",
+   "bytes": 611000,
+   "reason": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)"
+  },
+  {
+   "path": "stage4/evidence/nice_105_signatures_sheet_02.jpg",
+   "sha256": "1dd56a7992ec033ad5b85a4fa13044598e28e2248deb85a2bbee7dc7078edbdd",
+   "bytes": 637649,
+   "reason": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)"
+  },
+  {
+   "path": "stage4/evidence/nice_105_signatures_sheet_03.jpg",
+   "sha256": "5ad9ff3451df0d89fe43d80f7f3836e2193a68710c12f0b1466c535cf5e732e5",
+   "bytes": 583049,
+   "reason": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)"
+  },
+  {
+   "path": "stage4/evidence/nice_105_signatures_sheet_04.jpg",
+   "sha256": "b9893e412a1dcad90eca2df9d61a20f28f288b2f420331e6a41486af9f68d06b",
+   "bytes": 621805,
+   "reason": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)"
+  },
+  {
+   "path": "stage4/evidence/nice_105_signatures_sheet_05.jpg",
+   "sha256": "e29e90cfa737b64247c19ce3f966bb90a689f07ecaac69876407745af042fdd9",
+   "bytes": 677458,
+   "reason": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)"
+  },
+  {
+   "path": "stage4/evidence/pl65_three_states_proof.jpg",
+   "sha256": "49e118aa0026721d439aac0dfae87e8ecfde2abbc7360ead3a5aa27147d98734",
+   "bytes": 355563,
+   "reason": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)"
+  },
+  {
    "path": "stage4/packages/benoist-catalogue-raisonne/05_separate_research_packages_index.json",
-   "sha256": "03f60a5f44db413918454638787f7cf69678c0b9d2d68da9b24a18f69838c174",
+   "sha256": "bcb138f735b2a840a15fb96f81cf3f44a700e6b74a4a16fe54c7f0ae4297ca4a",
    "bytes": 2009,
    "reason": "index of the private market/geometry packages (names auction records)"
   },
   {
    "path": "stage4/public/research-lab/benoist-catalogue-raisonne.json",
-   "sha256": "103e45916f9482cb5b11d102177777b6798547fcd3c5265d71fd0aabfacf1dc9",
-   "bytes": 138000,
+   "sha256": "9364d180f0e02ccbd0dede5cca5254cf7451d69b85350c97bee4f3105bc8a8a8",
+   "bytes": 219058,
    "reason": "UI copy of the catalogue with market references"
   },
   {
    "path": "stage4/scripts/build-benoist-catalogue-raisonne.mjs",
-   "sha256": "2637ba6d218a99cdd5b8c06250de7e6081af06123893533e288def110aab3836",
-   "bytes": 92942,
+   "sha256": "3466eeeb6a85715f805bad1de822e7736fc82c2edd42ed62a2ae0677ea234f66",
+   "bytes": 125095,
    "reason": "generator embedding market references"
   }
  ],
@@ -123,9 +159,9 @@
  "redacted_reports": [
   {
    "path": "stage4/docs/01_BENOIST_CATALOGUE_RAISONNE_STAGE4_REPORT.md",
-   "lines_replaced": 5,
-   "original_sha256": "fef5976290f21aa5da520ff8702a6dc266dc01f9432a0be46831c0305d770908",
-   "public_sha256": "7c406a5ec45bbb8ee72ee7718b9a5e4ade2cd484c5048d991102f4e451422e2f",
+   "lines_replaced": 1,
+   "original_sha256": "54a78ae97252892071ff63a1e31cc4c96e1f89d8c92df1c4b43def4cb6535a71",
+   "public_sha256": "a06612d4289aaa9b7ca27f49bc4b77e87b8205566eb2b6dcb678896a83236fc0",
    "original_private_copy": "stage4/docs/01_BENOIST_CATALOGUE_RAISONNE_STAGE4_REPORT.original.md"
   },
   {

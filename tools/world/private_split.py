@@ -40,6 +40,12 @@ MOVE = {
     "stage4/packages/benoist-catalogue-raisonne/05_separate_research_packages_index.json": "index of the private market/geometry packages (names auction records)",
     "stage4/public/research-lab/benoist-catalogue-raisonne.json": "UI copy of the catalogue with market references",
     "stage4/scripts/build-benoist-catalogue-raisonne.mjs": "generator embedding market references",
+    "stage4/evidence/pl65_three_states_proof.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_01.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_02.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_03.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_04.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
+    "stage4/evidence/nice_105_signatures_sheet_05.jpg": "evidence image (third-party reproduction; rights of Polona/BnF/Rijksmuseum scans not cleared for the public repository)",
 }
 REDACT_FIELD = "auctionAndAntiquarianRecords"
 # top-level keys dropped from a public JSON (the untouched original goes to the private tier)

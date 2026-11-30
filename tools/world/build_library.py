@@ -139,8 +139,9 @@ def paris(idx) -> dict:
         if key == "65":
             row["variants"] = [
                 {"label": "Экземпляр Heidelberg (Paris, quai des Augustins, 55)", "stone": q["verbatimStoneCredit"], "verified": True, "how": "прочитано нами на скане: «Félix Benoist del. Bachelier lith. Fig. par Bayot.», адрес «Nantes, lith. Charpentier, Edit. Paris, quai des Augustins, 55»", "url": p["heidelbergViewerUrl"]},
-                {"label": "BnF, Collection De Vinck 15575 (адрес quai Conti, 3)", "stone": "A. Mathieu lith.", "verified": False, "how": "по пакету Stage 4; страницу BnF проверить не удалось (доступ закрыт защитой сайта)", "url": "https://gallica.bnf.fr/ark:/12148/btv1b53018698v"}]
-            row["variants_note"] = "Один рисунок Феликса Бенуа литографирован на двух разных камнях. Метка «65» в манифесте Heidelberg у канваса 0103 относится к странице текста (с. 65), а не ко второму варианту планши."
+                {"label": "BnF, Collection De Vinck 15575 (адрес quai Conti, 3): камень A", "stone": "A. Mathieu lith.", "verified": False, "how": "по пакету Stage 4; страницу BnF проверить не удалось (доступ закрыт защитой сайта)", "url": "https://gallica.bnf.fr/ark:/12148/btv1b53018698v"},
+                {"label": "Rijksmuseum RP-P-2015-26-1660: раскрашенный отдельный оттиск без номера и заголовка серии, тот же камень Bachelier", "stone": "Bachelier lith.", "verified": False, "how": "по пакету Stage 4 (сравнительная вырезка лежит в приватных материалах); нами не сверено", "url": "https://www.rijksmuseum.nl/en/collection/RP-P-2015-26-1660"}]
+            row["variants_note"] = "Один рисунок Феликса Бенуа литографирован на двух разных камнях, известны три состояния. Метка «65» в манифесте Heidelberg у канваса 0103 относится к странице текста (с. 65), а не ко второму варианту планши."
         plates.append(row)
     hc = json.loads((ROOT / "data/library/heidelberg-covers.json").read_text(encoding="utf-8"))
     covers = []

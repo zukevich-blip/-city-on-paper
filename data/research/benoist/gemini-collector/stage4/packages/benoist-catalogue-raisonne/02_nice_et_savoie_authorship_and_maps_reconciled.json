@@ -1,6 +1,6 @@
 {
   "packageId": "stage4-02-nice-et-savoie-authorship-and-maps-reconciled",
-  "generatedAt": "2026-11-29T23:22:03.357Z",
+  "generatedAt": "2026-11-30T00:00:13.415Z",
   "albumId": "album-nice-et-savoie-1864",
   "title": "Nice et Savoie : sites pittoresques, monuments, description et histoire des départements de la Savoie, de la Haute-Savoie et des Alpes-Maritimes (ancienne province de Nice) réunis à la France en 1860",
   "year": 1864,
@@ -137,7 +137,23 @@
       "commonsPageId": 129913568,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480022).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Nice_et_Savoie_P._1_1864_%28133480022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5118 × 7866 px"
+      "pixelDimensions": "5118 × 7866 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 1,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480022?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480022).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-MAP-002",
@@ -168,7 +184,23 @@
       "commonsPageId": 129913949,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480092).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Nice_et_Savoie_P._1_1864_%28133480092%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5119 × 7901 px"
+      "pixelDimensions": "5119 × 7901 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 2,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480092?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480092).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-003",
@@ -199,7 +231,23 @@
       "commonsPageId": 129914027,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480102).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Nice_et_Savoie_P._1_1864_%28133480102%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5332 × 7994 px"
+      "pixelDimensions": "5332 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 3,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480102?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480102).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-004",
@@ -230,7 +278,23 @@
       "commonsPageId": 129914090,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480107).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Nice_et_Savoie_P._1_1864_%28133480107%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5189 × 7901 px"
+      "pixelDimensions": "5189 × 7901 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 4,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480107?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480107).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-005",
@@ -261,7 +325,23 @@
       "commonsPageId": 129914287,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480142).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Nice_et_Savoie_P._1_1864_%28133480142%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5400 × 7994 px"
+      "pixelDimensions": "5400 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 5,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480142?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480142).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-006",
@@ -292,7 +372,23 @@
       "commonsPageId": 129914403,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480165).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Nice_et_Savoie_P._1_1864_%28133480165%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5400 × 7994 px"
+      "pixelDimensions": "5400 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 6,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480165?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480165).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-007",
@@ -323,7 +419,23 @@
       "commonsPageId": 129914440,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480176).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Nice_et_Savoie_P._1_1864_%28133480176%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5189 × 7901 px"
+      "pixelDimensions": "5189 × 7901 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 7,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480176?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480176).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-008",
@@ -345,7 +457,7 @@
         "figures": "Adolphe Bayot",
         "printerPublisher": "Henri Charpentier (Nantes & Paris)"
       },
-      "benoistParticipation": "both_brothers_joint",
+      "benoistParticipation": "philippe_and_felix_joint",
       "philippeBenoistPresent": true,
       "isCoauthored": true,
       "isNonBenoistPlate": false,
@@ -354,7 +466,23 @@
       "commonsPageId": 129914458,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480186).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Nice_et_Savoie_P._1_1864_%28133480186%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5400 × 7994 px"
+      "pixelDimensions": "5400 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 8,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480186?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480186).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-009",
@@ -385,7 +513,23 @@
       "commonsPageId": 129914493,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480189).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Nice_et_Savoie_P._1_1864_%28133480189%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5189 × 7901 px"
+      "pixelDimensions": "5189 × 7901 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 9,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480189?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480189).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-010",
@@ -416,7 +560,23 @@
       "commonsPageId": 129914507,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480192).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Nice_et_Savoie_P._1_1864_%28133480192%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5400 × 7994 px"
+      "pixelDimensions": "5400 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 10,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480192?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480192).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-011",
@@ -447,7 +607,23 @@
       "commonsPageId": 129914520,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480194).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Nice_et_Savoie_P._1_1864_%28133480194%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5400 × 7994 px"
+      "pixelDimensions": "5400 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 11,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480194?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480194).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-012",
@@ -478,7 +654,23 @@
       "commonsPageId": 129914578,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480199).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Nice_et_Savoie_P._1_1864_%28133480199%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5189 × 7918 px"
+      "pixelDimensions": "5189 × 7918 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 12,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480199?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480199).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-013",
@@ -509,7 +701,23 @@
       "commonsPageId": 129914663,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480204).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Nice_et_Savoie_P._1_1864_%28133480204%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5189 × 7918 px"
+      "pixelDimensions": "5189 × 7918 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 13,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480204?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480204).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-014",
@@ -540,7 +748,23 @@
       "commonsPageId": 129914689,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480207).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Nice_et_Savoie_P._1_1864_%28133480207%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5389 × 7994 px"
+      "pixelDimensions": "5389 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 14,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480207?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480207).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-015",
@@ -571,7 +795,23 @@
       "commonsPageId": 129914722,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480211).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Nice_et_Savoie_P._1_1864_%28133480211%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5389 × 7994 px"
+      "pixelDimensions": "5389 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 15,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480211?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480211).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-016",
@@ -602,7 +842,23 @@
       "commonsPageId": 129914764,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480215).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Nice_et_Savoie_P._1_1864_%28133480215%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5389 × 7994 px"
+      "pixelDimensions": "5389 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 16,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480215?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480215).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-017",
@@ -633,7 +889,23 @@
       "commonsPageId": 129914863,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480221).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Nice_et_Savoie_P._1_1864_%28133480221%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5389 × 7994 px"
+      "pixelDimensions": "5389 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 17,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480221?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480221).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-018",
@@ -664,7 +936,23 @@
       "commonsPageId": 129914874,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480223).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Nice_et_Savoie_P._1_1864_%28133480223%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5389 × 7994 px"
+      "pixelDimensions": "5389 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 18,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480223?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480223).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-019",
@@ -695,7 +983,23 @@
       "commonsPageId": 129914941,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480229).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Nice_et_Savoie_P._1_1864_%28133480229%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5389 × 7994 px"
+      "pixelDimensions": "5389 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 19,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480229?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480229).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-020",
@@ -726,7 +1030,23 @@
       "commonsPageId": 129914991,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480236).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Nice_et_Savoie_P._1_1864_%28133480236%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5389 × 7994 px"
+      "pixelDimensions": "5389 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 20,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480236?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480236).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-021",
@@ -757,7 +1077,23 @@
       "commonsPageId": 129915025,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480239).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Nice_et_Savoie_P._1_1864_%28133480239%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5300 × 8000 px"
+      "pixelDimensions": "5300 × 8000 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_01.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_01.jpg",
+        "rowInSheet": 21,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480239?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480239).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-022",
@@ -788,7 +1124,23 @@
       "commonsPageId": 129915033,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480242).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Nice_et_Savoie_P._1_1864_%28133480242%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5389 × 7994 px"
+      "pixelDimensions": "5389 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 1,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480242?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480242).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-023",
@@ -819,7 +1171,23 @@
       "commonsPageId": 129915063,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480246).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Nice_et_Savoie_P._1_1864_%28133480246%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5389 × 7994 px"
+      "pixelDimensions": "5389 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 2,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480246?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480246).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-024",
@@ -850,7 +1218,23 @@
       "commonsPageId": 129915106,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480249).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Nice_et_Savoie_P._1_1864_%28133480249%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5300 × 8000 px"
+      "pixelDimensions": "5300 × 8000 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 3,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480249?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480249).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-025",
@@ -881,7 +1265,23 @@
       "commonsPageId": 129915161,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480253).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Nice_et_Savoie_P._1_1864_%28133480253%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5300 × 8000 px"
+      "pixelDimensions": "5300 × 8000 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 4,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480253?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480253).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-026",
@@ -912,7 +1312,23 @@
       "commonsPageId": 129915194,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480257).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Nice_et_Savoie_P._1_1864_%28133480257%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5300 × 8000 px"
+      "pixelDimensions": "5300 × 8000 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 5,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480257?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480257).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-027",
@@ -943,7 +1359,23 @@
       "commonsPageId": 129915224,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480282).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Nice_et_Savoie_P._1_1864_%28133480282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5300 × 8000 px"
+      "pixelDimensions": "5300 × 8000 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 6,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480282?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480282).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-028",
@@ -974,7 +1406,23 @@
       "commonsPageId": 129915250,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480287).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Nice_et_Savoie_P._1_1864_%28133480287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5367 × 7994 px"
+      "pixelDimensions": "5367 × 7994 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 7,
+        "orientationInPolonaScan": "portrait_sideways_rotate_90cw",
+        "cropBoxNormalized": {
+          "xPct": 72,
+          "yPct": 4,
+          "wPct": 26,
+          "hPct": 92,
+          "rotationDeg": 90
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480287?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._1_1864_(133480287).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-029",
@@ -1005,7 +1453,23 @@
       "commonsPageId": 129921649,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484465).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Nice_et_Savoie_P._2_1864_%28130484465%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8027 × 5386 px"
+      "pixelDimensions": "8027 × 5386 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 8,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484465?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484465).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-030",
@@ -1036,7 +1500,23 @@
       "commonsPageId": 129921679,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484509).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Nice_et_Savoie_P._2_1864_%28130484509%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8027 × 5386 px"
+      "pixelDimensions": "8027 × 5386 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 9,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484509?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484509).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-031",
@@ -1067,7 +1547,23 @@
       "commonsPageId": 129921712,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484575).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Nice_et_Savoie_P._2_1864_%28130484575%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7997 × 5342 px"
+      "pixelDimensions": "7997 × 5342 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 10,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484575?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484575).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-032",
@@ -1098,7 +1594,23 @@
       "commonsPageId": 129921760,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484622).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Nice_et_Savoie_P._2_1864_%28130484622%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8019 × 5128 px"
+      "pixelDimensions": "8019 × 5128 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 11,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484622?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484622).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-033",
@@ -1129,7 +1641,23 @@
       "commonsPageId": 129921770,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484654).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Nice_et_Savoie_P._2_1864_%28130484654%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8027 × 5386 px"
+      "pixelDimensions": "8027 × 5386 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 12,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484654?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484654).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-034",
@@ -1160,7 +1688,23 @@
       "commonsPageId": 129921785,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484681).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Nice_et_Savoie_P._2_1864_%28130484681%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8027 × 5386 px"
+      "pixelDimensions": "8027 × 5386 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 13,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484681?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484681).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-035",
@@ -1191,7 +1735,23 @@
       "commonsPageId": 129921840,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484727).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Nice_et_Savoie_P._2_1864_%28130484727%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8019 × 5101 px"
+      "pixelDimensions": "8019 × 5101 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 14,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484727?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484727).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-036",
@@ -1222,7 +1782,23 @@
       "commonsPageId": 129921880,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484787).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Nice_et_Savoie_P._2_1864_%28130484787%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5013 px"
+      "pixelDimensions": "7980 × 5013 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 15,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484787?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484787).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-037",
@@ -1253,7 +1829,23 @@
       "commonsPageId": 129921886,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484812).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Nice_et_Savoie_P._2_1864_%28130484812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5013 px"
+      "pixelDimensions": "7980 × 5013 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 16,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484812?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484812).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-038",
@@ -1275,7 +1867,7 @@
         "figures": "Adolphe Bayot",
         "printerPublisher": "Henri Charpentier (Nantes & Paris)"
       },
-      "benoistParticipation": "both_brothers_joint",
+      "benoistParticipation": "philippe_and_felix_joint",
       "philippeBenoistPresent": true,
       "isCoauthored": true,
       "isNonBenoistPlate": false,
@@ -1284,7 +1876,23 @@
       "commonsPageId": 129921917,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484900).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Nice_et_Savoie_P._2_1864_%28130484900%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5441 px"
+      "pixelDimensions": "8000 × 5441 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 17,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484900?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484900).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-039",
@@ -1315,7 +1923,23 @@
       "commonsPageId": 129921944,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484989).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Nice_et_Savoie_P._2_1864_%28130484989%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7963 × 5372 px"
+      "pixelDimensions": "7963 × 5372 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 18,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130484989?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130484989).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-040",
@@ -1337,7 +1961,7 @@
         "figures": "Adolphe Bayot",
         "printerPublisher": "Henri Charpentier (Nantes & Paris)"
       },
-      "benoistParticipation": "both_brothers_joint",
+      "benoistParticipation": "philippe_and_felix_joint",
       "philippeBenoistPresent": true,
       "isCoauthored": true,
       "isNonBenoistPlate": false,
@@ -1346,7 +1970,23 @@
       "commonsPageId": 129921970,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485069).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Nice_et_Savoie_P._2_1864_%28130485069%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7963 × 5372 px"
+      "pixelDimensions": "7963 × 5372 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 19,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485069?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485069).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-041",
@@ -1377,7 +2017,23 @@
       "commonsPageId": 129921987,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485141).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Nice_et_Savoie_P._2_1864_%28130485141%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5425 px"
+      "pixelDimensions": "7980 × 5425 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 20,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485141?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485141).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-042",
@@ -1408,7 +2064,23 @@
       "commonsPageId": 129921998,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485217).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Nice_et_Savoie_P._2_1864_%28130485217%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5358 px"
+      "pixelDimensions": "7980 × 5358 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_02.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_02.jpg",
+        "rowInSheet": 21,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485217?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485217).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-043",
@@ -1439,7 +2111,23 @@
       "commonsPageId": 129922022,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485267).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Nice_et_Savoie_P._2_1864_%28130485267%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7963 × 5372 px"
+      "pixelDimensions": "7963 × 5372 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 1,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485267?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485267).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-044",
@@ -1470,7 +2158,23 @@
       "commonsPageId": 129922047,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485329).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Nice_et_Savoie_P._2_1864_%28130485329%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5358 px"
+      "pixelDimensions": "7980 × 5358 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 2,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485329?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485329).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-045",
@@ -1501,7 +2205,23 @@
       "commonsPageId": 129922057,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485363).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Nice_et_Savoie_P._2_1864_%28130485363%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 3,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485363?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485363).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-046",
@@ -1532,7 +2252,23 @@
       "commonsPageId": 129922085,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485395).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Nice_et_Savoie_P._2_1864_%28130485395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 4,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485395?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485395).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-047",
@@ -1563,7 +2299,23 @@
       "commonsPageId": 129922093,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485434).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Nice_et_Savoie_P._2_1864_%28130485434%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5291 × 7980 px"
+      "pixelDimensions": "5291 × 7980 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 5,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485434?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485434).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-048",
@@ -1594,7 +2346,23 @@
       "commonsPageId": 129922102,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485481).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Nice_et_Savoie_P._2_1864_%28130485481%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7963 × 5372 px"
+      "pixelDimensions": "7963 × 5372 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 6,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485481?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485481).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-049",
@@ -1625,7 +2393,23 @@
       "commonsPageId": 129922122,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485539).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Nice_et_Savoie_P._2_1864_%28130485539%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 7,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485539?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485539).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-050",
@@ -1656,7 +2440,23 @@
       "commonsPageId": 129922125,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485579).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Nice_et_Savoie_P._2_1864_%28130485579%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 8,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485579?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485579).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-051",
@@ -1687,7 +2487,23 @@
       "commonsPageId": 129922138,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485699).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Nice_et_Savoie_P._2_1864_%28130485699%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 9,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485699?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485699).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-052",
@@ -1718,7 +2534,23 @@
       "commonsPageId": 129922141,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485738).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Nice_et_Savoie_P._2_1864_%28130485738%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 10,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485738?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485738).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-053",
@@ -1749,7 +2581,23 @@
       "commonsPageId": 129922163,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485772).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Nice_et_Savoie_P._2_1864_%28130485772%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 11,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485772?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485772).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-054",
@@ -1780,7 +2628,23 @@
       "commonsPageId": 129922190,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485869).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Nice_et_Savoie_P._2_1864_%28130485869%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7963 × 5372 px"
+      "pixelDimensions": "7963 × 5372 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 12,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485869?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485869).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-055",
@@ -1811,7 +2675,23 @@
       "commonsPageId": 129922205,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485958).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Nice_et_Savoie_P._2_1864_%28130485958%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5372 × 7963 px"
+      "pixelDimensions": "5372 × 7963 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 13,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130485958?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130485958).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-056",
@@ -1842,7 +2722,23 @@
       "commonsPageId": 129922242,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486129).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Nice_et_Savoie_P._2_1864_%28130486129%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 14,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486129?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486129).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-057",
@@ -1873,7 +2769,23 @@
       "commonsPageId": 129922270,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486203).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Nice_et_Savoie_P._2_1864_%28130486203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7830 × 5372 px"
+      "pixelDimensions": "7830 × 5372 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 15,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486203?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486203).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-058",
@@ -1904,7 +2816,23 @@
       "commonsPageId": 129922311,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486306).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Nice_et_Savoie_P._2_1864_%28130486306%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5372 × 7830 px"
+      "pixelDimensions": "5372 × 7830 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 16,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486306?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486306).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-059",
@@ -1926,7 +2854,7 @@
         "figures": "Adolphe Bayot",
         "printerPublisher": "Henri Charpentier (Nantes & Paris)"
       },
-      "benoistParticipation": "both_brothers_joint",
+      "benoistParticipation": "philippe_and_felix_joint",
       "philippeBenoistPresent": true,
       "isCoauthored": true,
       "isNonBenoistPlate": false,
@@ -1935,7 +2863,23 @@
       "commonsPageId": 129922400,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486401).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Nice_et_Savoie_P._2_1864_%28130486401%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7830 × 5372 px"
+      "pixelDimensions": "7830 × 5372 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 17,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486401?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486401).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-060",
@@ -1966,7 +2910,23 @@
       "commonsPageId": 129922454,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486498).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Nice_et_Savoie_P._2_1864_%28130486498%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 18,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486498?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486498).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-061",
@@ -1997,7 +2957,23 @@
       "commonsPageId": 129922494,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486603).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Nice_et_Savoie_P._2_1864_%28130486603%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 19,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486603?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486603).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-062",
@@ -2028,7 +3004,23 @@
       "commonsPageId": 129922541,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486689).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Nice_et_Savoie_P._2_1864_%28130486689%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 20,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486689?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486689).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-063",
@@ -2059,7 +3051,23 @@
       "commonsPageId": 129922551,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486763).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Nice_et_Savoie_P._2_1864_%28130486763%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7830 × 5372 px"
+      "pixelDimensions": "7830 × 5372 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_03.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_03.jpg",
+        "rowInSheet": 21,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486763?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486763).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-064",
@@ -2090,7 +3098,23 @@
       "commonsPageId": 129922572,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486861).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Nice_et_Savoie_P._2_1864_%28130486861%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7830 × 5372 px"
+      "pixelDimensions": "7830 × 5372 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 1,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486861?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486861).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-065",
@@ -2121,7 +3145,23 @@
       "commonsPageId": 129922604,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486973).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Nice_et_Savoie_P._2_1864_%28130486973%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7980 × 5291 px"
+      "pixelDimensions": "7980 × 5291 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 2,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/130486973?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._2_1864_(130486973).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-066",
@@ -2152,7 +3192,23 @@
       "commonsPageId": 129909582,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480866).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Nice_et_Savoie_P._3_1864_%28133480866%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5142 × 7836 px"
+      "pixelDimensions": "5142 × 7836 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 3,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480866?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480866).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-MAP-067",
@@ -2183,7 +3239,23 @@
       "commonsPageId": 129909704,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480875).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Nice_et_Savoie_P._3_1864_%28133480875%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5055 × 7836 px"
+      "pixelDimensions": "5055 × 7836 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 4,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480875?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480875).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-068",
@@ -2214,7 +3286,23 @@
       "commonsPageId": 129909810,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480885).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Nice_et_Savoie_P._3_1864_%28133480885%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7836 × 5096 px"
+      "pixelDimensions": "7836 × 5096 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 5,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480885?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480885).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-069",
@@ -2245,7 +3333,23 @@
       "commonsPageId": 129909826,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480887).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Nice_et_Savoie_P._3_1864_%28133480887%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7836 × 5061 px"
+      "pixelDimensions": "7836 × 5061 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 6,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480887?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480887).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-070",
@@ -2276,7 +3380,23 @@
       "commonsPageId": 129909975,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480953).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Nice_et_Savoie_P._3_1864_%28133480953%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7836 × 5061 px"
+      "pixelDimensions": "7836 × 5061 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 7,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480953?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480953).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-071",
@@ -2307,7 +3427,23 @@
       "commonsPageId": 129910030,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480994).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Nice_et_Savoie_P._3_1864_%28133480994%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7995 × 5320 px"
+      "pixelDimensions": "7995 × 5320 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 8,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133480994?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133480994).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-072",
@@ -2338,7 +3474,23 @@
       "commonsPageId": 129910054,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481012).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Nice_et_Savoie_P._3_1864_%28133481012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7995 × 5320 px"
+      "pixelDimensions": "7995 × 5320 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 9,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481012?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481012).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-073",
@@ -2369,7 +3521,23 @@
       "commonsPageId": 129910178,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481050).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Nice_et_Savoie_P._3_1864_%28133481050%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7859 × 4984 px"
+      "pixelDimensions": "7859 × 4984 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 10,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481050?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481050).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-074",
@@ -2400,7 +3568,23 @@
       "commonsPageId": 129910235,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481083).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Nice_et_Savoie_P._3_1864_%28133481083%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8006 × 5320 px"
+      "pixelDimensions": "8006 × 5320 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 11,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481083?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481083).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-075",
@@ -2431,7 +3615,23 @@
       "commonsPageId": 129910264,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481106).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Nice_et_Savoie_P._3_1864_%28133481106%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7900 × 5271 px"
+      "pixelDimensions": "7900 × 5271 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 12,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481106?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481106).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-076",
@@ -2462,7 +3662,23 @@
       "commonsPageId": 129910321,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481136).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Nice_et_Savoie_P._3_1864_%28133481136%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7900 × 5271 px"
+      "pixelDimensions": "7900 × 5271 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 13,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481136?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481136).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-077",
@@ -2493,7 +3709,23 @@
       "commonsPageId": 129910329,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481155).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Nice_et_Savoie_P._3_1864_%28133481155%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7929 × 5230 px"
+      "pixelDimensions": "7929 × 5230 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 14,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481155?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481155).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-078",
@@ -2524,7 +3756,23 @@
       "commonsPageId": 129910344,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481195).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Nice_et_Savoie_P._3_1864_%28133481195%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 15,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481195?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481195).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-079",
@@ -2555,7 +3803,23 @@
       "commonsPageId": 129910403,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481232).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Nice_et_Savoie_P._3_1864_%28133481232%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5395 × 8000 px"
+      "pixelDimensions": "5395 × 8000 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 16,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481232?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481232).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-080",
@@ -2586,7 +3850,23 @@
       "commonsPageId": 129910437,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481234).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Nice_et_Savoie_P._3_1864_%28133481234%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 17,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481234?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481234).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-081",
@@ -2617,7 +3897,23 @@
       "commonsPageId": 129910492,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481237).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Nice_et_Savoie_P._3_1864_%28133481237%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5277 px"
+      "pixelDimensions": "7959 × 5277 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 18,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481237?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481237).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-082",
@@ -2648,7 +3944,23 @@
       "commonsPageId": 129910504,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481239).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Nice_et_Savoie_P._3_1864_%28133481239%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5277 px"
+      "pixelDimensions": "7959 × 5277 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 19,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481239?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481239).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-083",
@@ -2679,7 +3991,23 @@
       "commonsPageId": 129910523,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481242).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Nice_et_Savoie_P._3_1864_%28133481242%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 20,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481242?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481242).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-084",
@@ -2710,7 +4038,23 @@
       "commonsPageId": 129910615,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481245).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Nice_et_Savoie_P._3_1864_%28133481245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5277 px"
+      "pixelDimensions": "7959 × 5277 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_04.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_04.jpg",
+        "rowInSheet": 21,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481245?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481245).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-085",
@@ -2741,7 +4085,23 @@
       "commonsPageId": 129910647,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481248).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nice_et_Savoie_P._3_1864_%28133481248%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5277 px"
+      "pixelDimensions": "7959 × 5277 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 1,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481248?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481248).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-086",
@@ -2772,7 +4132,23 @@
       "commonsPageId": 129910669,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481250).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Nice_et_Savoie_P._3_1864_%28133481250%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5277 px"
+      "pixelDimensions": "7959 × 5277 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 2,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481250?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481250).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-087",
@@ -2803,7 +4179,23 @@
       "commonsPageId": 129910683,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481253).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Nice_et_Savoie_P._3_1864_%28133481253%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 3,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481253?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481253).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-088",
@@ -2834,7 +4226,23 @@
       "commonsPageId": 129910722,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481257).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Nice_et_Savoie_P._3_1864_%28133481257%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "5395 × 8000 px"
+      "pixelDimensions": "5395 × 8000 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 4,
+        "orientationInPolonaScan": "portrait_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 74,
+          "wPct": 92,
+          "hPct": 24,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481257?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481257).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-089",
@@ -2865,7 +4273,23 @@
       "commonsPageId": 129910791,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481260).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Nice_et_Savoie_P._3_1864_%28133481260%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5277 px"
+      "pixelDimensions": "7959 × 5277 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 5,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481260?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481260).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-090",
@@ -2896,7 +4320,23 @@
       "commonsPageId": 129910854,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481264).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Nice_et_Savoie_P._3_1864_%28133481264%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5277 px"
+      "pixelDimensions": "7959 × 5277 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 6,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481264?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481264).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-091",
@@ -2927,7 +4367,23 @@
       "commonsPageId": 129910896,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481286).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Nice_et_Savoie_P._3_1864_%28133481286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5277 px"
+      "pixelDimensions": "7959 × 5277 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 7,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481286?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481286).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-092",
@@ -2958,7 +4414,23 @@
       "commonsPageId": 129910910,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481321).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Nice_et_Savoie_P._3_1864_%28133481321%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 8,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481321?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481321).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-093",
@@ -2989,7 +4461,23 @@
       "commonsPageId": 129911038,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481360).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Nice_et_Savoie_P._3_1864_%28133481360%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 9,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481360?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481360).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-094",
@@ -3020,7 +4508,23 @@
       "commonsPageId": 129911169,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481408).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Nice_et_Savoie_P._3_1864_%28133481408%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5306 px"
+      "pixelDimensions": "7959 × 5306 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 10,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481408?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481408).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-095",
@@ -3051,7 +4555,23 @@
       "commonsPageId": 129911259,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481448).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Nice_et_Savoie_P._3_1864_%28133481448%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 11,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481448?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481448).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-096",
@@ -3082,7 +4602,23 @@
       "commonsPageId": 129911316,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481471).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Nice_et_Savoie_P._3_1864_%28133481471%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "7959 × 5306 px"
+      "pixelDimensions": "7959 × 5306 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 12,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481471?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481471).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-097",
@@ -3113,7 +4649,23 @@
       "commonsPageId": 129911329,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481498).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Nice_et_Savoie_P._3_1864_%28133481498%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 13,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481498?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481498).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-098",
@@ -3144,7 +4696,23 @@
       "commonsPageId": 129911389,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481508).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Nice_et_Savoie_P._3_1864_%28133481508%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 14,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481508?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481508).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-099",
@@ -3175,7 +4743,23 @@
       "commonsPageId": 129911524,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481517).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Nice_et_Savoie_P._3_1864_%28133481517%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8006 × 5306 px"
+      "pixelDimensions": "8006 × 5306 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 15,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481517?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481517).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-100",
@@ -3206,7 +4790,23 @@
       "commonsPageId": 129911576,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481521).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Nice_et_Savoie_P._3_1864_%28133481521%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8006 × 5306 px"
+      "pixelDimensions": "8006 × 5306 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 16,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481521?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481521).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-101",
@@ -3237,7 +4837,23 @@
       "commonsPageId": 129911601,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481523).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Nice_et_Savoie_P._3_1864_%28133481523%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8006 × 5306 px"
+      "pixelDimensions": "8006 × 5306 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 17,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481523?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481523).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-102",
@@ -3268,7 +4884,23 @@
       "commonsPageId": 129911611,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481526).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Nice_et_Savoie_P._3_1864_%28133481526%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8000 × 5395 px"
+      "pixelDimensions": "8000 × 5395 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 18,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481526?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481526).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-103",
@@ -3299,7 +4931,23 @@
       "commonsPageId": 129911654,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481529).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Nice_et_Savoie_P._3_1864_%28133481529%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8006 × 5306 px"
+      "pixelDimensions": "8006 × 5306 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 19,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481529?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481529).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-104",
@@ -3330,7 +4978,23 @@
       "commonsPageId": 129911663,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481531).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Nice_et_Savoie_P._3_1864_%28133481531%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8006 × 5306 px"
+      "pixelDimensions": "8006 × 5306 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 20,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481531?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481531).jpg"
+      }
     },
     {
       "canonicalWorkId": "BEN-NS-PL-105",
@@ -3361,7 +5025,23 @@
       "commonsPageId": 129911829,
       "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481589).jpg",
       "fullImageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Nice_et_Savoie_P._3_1864_%28133481589%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "pixelDimensions": "8006 × 5306 px"
+      "pixelDimensions": "8006 × 5306 px",
+      "signatureEvidence": {
+        "evidenceSheetFile": "evidence/nice_105_signatures_sheet_05.jpg",
+        "evidenceSheetUrl": "/research-lab/evidence/nice_105_signatures_sheet_05.jpg",
+        "rowInSheet": 21,
+        "orientationInPolonaScan": "landscape_upright",
+        "cropBoxNormalized": {
+          "xPct": 4,
+          "yPct": 71,
+          "wPct": 92,
+          "hPct": 26,
+          "rotationDeg": 0
+        },
+        "polonaDirectHugeImageUrl": "https://zas.bn.org.pl/thumbnail/133481589?uid=132154876&type=huge",
+        "polonaItemUrl": "https://polona.pl/item-view/132154876",
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nice_et_Savoie_P._3_1864_(133481589).jpg"
+      }
     }
   ]
 }

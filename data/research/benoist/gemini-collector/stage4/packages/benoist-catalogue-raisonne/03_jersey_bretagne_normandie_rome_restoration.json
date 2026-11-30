@@ -1,6 +1,6 @@
 {
   "packageId": "stage4-03-jersey-bretagne-normandie-rome-restoration",
-  "generatedAt": "2026-11-29T23:22:03.357Z",
+  "generatedAt": "2026-11-30T00:00:13.415Z",
   "jerseyAlbum1870": {
     "albumId": "album-jersey-1870",
     "title": "Album de l'Île de Jersey avec coup-d'œil sur Guernesey et les côtes de la Manche de Cherbourg au Cap Fréhel",
@@ -21,17 +21,19 @@
       "verbatimPrintedTableAvailableOnline": false,
       "honestScholarlyConclusion": "All independent library and antiquarian collations agree on 25 tinted lithographic plates + 36 pp. French text + 36 pp. English text (in-folio, Henri Charpentier, Paris & Nantes, 1870). No openly indexed digital scan or full verbatim transcription of the printed Table des planches has been located online for plates 21–25. Per zero-fabrication policy, plates 21–25 remain marked as unconfirmed_missing_slot rather than inventing verbatim French captions.",
       "verifiedFrenchCoastRouteCoveredByAlbumTitleAndProspectus": [
-        "Cherbourg (Manche — stone reuse candidate from La Normandie illustrée)",
-        "Granville (Manche — stone reuse candidate from La Normandie illustrée)",
-        "Avranches / Mont-Saint-Michel (Manche — stone reuse candidate from La Normandie illustrée)",
-        "Cancale & Dol-de-Bretagne (Ille-et-Vilaine — stone reuse candidate from La Bretagne contemporaine)",
-        "Saint-Malo, Combourg, Dinan & Cap Fréhel (Ille-et-Vilaine / Côtes-du-Nord — stone reuse candidates from La Bretagne contemporaine)"
+        "Cherbourg (Manche — geographic overlap with La Normandie illustrée; stone reuse UNCONFIRMED hypothesis)",
+        "Granville (Manche — geographic overlap with La Normandie illustrée; stone reuse UNCONFIRMED hypothesis)",
+        "Avranches / Mont-Saint-Michel (Manche — geographic overlap with La Normandie illustrée; stone reuse UNCONFIRMED hypothesis)",
+        "Cancale & Dol-de-Bretagne (Ille-et-Vilaine — route candidate; stone reuse UNCONFIRMED hypothesis)",
+        "Saint-Malo, Combourg, Dinan & Cap Fréhel (Ille-et-Vilaine / Côtes-du-Nord — Pl. 20 caption cites Ille-et-Vilaine Frontispice, awaiting uncropped stone comparison)"
       ],
-      "knownStoneReuseReemploi": [
-        "Plate 16 (Saint-Malo) & Plate 17 (Mont-Saint-Michel) in the digitized 20-plate set confirm Charpentier’s editorial practice of reusing Félix Benoist stones from La Normandie illustrée (1852–1855) and La Bretagne contemporaine (1865–1867) for the French coast section (\"de Cherbourg au Cap Fréhel\")."
-      ]
+      "reemploiEvidenceAudit": {
+        "confirmedStoneReuseCount": 0,
+        "hypothesisUnconfirmedCount": 6,
+        "visualInspectionFinding": "Direct visual inspection of Wikimedia Commons scans for Jersey Pl. 15–20 proves that ALL SIX scans are tightly cropped to the pictorial image border with zero visible printed margins, zero series headers, and zero stone credits. Because album overlap alone does not prove reuse of the same lithograph stone, Pl. 15–19 are downgraded to reemploi_hypothesis_unconfirmed and Pl. 20 (whose uploader caption cites \"Ille-et-Vilaine - Frontispice\") is held as reemploi_hypothesis_strong_title_evidence_awaiting_stone_overlay until a side-by-side stone comparison with an uncropped La Bretagne contemporaine scan is completed."
+      }
     },
-    "plates25": [
+    "digitizedPlatesVerified20": [
       {
         "plateNumber": 1,
         "status": "digitized_verified",
@@ -331,7 +333,9 @@
         "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg/1280px-Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "pixelDimensions": "2898 × 2073 px",
         "license": "Public domain"
-      },
+      }
+    ],
+    "unverifiedMissingSlots5ExcludedFromCanonicalWorks": [
       {
         "plateNumber": 21,
         "status": "missing_in_open_digitization",
@@ -465,8 +469,8 @@
     "totals": {
       "targetAlbumPlatesTotal": 162,
       "stage3VerifiedCommonsPlates": 45,
-      "stage4NewLithographPlatesAdded": 7,
-      "totalOpenDigitizedLithographsVerified": 52,
+      "stage4NewLithographPlatesAdded": 14,
+      "totalOpenDigitizedLithographsVerified": 59,
       "pairedOriginalPreparatoryDrawingsVerified": 1,
       "separateBretonOriginalDrawingsCatalogued": 7,
       "rejectedNonPlates": 2
@@ -648,6 +652,164 @@
         "pixelDimensions": "1200 × 869 px",
         "sourceCredit": "Musée d’art et d’histoire de Saint-Brieuc, inv. 73.19.6 (M0196)",
         "note": "Verified museum specimen (Côtes-du-Nord)."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-BREST-CHATEAU-PORT",
+        "entityType": "lithograph_plate",
+        "title": "Brest : château, pont et entrée du port (Finistère)",
+        "department": "Finistère",
+        "date": "ca. 1865–1867",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 131663085,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:M0212_AG-876-5-50-U_Brest_ch%C3%A2teau_pont_et_entr%C3%A9e_du_port.jpg",
+        "pixelDimensions": "2500 × 1801 px",
+        "sourceCredit": "Musée de Bretagne, Collection Arts graphiques (inv. M0212 AG-876-5-50-U / FLMjo11)",
+        "note": "Newly verified rare Finistère museum lithograph added in Stage 4 consolidation patch."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-KERNASCLEDEN",
+        "entityType": "lithograph_plate",
+        "title": "Église Notre-Dame de Kernascléden (Morbihan)",
+        "department": "Morbihan",
+        "date": "ca. 1865 (after ca. 1845 drawing)",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Eugène Cicéri"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 133959762,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Kernascl%C3%A9den_vers_1845.jpg",
+        "pixelDimensions": "1195 × 1602 px",
+        "sourceCredit": "Musée de Bretagne, Collection Arts graphiques (collections.musee-bretagne.fr)",
+        "note": "Newly verified rare Morbihan lithograph (Félix Benoist del., Eugène Cicéri lith.)."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-PLUMELIAU-ST-NICODEME",
+        "entityType": "lithograph_plate",
+        "title": "Chapelle et fontaine de Saint-Nicodème près de Pluméliau (Morbihan)",
+        "department": "Morbihan",
+        "date": "1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 141040346,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Plum%C3%A9liau_lithographie_de_Saint_Nicod%C3%A8me.jpg",
+        "pixelDimensions": "1147 × 1344 px",
+        "sourceCredit": "Musée de Bretagne, Collection Arts graphiques (éditions Charpentier, 1865)",
+        "note": "Newly verified rare Morbihan lithograph from Charpentier 1865 edition."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-ROHAN-CANAL",
+        "entityType": "lithograph_plate",
+        "title": "Le canal de Nantes à Brest à Rohan (Morbihan)",
+        "department": "Morbihan",
+        "date": "1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 31800127,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Rohan_Canal_de_Nantes_%C3%A0_Brest_F%C3%A9lix_Benoist.jpg",
+        "pixelDimensions": "1448 × 1001 px",
+        "sourceCredit": "Archives départementales de Loire-Atlantique",
+        "note": "Newly verified rare Morbihan view (1865) held by Archives départementales de Loire-Atlantique."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-VITRE-ROCHERS",
+        "entityType": "lithograph_plate",
+        "title": "Château des Rochers (Ille-et-Vilaine — La Bretagne contemporaine)",
+        "department": "Ille-et-Vilaine",
+        "date": "ca. 1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Eugène Cicéri"
+          ],
+          "figures": [
+            "Adolphe Bayot"
+          ]
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 175489643,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Vitr%C3%A9_-_ch%C3%A2teau,_int%C3%A9rieurs_115.jpg",
+        "pixelDimensions": "5472 × 3648 px",
+        "sourceCredit": "Musée du Château de Vitré (Galerie de l’Hôtel de Ville, Ille-et-Vilaine)",
+        "note": "Newly verified Ille-et-Vilaine plate (Eugène Cicéri & Adolphe Bayot after Félix Benoist)."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-VITRE-PREVALAYE",
+        "entityType": "lithograph_plate",
+        "title": "Château de la Prévalaye (Ille-et-Vilaine — La Bretagne contemporaine)",
+        "department": "Ille-et-Vilaine",
+        "date": "ca. 1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Eugène Cicéri"
+          ],
+          "figures": [
+            "Adolphe Bayot"
+          ]
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 175489645,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Vitr%C3%A9_-_ch%C3%A2teau,_int%C3%A9rieurs_116.jpg",
+        "pixelDimensions": "5472 × 3648 px",
+        "sourceCredit": "Musée du Château de Vitré (Galerie de l’Hôtel de Ville, Ille-et-Vilaine)",
+        "note": "Newly verified Ille-et-Vilaine plate (Eugène Cicéri & Adolphe Bayot after Félix Benoist)."
+      },
+      {
+        "canonicalWorkId": "BEN-BC-PL-NANTES-VOL-DOISEAU",
+        "entityType": "lithograph_plate",
+        "title": "Nantes à vol d’oiseau (Loire-Inférieure)",
+        "department": "Loire-Inférieure",
+        "date": "ca. 1865",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": []
+        },
+        "benoistParticipation": "felix_coauthored",
+        "commonsPageId": 104224092,
+        "commonsUrl": "https://commons.wikimedia.org/wiki/File:Nantes_%C3%A0_vol_d%27oiseau.png",
+        "pixelDimensions": "2057 × 1420 px",
+        "sourceCredit": "Musée de Bretagne (Collection Arts graphiques)",
+        "note": "Newly verified Loire-Inférieure aerial view held by Musée de Bretagne."
       }
     ],
     "separateOriginalBretonDrawingsNotLithographs": [
@@ -861,6 +1023,145 @@
         "commonsUrl": "https://commons.wikimedia.org/wiki/File:Eglise_de_Pont-L%27Ev%C3%AAque_(Calvados)_(BM_1959,0411.147).jpg",
         "pixelDimensions": "1698 × 2500 px",
         "license": "Public domain"
+      },
+      {
+        "canonicalWorkId": "BEN-NI-PL-BOISSEY-LE-CHATEL",
+        "entityType": "lithograph_plate",
+        "department": "Eure",
+        "title": "Château de Boissey-le-Châtel (Eure — La Normandie illustrée)",
+        "date": "1852–1855",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Eugène Cicéri",
+            "Philippe Benoist",
+            "Jules Gaildrau"
+          ],
+          "figures": [],
+          "printerPublisher": "Henri Charpentier (Nantes)"
+        },
+        "benoistParticipation": "philippe_and_felix_joint",
+        "institution": "Musées de France (Base Joconde / POP — Ministère de la Culture)",
+        "identifier": "Joconde 06770000955",
+        "commonsPageId": null,
+        "commonsUrl": "https://pop.culture.gouv.fr/notice/joconde/06770000955",
+        "pixelDimensions": null,
+        "license": "POP / Musées de France catalog record"
+      },
+      {
+        "canonicalWorkId": "BEN-NI-PL-TOURLAVILLE",
+        "entityType": "lithograph_plate",
+        "department": "Manche",
+        "title": "Château de Tourlaville, près de Cherbourg (Manche — La Normandie illustrée)",
+        "date": "1852–1855",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Eugène Cicéri",
+            "Philippe Benoist"
+          ],
+          "figures": [
+            "Adolphe Bayot"
+          ],
+          "printerPublisher": "Henri Charpentier (Nantes)"
+        },
+        "benoistParticipation": "philippe_and_felix_joint",
+        "institution": "Musée Thomas-Henry, Cherbourg (Base Joconde / POP)",
+        "identifier": "Joconde 06770000874",
+        "commonsPageId": null,
+        "commonsUrl": "https://pop.culture.gouv.fr/notice/joconde/06770000874",
+        "pixelDimensions": null,
+        "license": "POP / Musées de France catalog record"
+      },
+      {
+        "canonicalWorkId": "BEN-NI-PL-SAINT-LO-NOTRE-DAME",
+        "entityType": "lithograph_plate",
+        "department": "Manche",
+        "title": "Église Notre-Dame à Saint-Lô (Manche — La Normandie illustrée)",
+        "date": "1852–1855",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Philippe Benoist"
+          ],
+          "figures": [],
+          "printerPublisher": "Henri Charpentier (Nantes)"
+        },
+        "benoistParticipation": "philippe_and_felix_joint",
+        "institution": "Musée d’art et d’histoire de Saint-Lô (Base Joconde / POP)",
+        "identifier": "Joconde 06850111874",
+        "commonsPageId": null,
+        "commonsUrl": "https://pop.culture.gouv.fr/notice/joconde/06850111874",
+        "pixelDimensions": null,
+        "license": "POP / Musées de France catalog record"
+      },
+      {
+        "canonicalWorkId": "BEN-NI-PL-CAUDEBEC-EGLISE",
+        "entityType": "lithograph_plate",
+        "department": "Seine-Inférieure",
+        "title": "L’église de Caudebec, vue latérale (Seine-Inférieure — La Normandie illustrée)",
+        "date": "1852–1855",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": [],
+          "printerPublisher": "Henri Charpentier (Nantes)"
+        },
+        "benoistParticipation": "felix_coauthored",
+        "institution": "Maison des Templiers, Caudebec-en-Caux (Base Joconde / POP)",
+        "identifier": "Joconde M0710000166",
+        "commonsPageId": null,
+        "commonsUrl": "https://pop.culture.gouv.fr/notice/joconde/M0710000166",
+        "pixelDimensions": null,
+        "license": "POP / Musées de France catalog record"
+      },
+      {
+        "canonicalWorkId": "BEN-NI-PL-CAEN-BELVEDERE",
+        "entityType": "lithograph_plate",
+        "department": "Calvados",
+        "title": "Vue générale de Caen prise de la rue du Belvédère (Calvados — La Normandie illustrée)",
+        "date": "1852–1855",
+        "roles": {
+          "drawer": [
+            "Félix Benoist"
+          ],
+          "lithographer": [
+            "Atelier Charpentier"
+          ],
+          "figures": [],
+          "printerPublisher": "Henri Charpentier (Nantes)"
+        },
+        "benoistParticipation": "felix_coauthored",
+        "institution": "Musée des Beaux-Arts de Caen (Base Joconde / POP)",
+        "identifier": "Joconde 06570016289",
+        "commonsPageId": null,
+        "commonsUrl": "https://pop.culture.gouv.fr/notice/joconde/06570016289",
+        "pixelDimensions": null,
+        "license": "POP / Musées de France catalog record"
+      }
+    ],
+    "separateOriginalNormandyDrawingsNotLithographs": [
+      {
+        "canonicalWorkId": "BEN-DRAW-CAEN-ST-PIERRE",
+        "entityType": "original_drawing",
+        "department": "Calvados",
+        "title": "Vue du chevet de l’église Saint-Pierre de Caen (dessin à la mine de plomb)",
+        "institution": "Musée des Beaux-Arts de Caen (Base Joconde / POP)",
+        "inventoryNumber": "Joconde 06570016291",
+        "date": "ca. 1850–1852",
+        "commonsPageId": null,
+        "commonsUrl": "https://pop.culture.gouv.fr/notice/joconde/06570016291",
+        "classificationNote": "Original preparatory graphite drawing by Félix Benoist (Musée des Beaux-Arts de Caen), strictly classified as original_drawing separate from published Charpentier lithographs."
       }
     ]
   },

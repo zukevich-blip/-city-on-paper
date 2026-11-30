@@ -766,7 +766,7 @@ ${pl ? `<p><a class="btn ghost" href="#/place/${esc(pl.id)}">История ме
     $app.innerHTML = `<div class="page-enter">
       <section class="chead"><p class="eyebrow">${esc(ARTIST[w.artist] || w.artist)}${w.series ? " · " + esc(w.series) : ""}</p><h1>${esc(title)}</h1></section>
       ${sh ? `<p class="btn-row"><a class="btn" href="#/sheet/${esc(sh.id)}">Открыть лист крупно, сравнить и найти на карте →</a></p>` : `<div class="lt-tool" role="note"><span class="lt-legend">Изображения нет у нас</span><p>${w.open_file ? "Файл открыт у хранителя, но мы его ещё не загрузили." : "Права на показ этого листа у хранителя не подтверждены, поэтому мы не копируем его: он остаётся ссылкой на музей."} Ниже всё, что известно о листе, и похожие работы, которые можно открыть у нас.</p></div>`}
-      <h2>Что известно</h2><dl class="facts"><dt>Автор</dt><dd>${esc(ARTIST[w.artist] || w.artist)}${w.artist === "uncertain-benoist" ? " (в записи названа только фамилия или оба брата)" : ""}</dd>
+      <h2>Что известно</h2><dl class="facts"><dt>Автор</dt><dd>${esc(ARTIST[w.artist] || w.artist)}${w.artist === "uncertain-benoist" ? " (в записи названа только фамилия или названы оба Бенуа)" : ""}</dd>
         ${w.series ? `<dt>Серия</dt><dd>${esc(w.series)}</dd>` : ""}${w.city ? `<dt>Место</dt><dd>${esc(w.city)}${w.country ? ", " + esc(w.country) : ""}</dd>` : ""}
         <dt>Год</dt><dd>${w.year ? esc(String(w.year)) + (w.date && w.date !== String(w.year) ? " (в записи: " + esc(w.date) + ")" : "") : "в записях не указан"}</dd>
         <dt>Вид</dt><dd>${esc({ print: "лист", drawing: "рисунок", book: "книга или том", page_in_book: "пластина из книги", volume: "том" }[w.kind] || w.kind || "не указан")}</dd>

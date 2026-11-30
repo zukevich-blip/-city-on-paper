@@ -108,5 +108,15 @@
   "desc_en": "British artist (1804-1872)",
   "born": 1804,
   "died": 1872
+ },
+ "felix-benoist": {
+  "qid": "Q277187",
+  "url": "https://www.wikidata.org/wiki/Q277187",
+  "label_ru": null,
+  "label_en": "Félix Benoist",
+  "desc_ru": null,
+  "desc_en": "French artist (1818–1896)",
+  "born": 1818,
+  "died": 1896
  }
 }
