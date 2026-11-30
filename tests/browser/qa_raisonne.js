@@ -90,15 +90,20 @@ async function accessibility(page) {
       await page.getByText("Заметки добавлены.", { exact: false }).waitFor();
       assert.equal(await page.getByLabel("Заметка к этой записи").inputValue(), "Следы раскраски");
 
-      await page.route("**/library/nice-et-savoie.json", async route => {
+      const delayedPlate = page.waitForRequest("**/library/bretagne-contemporaine.json");
+      await page.route("**/library/bretagne-contemporaine.json", async route => {
         await new Promise(resolve => setTimeout(resolve, 300));
         await route.continue();
       });
+      await page.reload();
+      await page.locator("#rcNotes").waitFor();
+      await open("#/raisonne/BEN-BC-CM-112309907");
+      await delayedPlate;
+      const delayedResponse = page.waitForResponse("**/library/bretagne-contemporaine.json");
       await open("#/raisonne");
       await page.locator("#rcResults").waitFor();
-      await open("#/raisonne/BEN-NS-PL-002");
-      await open("#/raisonne");
-      await page.locator("#rcResults").waitFor();
+      await delayedResponse;
+      assert.equal(await page.locator(".rc h1").innerText(), "Научный каталог Бенуа");
       assert.deepEqual(errors, []);
       console.log(`PASS ${device.viewport.width}px catalogue facets, plate 65, ambiguous and missing links, local collection`);
       await context.close();

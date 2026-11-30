@@ -70,7 +70,9 @@ const hasGps = (buf) => buf.includes(Buffer.from("Exif")) || buf.includes(Buffer
     // clear everything, restore from backup
     page.once("dialog", (d) => d.accept()); await page.locator("#mClear").click(); await page.waitForFunction(() => /Очищено/.test(document.getElementById("mMsg").textContent));
     check(`${v.name}: clearing removes the photos from the browser too`, (await dbCount()) === 0 && (await page.locator(".mph img").count()) === 0);
-    await page.setInputFiles("#mImport", f); await page.waitForFunction(() => /Загружено: новых 1.*фото 4/.test(document.getElementById("mMsg").textContent));
+    await page.setInputFiles("#mImport", { name: "backup.json", mimeType: "application/json", buffer: raw });
+    await page.waitForFunction(() => /Загружено|Файл не похож/.test(document.getElementById("mMsg").textContent));
+    check(`${v.name}: restore acknowledges the backup and four photos`, /Загружено: новых 1.*фото 4/.test(await status()), await status());
     await page.waitForFunction(() => document.querySelectorAll(".mph img").length === 4 && [...document.querySelectorAll(".mph img")].every((i) => i.complete && i.naturalWidth > 0));
     check(`${v.name}: restoring the backup brings all 4 photos back and they render`, (await dbCount()) === 4);
     // a plain v1 file must not wipe photo refs of an existing item

@@ -44,7 +44,7 @@
       const title = entity?.title || id;
       const roles = Object.values(entity?.roles || {}).flat().filter(Boolean);
       const accessions = match.specimens.map(key => entities.specimens[key]?.accession).filter(Boolean);
-      return { id, key: aliases[id], type, entity, title, match, search: normalize([id, title, ...roles, ...accessions, ...match.fund].join(" ")) };
+      return { id, key: aliases[id], type, entity, title, match, search: normalize([id, aliases[id], title, ...roles, ...accessions, ...match.fund].join(" ")) };
     });
     const byKey = new Map(rows.map(row => [row.key, row]));
     const by = new Map(rows.flatMap(row => [[row.id, row], [row.key, row]]));
@@ -158,7 +158,8 @@
     const specimenIds = unique([...match.specimens, ...Object.entries(entities.specimens)
       .filter(([, copy]) => copy.of_work === id || copy.of_stone === id || (type === "work" && stones.some(([key]) => key === copy.of_stone)))
       .map(([key]) => key)]);
-    const specimens = specimenIds.map(key => entities.specimens[key]).filter(copy => copy?.accession && sourceLink(copy.url));
+    const specimens = specimenIds.map(key => ({ key, copy: entities.specimens[key] }))
+      .filter(({ copy }) => copy?.accession && sourceLink(copy.url));
     const hypotheses = entities.stone_reuse_hypotheses.filter(h => h.from === id || h.to === id);
     const decisions = reviews.filter(review => review.subjects.includes(row.key));
     const au = plate?.au;
@@ -181,7 +182,8 @@
         ${match.library && !library ? "<p>Место в издании установлено. Просмотр этой планши пока недоступен.</p>" : ""}
         <p class="btn-row">${library ? `<a class="btn" href="${E(library)}">Планша в библиотеке</a>` : ""}
         ${match.fund.map(key => `<a class="btn ghost" href="${fundLink(key, sheetRoutes)}">Запись фонда · ${E(key)}</a>`).join("")}</p>
-        ${sourceLink(entity?.digital) || "<p>Прямая ссылка на цифровой источник не указана.</p>"}</section>
+        ${sourceLink(entity?.digital) || "<p>Прямая ссылка на цифровой источник не указана.</p>"}
+        ${crosswalk.quality.works_without_direct_image_url.includes(id) ? '<p class="small">В исследовательском пакете нет прямого URL изображения для этой записи.</p>' : ""}</section>
       <details class="rc-panel" open><summary>Рисунок и авторство</summary>
         ${entity?.non_benoist ? "<p>В источнике эта работа включена в альбом без атрибуции Бенуа.</p>" : ""}
         <p>${E(B.attributionEvidence(au))}</p>
@@ -201,8 +203,10 @@
       <details class="rc-panel" open><summary>Оттиски и состояния</summary>
         ${subject === "BEN-PDS-PL-065" ? '<p><a href="#/library/paris-dans-sa-splendeur/65">Исследовательская карточка планши 65: три состояния, подписи и сопоставление</a></p>' : "<p>Подтверждённая последовательность состояний в этой записи не указана.</p>"}</details>
       <details class="rc-panel" open><summary>Экземпляры музеев</summary>
-        ${specimens.length ? `<ul class="rc-list">${specimens.map(copy => `<li><b>${E(copy.institution)}</b><small>${E(copy.accession)}</small>${sourceLink(copy.url)}
-        <small>${copy.licence ? E(copy.licence) + " · заявлено в исследовательском пакете, отдельно не подтверждено" : "Лицензия не подтверждена"}${!copy.highres && !copy.iiif ? " · IIIF и высокий размер не указаны" : ""}</small></li>`).join("")}</ul>` : "<p>Связанный музейный экземпляр с шифром и ссылкой не указан.</p>"}</details>
+        ${specimens.length ? `<ul class="rc-list">${specimens.map(({ key, copy }) => `<li><b>${E(copy.institution)}</b><small>${E(copy.accession)}</small>${sourceLink(copy.url)}
+        <small>${copy.licence && !crosswalk.quality.specimens_without_licence.includes(key)
+          ? E(copy.licence) + " · источник сведений: исследовательский пакет, отдельно не сверено"
+          : "Подтверждённый источник лицензии в исследовательском пакете не указан"}${!copy.highres && !copy.iiif ? " · IIIF и высокий размер не указаны" : ""}</small></li>`).join("")}</ul>` : "<p>Связанный музейный экземпляр с шифром и ссылкой не указан.</p>"}</details>
       ${owned.length ? `<section class="rc-panel" id="rcPersonal"><h2>Мои записи в этом браузере</h2>
         <ul>${owned.map(item => `<li>${E(item.title)} · ${item.status === "want" ? "ищу" : "есть"} · состояние: ${E(item.state || "не знаю")}${item.h && item.w ? ` · наблюдение: ${E(item.h)} × ${E(item.w)} мм` : ""}</li>`).join("")}</ul>
         <p class="small">Это ваши наблюдения. Подлинность и совпадение тиража требуют отдельной сверки.</p><a href="#/mine">Открыть мою коллекцию</a></section>` : ""}
