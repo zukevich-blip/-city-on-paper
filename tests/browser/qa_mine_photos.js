@@ -34,7 +34,8 @@ const hasGps = (buf) => buf.includes(Buffer.from("Exif")) || buf.includes(Buffer
   for (const v of [{ name: "iphone-390", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, { name: "desktop-1280", viewport: { width: 1280, height: 900 } }]) {
     const ctx = await browser.newContext({ ...v, acceptDownloads: true }), page = await ctx.newPage(), errs = [], external = [];
     page.on("pageerror", (e) => errs.push(String(e)));
-    page.on("request", (r) => { const u = r.url(); if (!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(u)) external.push(u); });
+    const own = new URL(base).origin; // the museum itself may be local or the live https address
+    page.on("request", (r) => { const u = r.url(); if (!u.startsWith(own) && !/^(data:|blob:)/.test(u)) external.push(u); });
     await page.route(/tile\.openstreetmap|raw\.githubusercontent|nominatim|panoramax|commons\.wikimedia/, (r) => r.abort());
     const status = () => page.locator("#mMsg").innerText();
     const dbCount = () => page.evaluate(() => new Promise((res) => { const r = indexedDB.open("cop-mine-photos", 1); r.onsuccess = () => { const q = r.result.transaction("photos").objectStore("photos").count(); q.onsuccess = () => { r.result.close(); res(q.result); }; }; r.onerror = () => res(-1); }));
