@@ -8,16 +8,18 @@ function canvas(width, height) {
   return element;
 }
 
-async function decode(url) {
+async function decode(url, signal) {
   const image = new Image();
-  image.src = url;
-  await image.decode();
-  const max = Math.max(image.naturalWidth, image.naturalHeight);
-  if (max > 16000 || image.naturalWidth * image.naturalHeight > 64_000_000) throw Error("dimensions");
-  const scale = Math.min(1, 1000 / max);
-  const resized = canvas(Math.max(1, Math.round(image.naturalWidth * scale)), Math.max(1, Math.round(image.naturalHeight * scale)));
-  resized.getContext("2d").drawImage(image, 0, 0, resized.width, resized.height);
-  return resized;
+  try {
+    image.src = url;
+    await interrupt(image.decode(), signal);
+    const max = Math.max(image.naturalWidth, image.naturalHeight);
+    if (max > 16000 || image.naturalWidth * image.naturalHeight > 64_000_000) throw Error("dimensions");
+    const scale = Math.min(1, 1000 / max);
+    const resized = canvas(Math.max(1, Math.round(image.naturalWidth * scale)), Math.max(1, Math.round(image.naturalHeight * scale)));
+    resized.getContext("2d").drawImage(image, 0, 0, resized.width, resized.height);
+    return resized;
+  } finally { image.removeAttribute("src"); }
 }
 
 const validPhoto = file => file.size <= 20_000_000 && /^image\/(jpeg|png|webp|avif|heif|heic)$/.test(file.type);
@@ -334,16 +336,16 @@ export function mount(host, B, specimenId) {
     find("[data-evidence]").replaceChildren();
     visual.replaceChildren();
     progress.textContent = "Совмещаем композиции…";
+    const operation = vision = new AbortController();
     try {
       const url = new URL(row.image, document.baseURI);
       if (url.origin !== location.origin) throw Error("rights");
-      const reference = await decode(url.href);
+      const reference = await decode(url.href, operation.signal);
       if (!active(version)) return;
       target = reference;
       worker = createWorker();
       const start = performance.now();
-      vision = new AbortController();
-      const { result, heapBytes } = await request(worker, photo, target, vision.signal);
+      const { result, heapBytes } = await request(worker, photo, target, operation.signal);
       if (!active(version)) return;
       stop();
       progress.dataset.alignMs = String(Math.round(performance.now() - start));
@@ -404,8 +406,9 @@ export function mount(host, B, specimenId) {
     cancel.hidden = false;
     progress.textContent = "Ищем сходство с работами Бенуа…";
     const objectURL = URL.createObjectURL(file);
+    const operation = vision = new AbortController();
     try {
-      const decoded = await decode(objectURL);
+      const decoded = await decode(objectURL, operation.signal);
       if (!active(version)) return;
       photo = decoded;
       photo.setAttribute("role", "img");
@@ -413,8 +416,7 @@ export function mount(host, B, specimenId) {
       find("[data-preview]").append(photo);
       worker = createWorker();
       const start = performance.now();
-      vision = new AbortController();
-      const { result, heapBytes } = await request(worker, photo, null, vision.signal);
+      const { result, heapBytes } = await request(worker, photo, null, operation.signal);
       if (!active(version)) return;
       stop();
       progress.dataset.searchMs = String(Math.round(performance.now() - start));
