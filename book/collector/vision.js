@@ -95,11 +95,22 @@ function register(cv, photo, target, owned) {
   if (model.empty()) return null;
   const inliers = mask.data.reduce((sum, value) => sum + Boolean(value), 0);
   const width = target.rgba.cols, height = target.rgba.rows;
-  const spread = new Set();
+  const spread = new Set(), alignedX = [], alignedY = [];
   for (let i = 0; i < mask.data.length; i++) {
-    if (mask.data[i]) spread.add(Math.floor(dst[2 * i] * 4 / width) + 4 * Math.floor(dst[2 * i + 1] * 4 / height));
+    if (!mask.data[i]) continue;
+    const x = dst[2 * i] / width, y = dst[2 * i + 1] / height;
+    spread.add(Math.floor(x * 4) + 4 * Math.floor(y * 4));
+    alignedX.push(x);
+    alignedY.push(y);
   }
   if (inliers < 12 || inliers / mask.data.length < 0.30 || spread.size < 4) return null;
+  const coverage = axis => {
+    axis.sort((a, b) => a - b);
+    return axis[Math.floor(0.9 * (axis.length - 1))] - axis[Math.floor(0.1 * (axis.length - 1))];
+  };
+  // A shared caption or printer's address can form a convincing but narrow band of matches.
+  const minimumSpread = inliers < 40 ? 0.08 : 0.025;
+  if (coverage(alignedX) < minimumSpread || coverage(alignedY) < minimumSpread) return null;
   const m = model.data64F;
   const errors = [];
   for (let i = 0; i < mask.data.length; i++) {

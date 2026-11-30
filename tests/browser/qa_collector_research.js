@@ -76,6 +76,7 @@ const examples = [
           item.alignMs = Number(await progress.getAttribute("data-align-ms"));
           item.alignHeapMiB = Number(await progress.getAttribute("data-align-heap")) / 1048576;
           if (variant === "plain" && id === examples[0][0]) {
+            assert(item.aligned, fit);
             await page.locator("[data-mode]").selectOption("difference");
             await page.locator("[data-ocr]").click();
             await page.waitForFunction(() => document.querySelector("[data-ocr-status]").textContent.startsWith("Предварительный OCR"), null, { timeout: 50000 });
@@ -110,6 +111,16 @@ const examples = [
       rank: otherRank, fit: await page.locator("[data-fit]").innerText() };
     assert.match(crossCopy.fit, /^Совпало/);
     console.log(JSON.stringify(crossCopy));
+    const exemplar = index.rows.find(row => row.id === "al-p065");
+    await page.locator('#collectorLab input[type="file"]').setInputFiles(path.resolve(__dirname, "../../book", exemplar.image));
+    await page.getByText("Возможные совпадения.", { exact: false }).waitFor({ timeout: 50000 });
+    const sharedPrint = page.locator('[data-id="al-p016"]');
+    if (await sharedPrint.count()) {
+      await sharedPrint.click();
+      await page.locator("[data-comparison]").waitFor({ timeout: 50000 });
+      assert.match(await page.locator("[data-fit]").innerText(), /^Устойчивое совмещение не найдено/);
+      console.log("PASS rejected shared caption for plates 65 and 16");
+    }
     if (output) fs.writeFileSync(output, JSON.stringify({ transformed: report, crossCopy }, null, 2));
     assert(report.filter(row => row.rank === 1).length >= 12);
     assert(report.filter(row => row.aligned).length >= 12);

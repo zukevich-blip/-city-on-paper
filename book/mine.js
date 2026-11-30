@@ -73,8 +73,9 @@
       if (!info) return;
       if (!(await B.minePhotos.available())) { info.hidden = false; info.textContent = "Фото листов недоступны: этот браузер не даёт сохранять данные сайта (приватный режим?). Описания листов работают."; return; }
       let rows = []; try { rows = await pAll(); } catch (e) { /* ignore */ }
-      (window.__mineUrls || []).forEach((u) => URL.revokeObjectURL(u)); const byId = new Map(rows.map((r) => [r.id, r])), urls = window.__mineUrls = [];
       let est = ""; try { if (navigator.storage && navigator.storage.estimate) { const q = await navigator.storage.estimate(); est = ` Занято сайтом: ${fmtMB(q.usage || 0)} из ~${fmtMB(q.quota || 0)}.`; } } catch (e) { /* ignore */ }
+      if (!info.isConnected || !exp.isConnected) return;
+      (window.__mineUrls || []).forEach((u) => URL.revokeObjectURL(u)); const byId = new Map(rows.map((r) => [r.id, r])), urls = window.__mineUrls = [];
       const last = lastBackup();
       info.hidden = false;
       info.textContent = `Фото вашего экземпляра хранятся только в этом браузере и никуда не отправляются. Метаданные снимка, включая место съёмки, удаляются при сохранении. Лимит: ${MAXP_ITEM} фото на лист, ${MAXP} всего.${est} ${last ? "Последняя копия: " + last + "." : d.items.length ? "Копию вы ещё не скачивали." : ""} Safari может очистить данные сайта при долгом неиспользовании, поэтому скачивайте копию с фото.`;
