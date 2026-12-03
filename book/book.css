@@ -428,3 +428,27 @@ body.ishome .bk-worlds{display:none!important}
 .lib-roles{margin:8px 0}
 .libreader .thumbrail .th2 span{display:block;font:11px var(--lt-sans);text-align:center}
 .lib-states{margin:8px 0;padding-left:20px;display:grid;gap:10px}.lib-crop{max-width:100%;height:auto;border:1px solid var(--lt-sepia);background:var(--lt-wash)}
+
+/* Scientific catalogue and collection crosswalk */
+.rc-summary,.rc-pages{display:flex;flex-wrap:wrap;gap:.65rem 1.1rem;margin:1rem 0}
+.rc-summary{padding:.9rem 1rem;border-block:1px solid var(--line);color:var(--muted)}
+.rc-summary b{color:var(--ink);font-family:var(--serif);font-size:1.25rem}
+.rc-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.8rem;padding:1rem;background:var(--page);border:1px solid var(--line)}
+.rc-filters label{display:grid;gap:.25rem;min-width:0;font-weight:600}
+.rc-filters input,.rc-filters select{width:100%;min-width:0;min-height:44px;padding:.45rem .65rem;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);font:inherit}
+.rc-list{padding:0;list-style:none}
+.rc-list li{padding:.75rem 0;border-block-end:1px solid var(--line)}
+.rc-list small{display:block;margin:.25rem 0;color:var(--muted)}
+.rc-list li>a:first-child{display:inline-block;font:1.18rem/1.27 var(--serif);padding:.3rem 0}
+.rc-panel{margin:1rem 0;padding:.9rem 1rem;border:1px solid var(--line);background:var(--page)}
+.rc-panel summary{font:1.23rem/1.35 var(--serif);cursor:pointer;padding:.45rem 0}
+.rc-panel li+li{margin-top:.55rem}
+@media(max-width:640px){.rc-filters{grid-template-columns:1fr}.rc-panel{padding:.75rem}}
+
+.rc-visual .rc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem; }
+.rc-visual .rc-list img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+#rcNotes label { display: block; }
+#rcNotes textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+#rcNotes input { max-width: 100%; }
+.rc-panel a:not(.btn) { color: var(--ink); text-decoration: underline; }
+.rc-panel .small, .rc-panel .rc-list small { color: var(--ink); }

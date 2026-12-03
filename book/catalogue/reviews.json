@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "reviews": [
+    {
+      "id": "digital-source-01",
+      "date": "2026-11-30",
+      "subjects": [
+        "cat:e8eb6925adf14e75",
+        "cat:987ff56caecdac57"
+      ],
+      "decision": "shared_digital_source",
+      "canonical": null,
+      "supersedes": null,
+      "basis": "Обе исходные записи указывают на один файл. Совпадение цифрового источника установлено; идентичность физических экземпляров требует отдельной проверки.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Album_de_l%27%C3%8Ele_de_Jersey_avec_coup-d%27oeil_sur_Guernesey_et_les_c%C3%B4tes_de_la_Manche_F%C3%A9lix_Benoist_20.jpg"
+      ]
+    },
+    {
+      "id": "digital-source-02",
+      "date": "2026-11-30",
+      "subjects": [
+        "cat:10b06a4d6ad594cf",
+        "cat:ac340db22259a01a"
+      ],
+      "decision": "shared_digital_source",
+      "canonical": null,
+      "supersedes": null,
+      "basis": "Обе исходные записи указывают на один файл. Совпадение цифрового источника установлено; идентичность физических экземпляров требует отдельной проверки.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Eglise_et_calvaire_de_Pleyben.jpg"
+      ]
+    },
+    {
+      "id": "digital-source-03",
+      "date": "2026-11-30",
+      "subjects": [
+        "cat:41b9e1c57398c463",
+        "cat:6467513455d5ec92"
+      ],
+      "decision": "shared_digital_source",
+      "canonical": null,
+      "supersedes": null,
+      "basis": "Обе исходные записи указывают на один файл. Совпадение цифрового источника установлено; идентичность физических экземпляров требует отдельной проверки.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Eglise_et_calvaire_de_Guimiliau.jpg"
+      ]
+    },
+    {
+      "id": "digital-source-04",
+      "date": "2026-11-30",
+      "subjects": [
+        "cat:0568c87a7e0a5a2e",
+        "cat:0d0990603aa99674"
+      ],
+      "decision": "shared_digital_source",
+      "canonical": null,
+      "supersedes": null,
+      "basis": "Обе исходные записи указывают на один файл. Совпадение цифрового источника установлено; идентичность физических экземпляров требует отдельной проверки.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Port_du_l%C3%A9gu%C3%A9_-_Felix_BENOIST_-_mus%C3%A9e_d%27art_et_d%27histoire_de_Saint-Brieuc,_M0196_73-19-006_1.jpg"
+      ]
+    },
+    {
+      "id": "digital-source-05",
+      "date": "2026-11-30",
+      "subjects": [
+        "cat:d56ddac260344a6a",
+        "cat:d45e75a4cd22d5a4"
+      ],
+      "decision": "shared_digital_source",
+      "canonical": null,
+      "supersedes": null,
+      "basis": "Обе исходные записи указывают на один файл. Совпадение цифрового источника установлено; идентичность физических экземпляров требует отдельной проверки.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:La_Roche_aux_F%C3%A9es_-_La_Bretagne_contemporaine.jpg"
+      ]
+    },
+    {
+      "id": "digital-source-06",
+      "date": "2026-11-30",
+      "subjects": [
+        "cat:1a6a1b1edb3a10b0",
+        "cat:d86bc15cca21a6ab"
+      ],
+      "decision": "reclassify_duplicate_as_drawing",
+      "canonical": "cat:d86bc15cca21a6ab",
+      "supersedes": null,
+      "basis": "Название файла указывает на подготовительный рисунок; обе записи ссылаются на этот файл. Сохраняем обе исходные записи, показываем одну карточку рисунка.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:La_Roche_aux_f%C3%A9es_-_dessin_Felix_Benoist.jpeg"
+      ]
+    }
+  ]
+}

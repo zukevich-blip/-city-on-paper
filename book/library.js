@@ -8,18 +8,15 @@
   const J = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const cache = {};
   const lib = (id) => cache[id] || (cache[id] = J(`library/${id}.json`).catch((e) => { delete cache[id]; throw e; }));
+  B.libraryCataloguePlate = async (album, key) => {
+    if (!/^[a-z0-9-]+$/.test(album)) return null;
+    return (await lib(album)).plates.find(plate => plate.k === String(key)) || null;
+  };
   const STD = [250, 330, 500, 960, 1280, 1920];
   const cw = (img, want) => { const cap = Math.min(want, img.w || want); return [...STD].reverse().find((x) => x <= cap) || STD[0]; };
   const thumb = (img, want) => (img.t === "local" ? (want > 500 ? img.full : img.src) : img.t === "iiif" ? `${img.s}/full/${Math.min(want, img.w || want)},/0/default.jpg` : img.thumb.replace("{w}", cw(img, want)));
   const tileSource = (img) => (img.t === "local" ? { type: "image", url: img.full } : img.t === "iiif" ? `${img.s}/info.json` : { type: "image", url: thumb(img, 1920) });
   const ROLE = { title_page: "Титульный лист", frontispiece: "Фронтиспис", intro_text_page: "Вводный текст", table_of_contents: "Оглавление книги", body_text_page: "Текст", section_title_or_half_title: "Титул раздела", lithograph_plate: "Планша", map_plate: "Карта" };
-  const AU = {
-    confirmed: "Подпись на камне или в источнике прочитана и приведена ниже.",
-    pending: "Автор листа по подписи на камне не установлен: нужно увеличение нижних полей. Принадлежность к альбому авторства не доказывает.",
-    non_benoist: "Лист входит в альбом, но его автор не Бенуа.",
-    after_benoist: "Лист сделан по эскизу Феликса Бенуа; рисовал и литографировал другой художник (см. подпись).",
-    unknown: "Листа нет в открытой копии.",
-  };
   const ROLEWORD = { philippe_solo: "Филипп Бенуа: рисунок и литография", philippe_coauthored: "Филипп Бенуа участвовал вместе с другими мастерами", felix_solo: "Феликс Бенуа: рисунок и литография", felix_coauthored: "Феликс Бенуа участвовал вместе с другими мастерами", philippe_and_felix_joint: "совместная работа Филиппа и Феликса Бенуа; родство документально не доказано", both_brothers_joint: "совместная работа Филиппа и Феликса Бенуа; родство документально не доказано", non_benoist_album_plate: "не работа Бенуа", felix_sketch_coauthored: "по эскизу Феликса Бенуа", drawer: "рисовальщик", drawer_and_lithographer: "рисовальщик и литограф", drawer_plus_philippe_lithographer: "рисовал Феликс, литографировал Филипп Бенуа", non_benoist_coauthor_plate: "не работа Бенуа", croquis_original_only: "только эскиз" };
 
   // a thumbnail that cannot be fetched (holder rate limit, offline) becomes a quiet text tile instead of a broken-image icon
@@ -62,7 +59,9 @@
   }
 
   async function viewPage(id, keyRaw) {
-    let A; try { A = await lib(id); } catch (e) { return B.notFound(); }
+    const hash = location.hash;
+    let A; try { A = await lib(id); } catch { if (location.hash === hash) B.notFound(); return; }
+    if (location.hash !== hash) return;
     const seq = seqOf(A), at = seq.findIndex((x) => x.key === keyRaw);
     if (at < 0) { B.setTitle(A.title); B.crumbs([{ t: "Библиотека Бенуа", href: "#/library" }, { t: A.title, href: "#/library/" + A.id }]); B.app().innerHTML = `<div class="page-enter"><section class="chead compact"><h1>Такой страницы нет</h1><p class="lede">В этом альбоме ${seq.length} страниц для чтения. <a href="#/library/${E(A.id)}">К оглавлению</a></p></section></div>`; return; }
     const cur = seq[at], pl = cur.plate, prev = seq[at - 1], next = seq[at + 1];
@@ -77,9 +76,10 @@
     B.app().innerHTML = `<div class="page-enter albumview libreader"><section class="chead compact"><p class="eyebrow">${E(A.title)} · ${E(A.year)}${part ? " · " + E(B.cut(part.label, 60)) : ""}</p><h1 id="libH" tabindex="-1">${E(label)}</h1></section>
       ${img ? B.sheetViewer({ image: thumb(img, 960), title: label }) : '<p class="lt-tool">Изображения этого листа в открытой копии нет.</p>'}
       <p class="small" id="libLive" aria-live="polite">${pl ? E(pl.n) + " из " + A.plates.length : "Страница " + (at + 1) + " из " + seq.length}</p>
-      <section class="lib-au"><div class="lt-tool" role="note"><span class="lt-legend">Принадлежность ≠ авторство</span><p>Лист входит в альбом «${E(A.title)}». ${E(au ? (au.ocr_only && au.status === "confirmed" ? "Подпись распознана автоматически (OCR) и глазом ещё не сверена; приведена как предварительная." : au.status === "confirmed" && au.checked === false ? "Подпись приведена по пакету исследований (прочтение камня); нами она независимо ещё не сверена." : AU[au.status]) : "Это страница книги, не отдельная планша.")}</p></div>
+      <section class="lib-au"><div class="lt-tool" role="note"><span class="lt-legend">Принадлежность ≠ авторство</span><p>Лист входит в альбом «${E(A.title)}». ${E(au ? [B.attributionEvidence(au), B.attributionConclusion(au)].filter(Boolean).join(" ") : "Это страница книги, не отдельная планша.")}</p></div>
         ${roles ? `<ul class="lsv-roles lib-roles">${roles}</ul>` : ""}${au && au.basis ? `<p class="small">Основание: ${E(au.basis)}.</p>` : ""}${pl && pl.variants ? `<div class="lt-tool lib-var" role="note"><span class="lt-legend">Два камня, три состояния планши</span><p>${E(pl.variants_note || "")}</p><ol class="lib-states">${pl.variants.map((v) => `<li><b>${E(v.label)}</b><br>${E(v.institution)}, ${E(v.shelfmark)}. Адрес на листе: ${E(v.address)}.<br>Подпись: <q>${E(v.stone)}</q><br><span class="small">${v.verified ? "Проверено нами" : "Не проверено нами"}: ${E(v.how)} Права: ${E(v.rights)}. <a href="${E(B.safe(v.url))}" target="_blank" rel="noopener">источник ↗</a>${v.link ? ` · <a href="${E(v.link)}">карточка в нашем фонде</a>` : ""}</span>${v.crop ? `<br><img data-lib class="lib-crop" src="${E(v.crop.s + "/" + v.crop.region + "/" + v.crop.w + ",/0/default.jpg")}" alt="Нижняя полоса планши с подписью: ${E(v.stone)}" loading="lazy" width="320">` : ""}${v.registration ? `<br><span class="small"><b>Наложение (наш расчёт):</b> изображение Heidelberg и этот оттиск сопоставлены по ${E(v.registration.good_matches)} совпадающим точкам, ${E(v.registration.inliers)} из них согласуются (${Math.round(v.registration.inlier_ratio * 100)} %), медианное расхождение ${E(v.registration.residual_median_px)} px. Это говорит, что композиция совпадает с точностью до штриха на этом разрешении; отличить второй камень той же композиции от первого по такому сравнению нельзя.</span>` : ""}${v.thumb ? `<br><img data-lib class="lib-crop" src="${E(v.thumb)}" alt="Раскрашенный оттиск Rijksmuseum RP-P-2015-26-1660" loading="lazy" width="160">` : ""}</li>`).join("")}</ol></div>` : ""}${au && au.note ? `<p class="small"><b>Расхождение или оговорка:</b> ${E(au.note)}</p>` : ""}</section>
       <p class="btn-row">${pl && pl.link ? `<a class="btn" href="${E(pl.link)}">Карточка листа в музее →</a>` : pl ? '<span class="small">Отдельной карточки в музее пока нет.</span>' : ""}${img && img.page ? `<a class="btn ghost" href="${E(B.safe(img.page))}" target="_blank" rel="noopener">Страница в библиотеке ↗</a>` : ""}</p>
+      ${fid ? `<p class="small"><a href="${E(B.catalogueReference(fid))}">Сверить с научным каталогом</a></p>` : ""}
       ${fid && B.mineToggle ? B.mineToggle(fid, `${A.title}, ${pl.n}`) : ""}
       <p class="small">Права: ${E(img && img.lic ? img.lic : A.source.rights)}. Источник: ${E(A.source.name)}.${img && img.t === "iiif" ? " На изображениях библиотеки есть её колонтитул; мы их не обрезаем и не улучшаем." : img ? " Снимок книги с переплётом, полями и пятнами бумаги; изображение не обработано." : ""}${A.year_note ? " " + E(A.year_note) : ""}</p>${credit}
       <div class="thumbrail" role="list" aria-label="Все планши">${A.plates.filter((p) => !p.gap && p.img).map((p) => { const h = plateHref(A, p); const on = pl && p.k === pl.k; return h ? `<a role="listitem" class="th2" href="${h}"${on ? ' aria-current="true"' : ""}><img data-lib src="${E(thumb(p.img, 250))}" alt="" loading="lazy" width="48"><span>${E(p.k)}</span></a>` : ""; }).join("")}</div>
