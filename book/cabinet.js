@@ -31,7 +31,7 @@
     const jersey = g.works.filter((w) => /Île de Jersey/i.test(w.to)).slice(0, 4);
     const tile = (w) => `<a class="gt" href="#/art/${E(w.id)}"><img src="${E(w.th)}" alt="${E(tt(w))}" loading="lazy" width="200" height="${Math.round(200 * w.h / w.w)}"><span class="gcap"><b>${E(B.cut(tt(w), 40))}</b><span>${E(B.cut(w.a, 34))}</span></span></a>`;
     B.app().innerHTML = `<div class="page-enter"><section class="chead compact"><p class="eyebrow">Пять миров · пятый</p><h1>Кабинет редкостей</h1>
-      <p class="lede">Загадки на настоящих листах, редкие форматы и цвет эпох. Ответ показывается по нажатию, и каждый ведёт к источнику.</p></section>
+      <p class="lede">Загадки на настоящих листах, редкие форматы и цвет эпох. Ответ показывается по нажатию, и каждый ведёт к источнику.</p><p class="btn-row"><a class="btn" href="#/raisonne">Научный каталог Бенуа</a><a class="btn ghost" href="#/mine">Моя коллекция</a></p></section>
       <section class="family" id="family"><h2>Экскурсия для двоих: взрослый и ребёнок</h2><div id="famBox"></div><button class="btn ghost" type="button" id="famNew">Другая картина</button></section>
       <h2>Узнайте здание по детали</h2>
       <div class="ridgrid">${rid.map((r) => `<figure class="riddle" data-id="${E(r.id)}"><div class="rzoom" role="img" aria-label="Деталь листа, нужно узнать здание" style="background-image:url('${E(r.w.i)}');background-position:${r.at[0]}% ${r.at[1]}%"></div>
