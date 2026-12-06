@@ -164,6 +164,25 @@ jobs:
           test ! -e public/docs/consilium
           test ! -e public/PROJECT_HANDOFF.md
 
+      - name: Install public museum Web Analytics
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          snippet = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e4d46ad84e28447d857df8d745f27b35"}'></script><!-- End Cloudflare Web Analytics -->"""
+          # Instrument public entry pages only; never private collection data.
+          for name in ("index.html", "book/index.html", "atlas/index.html", "cities/index.html", "stories/index.html", "salon/index.html"):
+              path = Path("public") / name
+              html = path.read_text(encoding="utf-8")
+              assert "static.cloudflareinsights.com/beacon.min.js" not in html, name
+              html, count = re.subn(r"</body\s*>", lambda m: snippet + "\n" + m.group(0), html, flags=re.I)
+              assert count == 1, name
+              path.write_text(html, encoding="utf-8")
+              assert path.read_text(encoding="utf-8").count(snippet) == 1, name
+              print("Analytics installed:", name)
+          PY
+
       - name: Verify public-site safety and metadata
         shell: bash
         run: |
