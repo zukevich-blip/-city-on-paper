@@ -1,0 +1,60 @@
+name: Preserve museum rollback ZIP bytes (no deployment)
+on:
+  push:
+    branches: [backup/preserve-rollback-zip-20261208]
+permissions:
+  actions: read
+jobs:
+  preserve:
+    name: Preserve ZIP ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '1.3'
+            artifact_id: 15350482515
+            digest: f043c064a27bd37f7c88f72eb94abb2c9791a1c10819e74c3144c39cbf3
+          - version: '1.4'
+            artifact_id: 15355297398
+            digest: 64d679cb090a2c115e65221f1d7576a81b7470a812913766851c0b5b4c0bf714
+    steps:
+      - name: Download original ZIP, verify and split
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ matrix.artifact_id }}
+          ORIGINAL_SHA256: ${{ matrix.digest }}
+          VERSION: ${{ matrix.version }}
+        run: |
+          set -euo pipefail
+          base="city-on-paper-$VERSION.zip"
+          curl --fail --silent --show-error --location --retry 2 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
+            --output "$base"
+          printf '%s  %s\n' "$ORIGINAL_SHA256" "$base" | sha256sum --check --strict
+          unzip -tq "$base"
+          split -b 350M -d -a 2 "$base" "$base.part-"
+          sha256sum "$base" "$base.part-00" "$base.part-01" > "$base.sha256"
+          cat "$base.part-00" "$base.part-01" | sha256sum | cut -d' ' -f1 | grep -Fx "$ORIGINAL_SHA256"
+      - name: Upload first part
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: museum-${{ matrix.version }}-part-00
+          path: city-on-paper-${{ matrix.version }}.zip.part-00
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Upload second part and checksums
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: museum-${{ matrix.version }}-part-01
+          path: |
+            city-on-paper-${{ matrix.version }}.zip.part-01
+            city-on-paper-${{ matrix.version }}.zip.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
