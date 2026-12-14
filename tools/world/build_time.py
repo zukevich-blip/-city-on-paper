@@ -2,7 +2,7 @@
 """Time Machine data: one entry per SITE, with its eras in order (historic prints, related fund works, modern photographs).
 Pairs come from poc/compare/pairs (already audited, honest alignment status is kept and shown); coordinates of the building come from
 OpenStreetMap Nominatim (cached with its query and display name); camera positions are never mixed with the building position.
-in: poc/compare/pairs/*.json, book/gallery.json, book/places.json, book/inside.json   out: book/time.json
+in: poc/compare/pairs/*.json, book/gallery.json, data/research/time/curation.json   out: book/time.json
 Usage: python -m tools.world.build_time [--geocode]   (--geocode fills data/research/time/geocode.json; 1 request/s)"""
 from __future__ import annotations
 
@@ -12,11 +12,13 @@ import subprocess
 import sys
 import time
 import urllib.parse
+import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PAIRS = ROOT / "poc/compare/pairs"
 GEO = ROOT / "data/research/time/geocode.json"
+CURATION = ROOT / "data/research/time/curation.json"
 # site id -> (display name, city, regex over pair ids, regex over fund titles, Nominatim query, book place dossier, inside dossier)
 SITES = {
     "madeleine": ("Церковь Мадлен", "Париж", r"^madeleine-(ph|benoist|barescut)", r"Madeleine", "Église de la Madeleine, Paris", "madeleine", "madeleine"),
@@ -69,6 +71,54 @@ def geocode() -> None:
     GEO.write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def apply_curation(generated: list[dict], curation: dict) -> list[dict]:
+    """Keep explicit editorial order and metadata without dropping new generated frames."""
+    augment = curation.get("augment", {})
+    added = curation.get("add", [])
+    existing = {site["id"] for site in generated}
+    unknown = set(augment) - existing
+    if unknown:
+        raise ValueError(f"timeline curation: missing generated sites: {sorted(unknown)}")
+    added_ids = [site["id"] for site in added]
+    if existing.intersection(added_ids) or len(set(added_ids)) != len(added_ids):
+        raise ValueError("timeline curation: duplicate site id")
+    order = {"then": 0, "archive": 1, "now": 2}
+    result = []
+    for site in generated:
+        if site["id"] not in augment:
+            result.append(site)
+            continue
+        entry = augment[site["id"]]
+        selected = entry["eras"]
+        selected_by_image = {era["img"]: era for era in selected}
+        if len(selected_by_image) != len(selected):
+            raise ValueError(f"timeline curation: duplicate frame in {site['id']}")
+        frames = list(selected)
+        for era in site["eras"]:
+            if era["img"] in selected_by_image:
+                authored = selected_by_image[era["img"]]
+                if era.get("rights") != authored.get("rights"):
+                    raise ValueError(f"timeline curation: {site['id']} rights conflict for {era['img']}")
+                if era.get("url") != authored.get("url"):
+                    warnings.warn(f"timeline curation: {site['id']} url differs for {era['img']}", stacklevel=2)
+                continue
+            rank = order.get(era["kind"], 1)
+
+            first = era.get("year")
+            idx = len(frames)
+            for index, frame in enumerate(frames):
+                other = order.get(frame["kind"], 1)
+                second = frame.get("year")
+                if other > rank or (
+                    other == rank and isinstance(first, int) and isinstance(second, int) and first < second
+                ):
+                    idx = index
+                    break
+            frames.insert(idx, era)
+        result.append({**site, **entry, "eras": frames})
+    return result + added
+
+
 def main() -> int:
     if "--geocode" in sys.argv:
         geocode()
@@ -96,6 +146,8 @@ def main() -> int:
         rel = [w["id"] for w in sorted(fund, key=lambda w: w["id"]) if re.search(wrx, w["to"], re.I) and (w["c"] in (city, None) or city != "Париж")][:10]
         eras.sort(key=lambda e: (e["kind"] == "now", e["year"] or 9999))
         out.append({"id": sid, "name": name, "city": city, "pairs": pids, "eras": eras, "related": rel, "geo": geo.get(sid), "place": place, "inside": inside})
+    curation = json.loads(CURATION.read_text(encoding="utf-8"))
+    out = apply_curation(out, curation)
     (ROOT / "book/time.json").write_text(json.dumps({"rule": "building position from OSM Nominatim; camera positions are never mixed with it; alignment status as in poc/compare", "sites": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(len(out), [(s["id"], len(s["eras"]), len(s["related"])) for s in out])
     return 0

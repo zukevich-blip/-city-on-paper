@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "policy": "Editorial records are source data. Explicitly listed frames establish display order; unlisted generated frames remain available.",
+  "augment": {
+    "madeleine-interior": {
+      "lead": "Два экземпляра одного листа, затем две фотографии. Сохранилась ли линия колонн, которая ведёт взгляд к алтарю?",
+      "eras": [
+        {
+          "kind": "then",
+          "pair": "madeleine-pm320295653-800c5582",
+          "img": "../poc/compare/pairs/benoist-pm-320295653.jpg",
+          "year": null,
+          "date": null,
+          "title": "Интерьер Мадлен · XIX век",
+          "credit": "Филипп Бенуа · печать Огюста Бри · издатели Gihaut Frères",
+          "holder": "Paris Musées / Musée Carnavalet",
+          "rights": "CC0 Paris Musées",
+          "url": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/interieur-de-la-madeleine-interior-of-the-church-of-he-madeleine-vues-de",
+          "label": "Лист № 42 · А",
+          "note": "Два музейных экземпляра одной композиции. Их точные даты не установлены. Сравните арки и свет в глубине нефа."
+        },
+        {
+          "kind": "then",
+          "pair": "madeleine-pm320295656-800c5582",
+          "img": "../poc/compare/pairs/benoist-pm-320295656.jpg",
+          "year": null,
+          "date": null,
+          "title": "Интерьер Мадлен · XIX век",
+          "credit": "Филипп Бенуа · печать Огюста Бри · издатели Gihaut Frères",
+          "holder": "Paris Musées / Musée Carnavalet",
+          "rights": "CC0 Paris Musées",
+          "url": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/interieur-de-la-madeleine-interior-of-the-church-of-he-madeleine-vues-de-0",
+          "label": "Лист № 42 · Б",
+          "note": "Два музейных экземпляра одной композиции. Их точные даты не установлены. Сравните арки и свет в глубине нефа."
+        },
+        {
+          "kind": "archive",
+          "label": "ок. 1880–1900",
+          "title": "Интерьер церкви Мадлен. Альбуминовый отпечаток",
+          "credit": "X phot. · Rijksmuseum, RP-F-F01092-M",
+          "url": "https://commons.wikimedia.org/wiki/File:Interieur_van_La_Madeleine_in_Parijs_PARIS._%C3%89glise_de_la_Madeleine,_la_Nef._(titel_op_object),_RP-F-F01092-M.jpg",
+          "rights": "CC0",
+          "img": "img/time/madeleine-archive.jpg",
+          "note": "Сравните с литографией силуэт алтаря, кессоны купола и интервалы между колоннами. Разный ракурс меняет видимую ширину прохода."
+        },
+        {
+          "kind": "now",
+          "pair": "madeleine-pm320295653-800c5582",
+          "img": "../poc/compare/pairs/madeleine-photo-panoramax-800c5582.jpg",
+          "year": 2026,
+          "date": "2026-04-30",
+          "title": "Церковь Мадлен, интерьер, 2026-04-30",
+          "credit": "jerome92370 (Panoramax account)",
+          "holder": "Panoramax",
+          "rights": "CC BY-SA 4.0",
+          "url": "https://api.panoramax.xyz/api/collections/b97b1ba7-0d62-4638-8be6-b86260a13296/items/800c5582-8a62-44ab-ba18-16adf0082475",
+          "azimuth": 17,
+          "status": "approximate",
+          "label": "2026"
+        }
+      ]
+    },
+    "notre-dame": {
+      "lead": "Фасад пережил пожар 2019 года. Сравните розу и три портала: с площади не всегда видны перемены, произошедшие на крыше.",
+      "eras": [
+        {
+          "kind": "then",
+          "pair": "notre-dame-benoist-carnavalet",
+          "img": "../poc/compare/pairs/notre-dame-benoist-carnavalet-cargtop029216.jpg",
+          "year": null,
+          "date": "not stated in the museum record",
+          "title": "Vues de Paris (26). Notre-Dame. Cathédrale de Paris",
+          "credit": "Philippe Benoist (draughtsman/lithographer) · imprimé par Auguste Bry · Gihaut frères · Paris Musées / Musée Carnavalet · CC0",
+          "holder": "Musée Carnavalet, Histoire de Paris (Paris Musées)",
+          "rights": "CC0 Paris Musées / Musée Carnavalet – Histoire de Paris",
+          "url": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/vues-de-paris-26-views-of-paris-notre-dame-cathedrale-de-paris-notre-dame",
+          "label": "Без даты"
+        },
+        {
+          "kind": "then",
+          "pair": "notre_dame-rijks-5500-5c4e33a2",
+          "img": "../poc/compare/pairs/benoist-rijks-RP-P-1905-5500.jpg",
+          "year": null,
+          "date": null,
+          "title": "Западный фасад собора Парижской Богоматери",
+          "credit": "Филипп Бенуа · Rijksmuseum · RP-P-1905-5500",
+          "holder": "Rijksmuseum",
+          "rights": "Public Domain Mark",
+          "url": "https://id.rijksmuseum.nl/200156743",
+          "label": "1843–1844"
+        },
+        {
+          "kind": "archive",
+          "label": "1851–1870",
+          "title": "Западный фасад Нотр-Дама",
+          "credit": "Эдуар Бальдюс",
+          "url": "https://commons.wikimedia.org/wiki/File:%C3%89douard_Baldus,_Facade_of_Notre-Dame_de_Paris,_between_1851_and_1870.jpg",
+          "rights": "Public domain",
+          "img": "img/time/notre_dame-archive.jpg",
+          "note": "Найдите круглую розу над центральным порталом. Сравните её положение с листом Бенуа, а затем посмотрите, что видно за башнями."
+        },
+        {
+          "kind": "now",
+          "pair": "notre_dame-pm320291945-5c4e33a2",
+          "img": "../poc/compare/pairs/notre_dame-photo-panoramax-5c4e33a2-crop.jpg",
+          "year": 2016,
+          "date": "2016-05-26",
+          "title": "Нотр-Дам, 2016-05-26 (rectilinear crop of a 360-degree panorama)",
+          "credit": "JLZIMMERMANN (Panoramax account)",
+          "holder": "Panoramax",
+          "rights": "CC BY-SA 4.0",
+          "url": "https://api.panoramax.xyz/api/collections/634d2357-9937-414a-9e9b-45466553297e/items/5c4e33a2-c128-4bb6-83d2-85504ebfb2cb",
+          "azimuth": 99,
+          "status": "approximate",
+          "label": "26.05.2016"
+        },
+        {
+          "kind": "now",
+          "pair": "notre-dame-benoist-carnavalet",
+          "img": "../poc/compare/pairs/notre-dame-photo-panoramax-8cf17a79.jpg",
+          "year": 2025,
+          "date": "2025-04-04",
+          "title": "Notre-Dame de Paris, west facade from the parvis, 4 Apr 2025",
+          "credit": "JLZIMMERMANN (Panoramax account)",
+          "holder": "Panoramax (instance panoramax.openstreetmap.fr)",
+          "rights": "CC BY-SA 4.0",
+          "url": "https://api.panoramax.xyz/api/collections/3eec576c-f1c9-4968-8b0c-81581cb175c0/items/8cf17a79-cec7-48e3-9200-8da7c37efcf5",
+          "azimuth": 98,
+          "status": "approximate",
+          "label": "04.04.2025"
+        },
+        {
+          "kind": "now",
+          "pair": "notre_dame-pm320291945-dd602ce3",
+          "img": "../poc/compare/pairs/notre_dame-photo-panoramax-dd602ce3-crop.jpg",
+          "year": 2025,
+          "date": "2025-05-01",
+          "title": "Нотр-Дам, 2025-05-01 (rectilinear crop of a 360-degree panorama)",
+          "credit": "cquest (Panoramax account)",
+          "holder": "Panoramax",
+          "rights": "CC BY-SA 4.0",
+          "url": "https://api.panoramax.xyz/api/collections/95084bfa-375f-4298-880a-c65809e0972a/items/dd602ce3-6fca-4c1d-8a28-b1a2d212c1c4",
+          "azimuth": 99,
+          "status": "approximate",
+          "label": "01.05.2025"
+        },
+        {
+          "kind": "now",
+          "pair": "notre_dame-pm320291945-33acc54c",
+          "img": "../poc/compare/pairs/notre_dame-photo-panoramax-33acc54c-crop.jpg",
+          "year": 2025,
+          "date": "2025-07-28",
+          "title": "Нотр-Дам, 2025-07-28 (rectilinear crop of a 360-degree panorama)",
+          "credit": "benoitdd (Panoramax account)",
+          "holder": "Panoramax",
+          "rights": "CC BY-SA 4.0",
+          "url": "https://api.panoramax.xyz/api/collections/6e3ae92a-45f7-46ae-a0ea-3067ec4a4c90/items/33acc54c-115f-4323-a234-444ebee8e53c",
+          "azimuth": 101,
+          "status": "approximate",
+          "label": "28.07.2025"
+        }
+      ]
+    }
+  },
+  "add": [
+    {
+      "id": "naples-palace",
+      "name": "Королевский дворец",
+      "city": "Неаполь",
+      "pairs": [],
+      "place": null,
+      "geo": null,
+      "inside": null,
+      "related": [
+        "bs-rijks-RP-P-1908-258"
+      ],
+      "lead": "Когда на фасаде появились короли? Пройдите от литографии к снимку Джорджо Зоммера и найдите скульптуры в нишах.",
+      "facts": [
+        {
+          "date": "1846",
+          "text_ru": "Филипп Бенуа показывает дворец за четыре десятилетия до появления статуй. Найдите арки нижнего яруса.",
+          "source_name": "Rijksmuseum · RP-P-1908-258",
+          "source_url": "https://id.rijksmuseum.nl/200156736"
+        },
+        {
+          "date": "1888",
+          "text_ru": "В нишах дворца установили восемь статуй правителей. На современной фотографии крайние ниши не видны полностью: граница кадра не доказывает исчезновения статуй.",
+          "source_name": "Университетская библиотека Неаполя",
+          "source_url": "https://bibliotecauniversitarianapoli.cultura.gov.it/it/458/palazzo-reale"
+        }
+      ],
+      "eras": [
+        {
+          "kind": "then",
+          "label": "1846",
+          "img": "img/benoist/rijks-RP-P-1908-258.jpg",
+          "title": "Королевский дворец в Неаполе",
+          "credit": "Филипп Бенуа · Rijksmuseum · RP-P-1908-258",
+          "rights": "Public Domain",
+          "url": "https://id.rijksmuseum.nl/200156736"
+        },
+        {
+          "kind": "archive",
+          "label": "После 1888",
+          "title": "Палаццо Реале · снимок № 1116",
+          "credit": "Джорджо Зоммер",
+          "url": "https://commons.wikimedia.org/wiki/File:Sommer,_Giorgio_(1834-1914)_-_n._1116_-_Napoli_-_Palazzo_Reale.jpg",
+          "rights": "Public domain",
+          "img": "img/time/naples_palace-archive.jpg",
+          "note": "Смотрите на нижний ряд ниш, а не на силуэт крыши. Снимок сделан после установки статуй."
+        },
+        {
+          "kind": "now",
+          "label": "2024",
+          "title": "Фасад дворца · 3 марта 2024 года",
+          "credit": "Evvemoscia",
+          "url": "https://commons.wikimedia.org/wiki/File:Facciata_del_Palazzo_Reale,_Napoli.jpg",
+          "rights": "CC BY-SA 4.0",
+          "img": "img/time/naples_palace-modern.jpg",
+          "note": "Современный кадр крупнее. Сопоставьте арки и статуи в центральной части, а не края фотографии. Показана экранная копия; исходный файл доступен по ссылке."
+        }
+      ]
+    },
+    {
+      "id": "brussels-townhall",
+      "name": "Ратуша",
+      "city": "Брюссель",
+      "pairs": [
+        "brussels-rijks-1979-4ad71c94"
+      ],
+      "place": null,
+      "geo": null,
+      "inside": null,
+      "related": [
+        "bs-rijks-RP-P-1908-1979"
+      ],
+      "lead": "Ракурс не подтверждён: показываем два кадра отдельно. Гран-Плас с ратушей на правом краю кадра; ракурс другой, фасад ратуши виден сбоку и мал.",
+      "eras": [
+        {
+          "kind": "then",
+          "label": "Без даты",
+          "pair": "brussels-rijks-1979-4ad71c94",
+          "img": "../poc/compare/pairs/benoist-rijks-RP-P-1908-1979.jpg",
+          "title": "Hôtel de ville de Bruxelles",
+          "credit": "Hôtel de ville de Bruxelles · Rijksmuseum · Public Domain Mark",
+          "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-1908-1979--f2c43f90fd39f046219eebf33ddd362c",
+          "rights": "Public Domain Mark"
+        },
+        {
+          "kind": "now",
+          "label": "2016",
+          "pair": "brussels-rijks-1979-4ad71c94",
+          "img": "../poc/compare/pairs/brussels-photo-panoramax-4ad71c94.jpg",
+          "title": "Брюссель · ратуша, 2016-10-01",
+          "credit": "JLZIMMERMANN (Panoramax account)",
+          "url": "https://api.panoramax.xyz/api/collections/462103ed-782e-4764-8d5e-1bf8e594b4b7/items/4ad71c94-a6c7-4a30-899d-9fac11433b07",
+          "rights": "CC BY-SA 4.0",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "bologna-towers",
+      "name": "Две башни",
+      "city": "Болонья",
+      "pairs": [
+        "bologna-rijks-259-550bb3e3"
+      ],
+      "place": null,
+      "geo": null,
+      "inside": null,
+      "related": [
+        "bs-rijks-RP-P-1908-259"
+      ],
+      "lead": "Приблизительное совпадение: то же место, перспектива отличается. Две башни и Сан-Бартоломео-э-Гаэтано: композиция листа узнаётся; камера на листе не измерена.",
+      "eras": [
+        {
+          "kind": "then",
+          "label": "Без даты",
+          "pair": "bologna-rijks-259-550bb3e3",
+          "img": "../poc/compare/pairs/benoist-rijks-RP-P-1908-259.jpg",
+          "title": "Bologne, Tours Asinelli et Garizenda / Bologna, Torri Arsinelli e Garizenda",
+          "credit": "Bologne, Tours Asinelli et Garizenda / Bologna, Torri Arsinelli e Garizenda · Rijksmuseum · Public Domain Mark",
+          "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-1908-259--70d1c97b8a1228203a2e33d4a222f4a1",
+          "rights": "Public Domain Mark"
+        },
+        {
+          "kind": "now",
+          "label": "2025",
+          "pair": "bologna-rijks-259-550bb3e3",
+          "img": "../poc/compare/pairs/bologna-photo-panoramax-550bb3e3.jpg",
+          "title": "Болонья · две башни, 2025-09-14",
+          "credit": "scai (Panoramax account)",
+          "url": "https://api.panoramax.xyz/api/collections/9b830782-7458-4109-ae7f-cfabc1b8b12d/items/550bb3e3-fb36-4d93-8041-e99d73724343",
+          "rights": "CC BY-SA 4.0",
+          "status": "approximate"
+        }
+      ]
+    },
+    {
+      "id": "trinite",
+      "name": "Церковь Святой Троицы",
+      "city": "Париж",
+      "pairs": [],
+      "place": null,
+      "geo": null,
+      "inside": null,
+      "related": [
+        "bs-parismusees-320292523"
+      ],
+      "lead": "Три вида одного фасада: найдите розу и башню. Ракурсы различаются, здесь нет точного наложения.",
+      "facts": [
+        {
+          "date": "1861–1867",
+          "text_ru": "Церковь строилась в 1861–1867 годах. Это дата здания, а не дата печати листа Бенуа.",
+          "source_name": "Город Париж",
+          "source_url": "https://paris-v4.paris.fr/pages/l-eglise-de-la-sainte-trinite-va-connaitre-une-vaste-restauration-17806"
+        }
+      ],
+      "eras": [
+        {
+          "kind": "then",
+          "label": "XIX век · точная дата неизвестна",
+          "img": "img/benoist/pm-320292523.jpg",
+          "title": "Церковь Святой Троицы на литографии Бенуа",
+          "credit": "Филипп Бенуа (автор по музейной записи) · Paris Musées / Musée Carnavalet – Histoire de Paris",
+          "rights": "CC0",
+          "url": "https://www.parismuseescollections.paris.fr/en/node/649829",
+          "note": "На литографии видно пространство перед фасадом. Дата строительства не датирует тираж."
+        },
+        {
+          "kind": "archive",
+          "label": "2-я половина XIX века",
+          "img": "img/time/trinite-archive.jpg",
+          "title": "Западный фасад и южная сторона, PH35182",
+          "credit": "Фотограф не установлен · Rémi Briant / Paris Musées / Musée Carnavalet, PH35182",
+          "rights": "CC0",
+          "url": "https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/eglise-de-la-trinite-facade-occidentale-et-bas-cote-sud-place-d-estienne-d",
+          "note": "На архивном снимке ось смещена. Узнать здание помогают башня и роза."
+        },
+        {
+          "kind": "now",
+          "label": "26 марта 2026",
+          "img": "img/time/trinite-modern.jpg",
+          "title": "Фасад церкви Святой Троицы, март 2026",
+          "credit": "ZeusUpsistos / Wikimedia Commons",
+          "rights": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_de_la_Sainte-Trinit%C3%A9_-_Fa%C3%A7ade_-_Mars_2026.jpg",
+          "note": "Деревья скрывают часть нижнего яруса. Не принимайте закрытые арки за утраченные; сравните розу и башню."
+        }
+      ]
+    },
+    {
+      "id": "amalfi",
+      "name": "Собор Амальфи",
+      "city": "Амальфи",
+      "pairs": [],
+      "place": null,
+      "geo": null,
+      "inside": null,
+      "related": [
+        "bs-os-ekm-amalfi"
+      ],
+      "lead": "Одна колокольня, два фасада. На литографии и снимке 1853 года виден старый фасад; на современном фото он уже другой.",
+      "facts": [
+        {
+          "date": "1871–1891",
+          "text_ru": "После обрушения в 1871 году фасад восстановили в новом облике. Обновлённый фасад открыли 23 июня 1891 года.",
+          "source_name": "Церковный каталог Италии",
+          "source_url": "https://chieseitaliane.chiesacattolica.it/chieseitaliane/AccessoEsterno.do?code=75146&mode=guest&type=auto"
+        }
+      ],
+      "eras": [
+        {
+          "kind": "then",
+          "label": "Около 1850–1890",
+          "img": "img/benoist/os-ekm-amalfi.jpg",
+          "title": "Собор Амальфи на литографии Бенуа",
+          "credit": "Филипп Бенуа · Eesti Kunstimuuseum, EKM j 4746 VG 1947",
+          "rights": "CC0",
+          "url": "https://www.muis.ee/museaalView/100147",
+          "note": "Музей датирует лист приблизительно. Старый фасад на изображении не позволяет уточнить дату оттиска."
+        },
+        {
+          "kind": "archive",
+          "label": "1853",
+          "img": "img/time/amalfi-archive.jpg",
+          "title": "Собор Амальфи на фотографии 1853 года",
+          "credit": "Фирмен-Эжен Ле Дьен — фотограф; Гюстав Ле Гре — печатник · The Metropolitan Museum of Art, 2013.955",
+          "rights": "CC0",
+          "url": "https://www.metmuseum.org/art/collection/search/629831",
+          "note": "Слева видна та же колокольня. На лестнице и перед ней ракурс отличается от рисунка."
+        },
+        {
+          "kind": "now",
+          "label": "5 июля 2012",
+          "img": "img/time/amalfi-modern.jpg",
+          "title": "Собор Амальфи: новый фасад",
+          "credit": "Elliott Brown / Wikimedia Commons",
+          "rights": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Piazza_del_Duomo_-_Amalfi_-_Cathedral_of_Amalfi_and_bell_tower_(7679160690).jpg",
+          "note": "Сравните колокольню, вход и линию крыши. Фотография снята с другой точки; это не точное наложение."
+        }
+      ]
+    }
+  ]
+}

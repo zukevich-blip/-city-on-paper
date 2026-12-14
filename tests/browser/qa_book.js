@@ -13,6 +13,8 @@ const views = [
 const fs = require("fs"), path = require("path");
 const SHEET_LIST = JSON.parse(fs.readFileSync(path.join(__dirname, "../../book/benoist-sheets.json"), "utf8")).sheets;
 const SHEETS = SHEET_LIST.length;
+const TIMELINE_ROUTES = JSON.parse(fs.readFileSync(path.join(__dirname, "../../book/time.json"), "utf8"))
+  .sites.map((site) => "#/time/" + site.id);
 (async () => {
   const browser = await chromium.launch();
   for (const v of views) {
@@ -224,15 +226,23 @@ const SHEETS = SHEET_LIST.length;
         await page.goto(base + "#/sheet/" + sh.id, { waitUntil: "domcontentloaded" });
         await page.waitForSelector("#zoomimg", { state: "attached" }); // the plain image is hidden once the OpenSeadragon viewer has opened
         await page.waitForFunction(() => { const i = document.getElementById("zoomimg"); return i && i.complete; }, null, { timeout: 8000 }).catch(() => {});
-        const r = await page.evaluate(() => ({
+        const r = await page.evaluate((timelineRoutes) => ({
           img: document.getElementById("zoomimg").naturalWidth,
           h1: document.querySelector("main h1").innerText.length,
           rights: !!document.querySelector('.facts a[href^="http"]'),
           orig: !!Array.from(document.querySelectorAll(".facts a")).find((a) => /карточка/.test(a.innerText) && /^https:/.test(a.href)),
           route: !!document.querySelector(".cmpframe") || /ракурс не установлен/.test(document.body.textContent),
+          timeline: Array.from(document.querySelectorAll("#sp-then [data-time-status] a[href]"))
+            .map((a) => a.getAttribute("href")).find((href) => timelineRoutes.includes(href)) || null,
           place: !!document.getElementById("placemap") || /пока не привязали/.test(document.body.textContent),
           over: document.documentElement.scrollWidth > innerWidth + 4,
-        }));
+        }), TIMELINE_ROUTES);
+        if (!r.route && r.timeline) {
+          await page.locator("#st-then").click();
+          await page.locator(`#sp-then [data-time-status] a[href="${r.timeline}"]`).click();
+          await page.waitForSelector("#tmStage");
+          r.route = (await page.locator(".tmtick").count()) >= 2 && new URL(page.url()).hash === r.timeline;
+        }
         if (!(r.img > 0 && r.h1 && r.rights && r.orig && r.route && r.place && !r.over)) bad.push(sh.id + ":" + JSON.stringify(r));
       }
       check(`${v.name}: all ${SHEET_LIST.length} sheets have image, source, rights, place-or-status and a comparison-or-status`, bad.length === 0 && SHEET_LIST.length === SHEETS, bad.slice(0, 3).join(" | "));
