@@ -56,3 +56,21 @@ def test_generated_museum_info_pages_have_unique_descriptions(tmp_path: Path) ->
     assert len(set(descriptions)) == 4
     assert "CC BY-SA" in (tmp_path / "rights/index.html").read_text(encoding="utf-8")
     assert "../eras/" in (tmp_path / "about/index.html").read_text(encoding="utf-8")
+
+
+def test_discover_build_produces_one_share_card_with_image(tmp_path: Path) -> None:
+    from tools.release.build_public_site import BASE, optimize
+
+    source = ROOT / "discover/index.html"
+    page = tmp_path / "discover.html"
+    page.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    optimize(page, "discover/index.html")
+    head = page.read_text(encoding="utf-8").split("</head>", 1)[0]
+    for tag in ("og:type", "og:title", "og:description", "og:url", "og:image"):
+        assert head.count(f'property="{tag}"') == 1, tag
+    assert head.count('rel="canonical"') == 1
+    assert f'content="{BASE}discover/"' in head
+    assert 'content="summary_large_image"' in head
+    assert BASE + "assets/share/madeleine-study.jpg" in head
+    assert "Кто нарисовал этот Париж?" in head
+    _description(head)

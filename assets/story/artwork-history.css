@@ -10,6 +10,7 @@
 .art-history-body h5{font:600 13px/1.5 system-ui,sans-serif;color:#684830;margin:13px 0 7px}
 .art-history-body p{font:13px/1.62 system-ui,sans-serif;color:#433d36;margin:6px 0}
 .art-history-context{border-left:2px solid #b79567;padding-left:12px;margin:10px 0}
+.art-history-editorial>small{color:#4e422f}
 .art-history-body .art-history-pending{font-style:italic;color:#776553}
 .art-history-body .art-history-unknown{background:#eee5d8;padding:9px;border-radius:2px}
 .art-history-sources{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}

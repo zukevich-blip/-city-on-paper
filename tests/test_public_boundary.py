@@ -50,6 +50,18 @@ def test_every_image_shipped_with_the_book_is_an_open_confirmed_sheet():
     declared |= {x["i"] for b in ins for k in ("plan", "section", "extras") for x in b[k]}
     gal = json.loads((ROOT / "book/gallery.json").read_text(encoding="utf-8"))["works"]
     declared |= {w["i"] for w in gal} | {w["th"] for w in gal}
+    # The chronology's local photos must be named and sourced in its own catalog.
+    # Files with missing/ambiguous rights still fail the shipped-image check.
+    timeline = json.loads((ROOT / "book/time.json").read_text(encoding="utf-8"))["sites"]
+    for site in timeline:
+        for era in site["eras"]:
+            image = era.get("img", "")
+            if not image.startswith("img/time/"):
+                continue
+            assert era["rights"].casefold().startswith(("public domain", "cc0", "cc by")), image
+            assert era["credit"] and era["url"].startswith("https://"), image
+            assert (ROOT / "book" / image).is_file(), image
+            declared.add(image)
     shipped = {
         p.relative_to(ROOT / "book").as_posix()
         for p in (ROOT / "book" / "img").rglob("*")

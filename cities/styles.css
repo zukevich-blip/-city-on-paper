@@ -82,7 +82,7 @@ header{background:#FFFCF6f5;border-bottom:1px solid #ddd2c0}
 .city-card details a{display:block;color:#794b32;overflow-wrap:anywhere;margin:8px 0}
 .empty{padding:30px;border:1px solid var(--cop-line);background:#f4ebdd;grid-column:1/-1}
 .more{border:1px solid var(--cop-green);background:#fff;color:var(--cop-green);display:block;padding:13px 24px;margin:26px auto 0;min-height:48px;font-weight:700}
-.registry-note{font-size:12px;line-height:1.75;color:#777064;max-width:900px;margin-top:25px}
+.registry-note{font-size:12px;line-height:1.75;color:#574d3e;max-width:900px;margin-top:25px}
 .method{display:grid;grid-template-columns:.68fr 1.32fr;gap:55px;padding:64px 0 91px;border-top:1px solid var(--cop-line)}
 .method-title h2{margin-bottom:17px}
 .method-title p{color:var(--cop-muted);line-height:1.75}

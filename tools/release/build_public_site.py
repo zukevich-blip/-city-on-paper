@@ -80,7 +80,9 @@ def optimize(page: Path, rel: str) -> None:
     title = re.sub(r"\s+", " ", html.unescape(title_match.group(1))).strip() if title_match else "Город на бумаге"
     if rel == "index.html":
         title = "Город на бумаге · Литографии Бенуа и сравнение эпох"
-    is_share = rel in ("index.html", "invite/index.html")
+    if rel == "discover/index.html":
+        title = "Кто нарисовал этот Париж? · Город на бумаге"
+    is_share = rel in ("index.html", "invite/index.html", "discover/index.html")
     metas = (
         f'<link rel="canonical" href="{html.escape(address, quote=True)}">\n'
         f'<meta property="og:type" content="website">\n'
@@ -94,14 +96,21 @@ def optimize(page: Path, rel: str) -> None:
     if is_share:
         desc = ("Откройте подлинные литографии Филиппа Бенуа: Париж XIX века, "
                 "исторические карты и фотографии города сегодня.")
+        if rel == "discover/index.html":
+            desc = ("Пять деталей на литографии Бенуа и три вопроса. Рассмотрите Париж XIX века "
+                    "и проверьте, где музейный факт, а где догадка.")
         image = BASE + "assets/share/benoist-paris.jpg"
+        alt = "Музейные литографии Бенуа: Нотр-Дам, Лувр, Вандомская колонна"
+        if rel == "discover/index.html":
+            image = BASE + "assets/share/madeleine-study.jpg"
+            alt = "Париж, церковь Мадлен. Литография Филиппа Бенуа, Библиотека Конгресса"
         metas += (
             f'<meta property="og:description" content="{desc}">\n'
             f'<meta property="og:image" content="{image}">\n'
             '<meta property="og:image:type" content="image/jpeg">\n'
             '<meta property="og:image:width" content="1200">\n'
             '<meta property="og:image:height" content="630">\n'
-            '<meta property="og:image:alt" content="Музейные литографии Бенуа: Нотр-Дам, Лувр, Вандомская колонна">\n'
+            f'<meta property="og:image:alt" content="{html.escape(alt, quote=True)}">\n'
             f'<meta name="twitter:image" content="{image}">\n'
         )
     if rel == "index.html":
@@ -171,8 +180,12 @@ def optimize(page: Path, rel: str) -> None:
             f'"url":"{BASE}"'
             '}</script>\n'
         )
-    page.write_text(content.replace("</head>", metas + "</head>", 1),
-                    encoding="utf-8")
+    # Replace only metadata owned by the release builder. Source pages are also
+    # usable independently and may already carry a subset of these fields.
+    head, body = content.split("</head>", 1)
+    keys = r"""(?:rel\s*=\s*["']canonical["']|(?:name|property)\s*=\s*["'](?:og:(?:type|site_name|title|url|locale|description|image(?::(?:type|width|height|alt))?)|twitter:(?:card|image)|robots)["'])"""  # noqa: E501
+    head = re.sub(r"<(?:link|meta)\b(?=[^>]*\s" + keys + r")[^>]*>", "", head, flags=re.I)
+    page.write_text(head + metas + "</head>" + body, encoding="utf-8")
 
 
 def info_pages(destination: Path) -> None:

@@ -271,13 +271,13 @@ footer a,.credits a,.sources a{display:inline-flex;align-items:center;min-height
       <div class="overlay" id="overlay"><div class="photoMask" id="photoMask"><div class="photoLayer" id="photoLayer"><img id="photoImg" alt=""></div></div></div>
       <div class="independent-frames" id="independentFrames" hidden aria-label="Два самостоятельных изображения без геометрического совмещения"><div class="independent-half historic-half" id="independentHistoric"><img id="independentOld" alt=""></div><div class="independent-half modern-half" id="independentModern"><img id="independentNow" alt=""></div></div>
       <svg class="region" id="region" aria-hidden="true"></svg>
-      <div class="handle" id="handle" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Слева старый рисунок, справа фотография"><span aria-hidden="true">‹  ›</span></div>
+      <div class="handle" id="handle" role="slider" aria-label="Граница рисунка и фотографии" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Слева старый рисунок, справа фотография"><span aria-hidden="true">‹  ›</span></div>
       <div class="badge" id="badge"></div>
       <span class="tag l" data-i18n="then">Тогда</span><span class="tag r" data-i18n="now">Сейчас</span>
     </div>
   </div>
   <div id="userFit" class="userfit" hidden role="status"><span id="userFitText"></span> <button type="button" id="userFitReset">Вернуть как было</button></div>
-  <div class="curtain-readout" aria-label="Ориентиры сравнения"><button type="button" id="showThen" aria-label="Показать исторический вид целиком">← Только рисунок</button><p id="splitReadout" role="status">Слева рисунок · справа фотография</p><button type="button" id="showNow" aria-label="Показать современное фото целиком">Только фото →</button></div>
+  <div class="curtain-readout" aria-label="Ориентиры сравнения"><button type="button" id="showThen">← Только рисунок</button><p id="splitReadout" role="status">Слева рисунок · справа фотография</p><button type="button" id="showNow">Только фото →</button></div>
   <p class="comparison-fit-note" id="ratioHint" role="note"></p>
   <details id="morphBox" class="morphbox"><summary>Геометрическое перетекание рисунка в фото</summary>
     <p id="morphWhy" class="small" role="status"></p>
@@ -575,6 +575,9 @@ function applyMode(){
   $("flickerCtl").hidden = mode !== "flicker";
   $("perspWarn").hidden = !((mode === "opacity" || mode === "flicker") && pair && pair.viewpoint_status !== "exact_verified");
   h.hidden = mode !== "slider";
+  h.setAttribute("aria-label", lang === "en" ? "Divider between print and photo" : "Граница рисунка и фотографии");
+  $("showThen").textContent = lang === "en" ? "← Print only" : "← Только рисунок";
+  $("showNow").textContent = lang === "en" ? "Photo only →" : "Только фото →";
   ov.style.clipPath = "none"; ov.style.opacity = 1; ov.style.visibility = "visible";
   if (mode === "slider") { ov.style.clipPath = `inset(0 0 0 ${split}%)`; h.style.left = split + "%"; h.setAttribute("aria-valuenow", Math.round(split)); }
   const left = lang === "en" ? "historic print" : "исторический вид";
@@ -832,7 +835,9 @@ async function init(){
   sel.onchange = () => show(sel.value).catch(onLoadError);
   window.addEventListener("hashchange", (ev) => {
     // read the id from the event, not from location: a finishing load of an older pair rewrites location.hash with replaceState
-    const id = decodeURIComponent((String(ev.newURL || location.href).split("#")[1]) || "");
+    let id;
+    try { id = decodeURIComponent((String(ev.newURL || location.href).split("#")[1]) || ""); }
+    catch { return; }
     if (!ids.includes(id) || id === sel.value) return;
     sel.value = id;
     // Same-document hash navigation does not reload the page. Preserve the
@@ -881,12 +886,12 @@ $("flickPlay").onclick = () => {
   timer = setInterval(() => { flickA = !flickA; applyMode(); }, 800);
 };
 const stage = $("stage");
-stage.addEventListener("pointerdown", e => { if (mode !== "slider") return; stage.setPointerCapture(e.pointerId); setSplit(e.clientX); });
+stage.addEventListener("pointerdown", e => { if (mode !== "slider" || !e.isPrimary || e.button !== 0) return; stage.setPointerCapture(e.pointerId); setSplit(e.clientX); });
 stage.addEventListener("pointermove", e => { if (mode === "slider" && stage.hasPointerCapture(e.pointerId)) setSplit(e.clientX); });
 $("handle").addEventListener("keydown", e => {
   const step = e.shiftKey ? 10 : 2;
-  if (e.key === "ArrowLeft") split = Math.max(0, split - step);
-  else if (e.key === "ArrowRight") split = Math.min(100, split + step);
+  if (e.key === "ArrowLeft" || e.key === "ArrowDown") split = Math.max(0, split - step);
+  else if (e.key === "ArrowRight" || e.key === "ArrowUp") split = Math.min(100, split + step);
   else if (e.key === "Home") split = 0; else if (e.key === "End") split = 100; else return;
   e.preventDefault(); applyMode();
 });

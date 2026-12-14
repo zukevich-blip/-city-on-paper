@@ -352,10 +352,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .lh-sheet .lt-imprint{grid-template-columns:1fr;gap:4px;text-align:center}
 .lh-sheet .lt-imprint .l,.lh-sheet .lt-imprint .r{text-align:center}
 .lh-sheet .lt-imprint .c{order:-1}
+.lh-sheet .lt-imprint span{min-width:0;white-space:normal;overflow-wrap:anywhere}
 @media(min-width:640px){.lh-sheet .lt-imprint{grid-template-columns:1fr auto 1fr}.lh-sheet .lt-imprint .l{text-align:left}.lh-sheet .lt-imprint .r{text-align:right}.lh-sheet .lt-imprint .c{order:0}}
 .lh-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 0}
 .lh-cta .btn{min-height:48px;display:inline-flex;align-items:center;padding:0 18px;text-decoration:none;border:1px solid #2a4636}
 .lh-cta .btn.ghost{border-color:var(--lt-sepia)}
+.lh-entry{margin:0 0 16px;justify-content:flex-start}.lh-entry .btn{gap:8px}.lh-stage .lh-tag{pointer-events:none}
 .lh-desk,.lh-masters{margin-top:8px;text-align:center}
 .lh-plaques{display:grid;gap:12px;margin-top:14px;text-align:left}
 @media(min-width:640px){.lh-plaques{grid-template-columns:1fr 1fr}}
@@ -409,9 +411,11 @@ body.cop-engraved{background:var(--lt-paper) var(--lt-grain)}
     <p class="lt-small">Альбом видов · цифровое издание</p>
     <h1 class="lt-title">Город на бумаге</h1>
     <p class="lh-lede">Путеводитель по старым литографиям городов. В центре — <b>Филипп Бенуа</b>, чьи листы Парижа печатали в 1840–1860-х годах. Рядом — другие мастера: Джузеппе Вази, Рим; Сильвестр, Флоренция. К каждому листу можно подобрать фото сегодняшнего дня и посмотреть, что осталось на месте.</p>
+    <p class="lh-cta lh-entry"><a class="btn" href="discover/">Первое расследование <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="book/#/time">Сквозь время <span aria-hidden="true">→</span></a></p>
     <ol class="lh-steps" aria-label="Как пользоваться">
       <li><b>1</b><span>Откройте лист в книге</span></li>
-      <li><b>2</b><span>Сдвиньте ползунок: рисунок станет фото</span></li>
+      <li><b>2</b><span>Сдвиньте ползунок, чтобы сравнить рисунок и фото</span></li>
       <li><b>3</b><span>Найдите место на старой карте</span></li>
     </ol>
   </div>
@@ -430,10 +434,10 @@ body.cop-engraved{background:var(--lt-paper) var(--lt-grain)}
         <input id="lhRange" type="range" min="0" max="100" value="0" aria-describedby="lhNote">
         <div class="lh-ends"><span>Рисунок</span><span>Фото</span></div>
       </div>
-      <figcaption class="lt-imprint" id="lhNote"><span class="l">Рисунок: Ph. Benoist · Paris Musées / Carnavalet · CC0</span><span class="c">Показано без подгонки</span><span class="r">Фото: jerome92370 / Panoramax · 30.04.2026 · CC BY-SA 4.0</span></figcaption>
+      <figcaption class="lt-imprint" id="lhNote"><span class="l">Рисунок: Ph. Benoist · Paris Musées / Carnavalet · CC0</span><span class="c">Ракурсы отличаются · сравнение без подгонки</span><span class="r">Фото: jerome92370 / Panoramax · 30.04.2026 · CC BY-SA 4.0</span></figcaption>
     </figure>
     <p class="lh-cta">
-      <a class="btn" href="poc/compare/?journey=1#madeleine-benoist-carnavalet">Точное наложение и прозрачность <span aria-hidden="true">→</span></a>
+      <a class="btn" href="poc/compare/?view=originals#madeleine-benoist-carnavalet">Сравнить рисунок и фото без подгонки <span aria-hidden="true">→</span></a>
       <a class="btn ghost" href="book/#/benoist">Кто такой Бенуа <span aria-hidden="true">→</span></a>
     </p>
   </section>
@@ -443,7 +447,7 @@ body.cop-engraved{background:var(--lt-paper) var(--lt-grain)}
     <h2 id="lhDeskT" class="lt-caption">Рабочий стол</h2>
     <div class="lh-plaques">
       <a href="book/" class="lh-plaque"><span class="lt-small">Первая книга</span><strong>Книга видов</strong><p>Оглавление по странам и городам. У каждого листа автор, год и место на карте.</p></a>
-      <a href="poc/compare/?journey=1" class="lh-plaque"><span class="lt-small">Тогда и сейчас</span><strong>Сравнение с фото</strong><p>Шторка, прозрачность и ручная подгонка. Рисунок никогда не искажается.</p></a>
+      <a href="poc/compare/?journey=1#madeleine-benoist-carnavalet" class="lh-plaque"><span class="lt-small">Тогда и сейчас</span><strong>Сравнение с фото</strong><p>Шторка, прозрачность и ручная подгонка. Рисунок никогда не искажается.</p></a>
       <a href="eras/" class="lh-plaque"><span class="lt-small">Старые карты</span><strong>Карта с листами</strong><p>Европа 1769 года с литографиями на городах. Ползунок накладывает современную карту.</p></a>
       <a href="book/#/benoist" class="lh-plaque"><span class="lt-small">Главный мастер</span><strong>Филипп Бенуа</strong><p>Как подписан лист, где его печатали и в каких городах есть его работы.</p></a>
     </div>
@@ -478,7 +482,7 @@ body.cop-engraved{background:var(--lt-paper) var(--lt-grain)}
         <li><a href="closeup/">Лист под лупой</a></li>
         <li><a href="exhibitions/city-as-evidence/">Город как свидетельство</a></li>
         <li><a href="studio/">Кабинет коллекционера</a></li>
-        <li><a href="discover/">Первое расследование</a></li>
+
       </ul></div>
       <div><p class="lt-small">Пробовать</p><ul>
         <li><a href="printlab/">Как печатали литографию</a></li>
@@ -546,7 +550,7 @@ showPage(["home","catalog","compare","research","cities"].includes(location.hash
 (function(){const r=document.getElementById("lhRange");if(!r)return;const now=document.getElementById("lhNow"),v=document.getElementById("lhVal");
  const tn=document.querySelector(".lh-tag-now"),tt=document.querySelector(".lh-tag-then");
  const upd=()=>{const x=+r.value/100;now.style.opacity=x;tn.style.opacity=x>.5?1:0;tt.style.opacity=x<=.5?1:0;
-  v.textContent=x<.05?"рисунок":x>.95?"фото":"перетекает "+Math.round(x*100)+"%";};
+  const pct=Math.round(x*100);v.textContent=pct===0?"рисунок":pct===100?"фото":"фото "+pct+"%";r.setAttribute("aria-valuetext",v.textContent);};
  r.addEventListener("input",upd);upd();})();
 </script>
 </body></html>

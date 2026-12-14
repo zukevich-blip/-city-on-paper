@@ -22,7 +22,7 @@ const out=process.argv[3]||"/tmp/city-on-paper-screens";
       assert(/Бенуа/.test(welcome)&&/литограф/i.test(welcome),"Welcome names the theme: Benoist and lithographs");
       assert.equal(await page.locator(".lh-steps li").count(),3,"Three-step way to use the site");
       const plaques=await page.locator(".lh-plaque").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
-      for(const h of ["book/","poc/compare/?journey=1","eras/","book/#/benoist"])
+      for(const h of ["book/","poc/compare/?journey=1#madeleine-benoist-carnavalet","eras/","book/#/benoist"])
         assert(plaques.includes(h),"Desk plaque missing: "+h);
       assert.equal(await page.locator(".lh-plaque").count(),4,"Exactly four doors on the desk");
       assert.equal(await page.locator(".lh-row a").count(),3,"Three other masters");
@@ -35,7 +35,9 @@ const out=process.argv[3]||"/tmp/city-on-paper-screens";
       assert.equal(await page.locator("#lhNow").evaluate(e=>getComputedStyle(e).opacity),"1","Slider reveals the photo");
       const credit=await page.locator("#lhNote").innerText();
       assert(/CC0/.test(credit)&&/CC BY-SA/.test(credit)&&/без подгонки/i.test(credit),"Credits and honest no-fit note");
-      assert((await page.locator(".lh-cta .btn").first().getAttribute("href")).includes("madeleine-benoist-carnavalet"),"CTA opens the real compare tool");
+      assert(await page.locator('.lh-entry a[href="discover/"]').isVisible(),"Investigation entry visible, not collapsed");
+      assert.equal(await page.locator(".lh-hero .lh-cta .btn").first().getAttribute("href"),
+        "poc/compare/?view=originals#madeleine-benoist-carnavalet","Hero opens the original comparison");
       assert(!/↗(?!\ufe0e)/.test(await page.content()),"No bare arrow glyphs that iOS draws as blue emoji");
       const overflow=await page.evaluate(()=>({html:document.documentElement.scrollWidth,viewport:window.innerWidth}));
       assert(overflow.html<=overflow.viewport+5,"No horizontal overflow on "+width+": "+JSON.stringify(overflow));
