@@ -2,6 +2,7 @@ name: City on Paper vNext QA
 on:
   push:
     branches:
+      - 'city-*-rc*'
       - release/city-on-paper-private-preview-20261104
       - feature/consilium-museum-world-20261110
       - feature/engraving-museum-design-20261111
@@ -51,7 +52,7 @@ concurrency:
 jobs:
   source-and-catalog:
     name: Sources, catalog, image geometry
-    if: ${{ github.event_name != 'pull_request' || github.head_ref != 'release/city-on-paper-private-preview-20261104' }}
+    if: ${{ (github.event_name != 'push' || !startsWith(github.ref_name, 'city-') || vars.CITY_QA_AUTO != 'off') && (github.event_name != 'pull_request' || github.head_ref != 'release/city-on-paper-private-preview-20261104') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -83,7 +84,7 @@ jobs:
           PY
   browser-viewer:
     name: Then/Now responsive Chromium
-    if: ${{ github.event_name != 'pull_request' || github.head_ref != 'release/city-on-paper-private-preview-20261104' }}
+    if: ${{ (github.event_name != 'push' || !startsWith(github.ref_name, 'city-') || vars.CITY_QA_AUTO != 'off') && (github.event_name != 'pull_request' || github.head_ref != 'release/city-on-paper-private-preview-20261104') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
