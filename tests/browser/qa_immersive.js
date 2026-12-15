@@ -25,8 +25,14 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     await page.keyboard.press("ArrowRight");
     check(`${v.name}: arrow key changes the era and the caption`, (await page.locator("#tmCap").innerText()) !== cap0 && (await page.locator('.tmtick[aria-pressed="true"]').getAttribute("data-k")) === "1");
     await page.locator(".tmtick").last().click(); const lastCap = await page.locator("#tmCap").innerText();
-    check(`${v.name}: last era is a modern photo with author and licence`, /Сейчас/.test(lastCap) && /CC BY-SA|CC0|Public/i.test(lastCap));
-    check(`${v.name}: compare link goes to the exact comparison with the pair id`, /poc\/compare\/#/.test(await page.locator('a[href*="poc/compare/#"]').first().getAttribute("href")));
+    const currentPhoto = lastCap.startsWith("Фото · ") && /benoitdd/.test(lastCap) && /CC BY-SA 4\.0/.test(lastCap)
+      && (await page.locator('#tmCap a[href^="https://api.panoramax.xyz/"]').count()) === 1;
+    check(`${v.name}: last era is a modern photo with author, source and licence`, currentPhoto && await loaded(".tmimg.on"));
+    const href = await page.locator("#tmPair a").getAttribute("href", { timeout: 5000 });
+    const compare = href ? new URL(href, page.url()) : null;
+    check(`${v.name}: compare opens unwarped originals with the selected pair id`, compare !== null
+      && compare.pathname.endsWith("/poc/compare/") && compare.searchParams.get("view") === "originals"
+      && compare.hash === "#notre_dame-pm320291945-33acc54c");
     check(`${v.name}: map, history and related works sections exist, history says when it is not written`, (await page.locator(".tmmap, .page-enter p.small").count()) > 0 && /история здания/i.test(await page.locator(".page-enter").innerText()));
     check(`${v.name}: time page has no horizontal scroll`, await noScroll()); await shot("51-time-site");
     await page.goto(base + "#/time/madeleine", { waitUntil: "domcontentloaded" }); await page.waitForSelector(".bioev");

@@ -2,11 +2,15 @@ name: City on Paper vNext QA
 on:
   push:
     branches:
-      - release/city-on-paper-private-preview-20261104
-      - feature/consilium-museum-world-20261110
-      - feature/engraving-museum-design-20261111
-      - feature/viewpoint-evidence-atlas-20261113
+      - 'city-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-rc[0-9]+'
+      # RC3 is a manual-only pilot; creating this branch must not start QA.
+      - '!city-20261215-rc3'
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!**/*.md'
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
     paths:
       - 'tools/**'
       - 'tests/**'
@@ -43,15 +47,46 @@ on:
       - 'desk/**'
       - '.github/workflows/qa-city-on-paper.yml'
   workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: "Full, pre-approved RC commit SHA"
+        required: true
+        type: string
+
+permissions:
+  contents: read
 
 concurrency:
-  group: city-on-paper-world-rc2-${{ github.ref }}
-  cancel-in-progress: true
+  group: city-on-paper-qa-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
+  verify-release-ref:
+    name: Verify requested RC branch and exact commit
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Reject an unapproved or moved target
+        shell: bash
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          ACTUAL_SHA: ${{ github.sha }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          set -euo pipefail
+          if [[ "$REF_TYPE" != branch || ! "$REF_NAME" =~ ^city-[0-9]{8}-rc[0-9]+$ ||
+                ! "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ || "$EXPECTED_SHA" != "$ACTUAL_SHA" ]]; then
+            echo "::error::QA needs the exact approved city-YYYYMMDD-rcN branch and commit SHA."
+            exit 1
+          fi
+          printf "Verified RC %s at %s. No publication.\n" "$REF_NAME" "$ACTUAL_SHA"
+
   source-and-catalog:
     name: Sources, catalog, image geometry
-    if: ${{ github.event_name != 'pull_request' || github.head_ref != 'release/city-on-paper-private-preview-20261104' }}
+    needs: [verify-release-ref]
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && needs.verify-release-ref.result == 'success') || (github.event_name == 'push' && vars.CITY_QA_AUTO == 'on' && vars.CITY_QA_RC != '' && vars.CITY_QA_RC == github.ref_name) || (github.event_name == 'pull_request' && github.head_ref != 'release/city-on-paper-private-preview-20261104' && (github.event.action != 'labeled' || github.event.label.name == 'qa-full'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -83,7 +118,8 @@ jobs:
           PY
   browser-viewer:
     name: Then/Now responsive Chromium
-    if: ${{ github.event_name != 'pull_request' || github.head_ref != 'release/city-on-paper-private-preview-20261104' }}
+    needs: [source-and-catalog]
+    if: ${{ !cancelled() && needs.source-and-catalog.result == 'success' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'qa-full'))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -363,6 +399,7 @@ jobs:
         with:
           name: city-on-paper-vnext-preview
           path: /tmp/city-on-paper-package
+          if-no-files-found: error
           retention-days: 14
       - name: Archive QA evidence
         if: always()
@@ -374,7 +411,7 @@ jobs:
 
   commons-recheck:
     name: Commons image recheck (polite, from the runner's address; only when the PR carries the label commons-fetch)
-    if: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'commons-fetch') }}
+    if: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'commons-fetch') && (github.event.action != 'labeled' || github.event.label.name == 'commons-fetch') }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 30
@@ -395,7 +432,7 @@ jobs:
 
   commons-rare-search:
     name: Commons search for rare Benoist sheets (12 queries; only when the PR carries the label rare-search)
-    if: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'rare-search') }}
+    if: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'rare-search') && (github.event.action != 'labeled' || github.event.label.name == 'rare-search') }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 10
@@ -414,7 +451,7 @@ jobs:
 
   webkit-smoke:
     name: WebKit smoke (Safari engine, not a physical device)
-    if: ${{ github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'qa-full') && (github.event.action != 'labeled' || github.event.label.name == 'qa-full') }}
     runs-on: ubuntu-24.04
     continue-on-error: true
     timeout-minutes: 20
@@ -444,67 +481,3 @@ jobs:
           node tests/browser/qa_gallery_budget.js http://127.0.0.1:8765/book/ webkit
           node tests/browser/qa_spatial.js http://127.0.0.1:8765/book/ webkit
           node tests/browser/qa_mine_photos.js http://127.0.0.1:8765/book/ "" webkit
-
-  publish-pages:
-    name: Publish source-checked museum preview (GitHub Pages)
-    needs: [source-and-catalog, browser-viewer]
-    if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/release/city-on-paper-private-preview-20261104' || github.ref == 'refs/heads/feature/engraving-museum-design-20261111') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    continue-on-error: true
-    permissions:
-      contents: read
-      actions: read
-      pages: write
-      id-token: write
-    environment:
-      name: city-on-paper-preview
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Check whether the owner has enabled GitHub Pages
-        id: pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          status=$(curl -sS -o /dev/null -w '%{http_code}' \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$REPOSITORY/pages")
-          if [ "$status" = "200" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-            echo "GitHub Pages is enabled; deploying the already validated artifact."
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Pages is not enabled (HTTP $status)."
-            echo "Owner action: https://github.com/$REPOSITORY/settings/pages"
-            echo "Select Source: GitHub Actions. Nothing is published by this run."
-          fi
-      - uses: actions/checkout@v4
-        if: steps.pages.outputs.enabled == 'true'
-      - name: Download artifact that already passed tests
-        if: steps.pages.outputs.enabled == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: city-on-paper-vnext-preview
-          path: private-site
-      - name: Strip unpublished research and sensitive working files
-        if: steps.pages.outputs.enabled == 'true'
-        run: |
-          python tools/release/make_public_preview.py --source private-site --out published-site
-          test -f published-site/index.html
-          test -f published-site/world/index.html
-          test ! -e published-site/data/candidates
-          test ! -e published-site/docs/consilium
-      - name: Configure GitHub Pages
-        if: steps.pages.outputs.enabled == 'true'
-        uses: actions/configure-pages@v5
-      - name: Upload Pages artifact
-        if: steps.pages.outputs.enabled == 'true'
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: published-site
-      - name: Deploy Pages
-        if: steps.pages.outputs.enabled == 'true'
-        id: deployment
-        uses: actions/deploy-pages@v4
