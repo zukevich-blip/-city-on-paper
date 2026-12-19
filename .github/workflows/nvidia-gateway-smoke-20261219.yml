@@ -1,0 +1,57 @@
+name: NVIDIA free prototype one-shot
+on:
+  push:
+    branches: [qa/nvidia-gateway-smoke-20261219]
+    paths: ['.github/workflows/nvidia-gateway-smoke-20261219.yml']
+permissions: {}
+jobs:
+  smoke:
+    if: github.repository == 'zukevich-blip/-city-on-paper' && github.run_attempt == 1 && github.event.created == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Single fixed public test; no checkout, data upload, or retries
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from urllib.request import Request, HTTPRedirectHandler, build_opener
+          from urllib.error import HTTPError, URLError
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          def report(message):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+                  out.write(message + "\n")
+              print(message)
+
+          key = os.getenv("NVIDIA_API_KEY")
+          if not key:
+              report("NVIDIA_API_KEY not available to this job; no request made.")
+              sys.exit(2)
+          model = "nvidia/nemotron-3.5-bolt-e4b"
+          req = Request("https://integrate.api.nvidia.com/v1/chat/completions",
+                        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
+                                 "Accept": "application/json"},
+                        data=json.dumps({"model": model, "messages": [{"role": "user",
+                                        "content": "Reply with exactly GATEWAY_OK"}],
+                                        "max_tokens": 48, "temperature": 0.1, "stream": False}).encode())
+          try:
+              with build_opener(NoRedirect()).open(req, timeout=25) as response:
+                  result = json.loads(response.read(200_000))
+              answer = result["choices"][0]["message"]["content"]
+          except HTTPError as e:
+              report(f"NVIDIA HTTP {e.code}; no retry.")
+              sys.exit(3)
+          except (URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError):
+              report("Request failed or response did not contain a completion; no retry.")
+              sys.exit(4)
+          received = isinstance(answer, str) and bool(answer.strip())
+          matched = received and answer.strip() == "GATEWAY_OK"
+          report(json.dumps({"model": model, "received_answer": received, "marker_matched": matched}))
+          sys.exit(0 if matched else 5)
+          PY
