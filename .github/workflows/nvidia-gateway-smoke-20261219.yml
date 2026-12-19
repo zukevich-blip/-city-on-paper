@@ -1,64 +1,68 @@
-name: NVIDIA free vision prototype one-shot
+name: NVIDIA Cosmos free video prototype
 on:
   push:
     branches: [qa/nvidia-gateway-smoke-20261219]
     paths: ['.github/workflows/nvidia-gateway-smoke-20261219.yml']
 permissions: {}
 jobs:
-  smoke:
+  cosmos:
     if: github.repository == 'zukevich-blip/-city-on-paper' && github.run_attempt == 1 && github.event.created == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - name: Single fixed public test; no checkout, data upload, or retries
+      - name: Generate one synthetic clip on the documented prototype API
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-        shell: bash
+          RECIPIENT_CERT_B64: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVEVENDQW5XZ0F3SUJBZ0lVSTNqTzNyRHh0VjkvUnNhNTdZUjQvcDhYM2Y4d0RRWUpLb1pJaHZjTkFRRUwKQlFBd0ZqRVVNQklHQTFVRUF3d0xRMjl6Ylc5ekxXUmxiVzh3SGhjTk1qWXhNakU1TVRVMU1ESTFXaGNOTWpZeApNakl4TVRVMU1ESTFXakFXTVJRd0VnWURWUVFEREF0RGIzTnRiM010WkdWdGJ6Q0NBYUl3RFFZSktvWklodmNOCkFRRUJCUUFEZ2dHUEFEQ0NBWW9DZ2dHQkFKbkRoY1JHWHhJWUNrTkdKWUhLaDdSVjJ0T0QrUnptV3JTUnVmUkUKTXMvR0hSc2pTYXNtOHp4aEQrVzlUTWhTNHB6L1k5bmhPSU1ZWFBId3JEakU4ZFJOcHRhYjY2YkxRbFFFOUYwRAo0aWpJdTlQYVVPaTQzT2hxUWxONFlCaFdTUzRLNFdjcTBkaVdIYXUrcS9KVDhtWldWeGVKampNbkFCb0p2Yll5CkRPOXBzQjhmYzJKK0QzengvdWRwdTJuYk40QjZjRXFJUTlUbVZOM0dUQXh3NStxaFdQdTh1blRiRWNhekdjR0MKVDRTZEswV3ZsVXB1WW1GUlgwcE9RNFdqM1Q0WWt0UUdpRWhSSHNKNlVmZmJLd3k0WXM0WHVpZmNZUldkK1I2OQpDbUd2UGxDNXVKM3oralpvUkdPUjg0QlE0NU15RGE1cVJuL01QMTlYRjltL1JhT2hNbGw3QTZCOGhycmoxU0hICnBSS3ZyZUNwTjZRak83OGsxL2NLOThzNUNDUTBBN2RuRmpEcms2YTdDYlBNN0hBTU9ad1VQVWs3MWJ4QmhkOVgKN2xuVTlmdWpFSklvRkdXVFU2a3hVb09ZMTlWQlV6bWgyc0MwYVZtTGlWd2t5NU1lQ1QxNjdYd3ltOWdlUVdXdQpxR1pZQ0JJZ2dUYjlibVBzZnU5a3hSeWcrd0lEQVFBQm8xTXdVVEFkQmdOVkhRNEVGZ1FVQXBLai9na3NkVXo3CmYwQnJuQ3d2QnloL3lUZ3dId1lEVlIwakJCZ3dGb0FVQXBLai9na3NkVXo3ZjBCcm5Dd3ZCeWgveVRnd0R3WUQKVlIwVEFRSC9CQVV3QXdFQi96QU5CZ2txaGtpRzl3MEJBUXNGQUFPQ0FZRUFTZmlsYm5KRUN2N2RMTGl5QTFOawo3Z3JvYXdCT1R4dW93Sjl2YjAyQkRwVDVYYUsrNzF2aW5zWjFpYnhaK1NJSnNlWTRWblBwTytkS2FKVkFwSjlhCjVNbEx6cnZhRndlaEszQlRzVUtPK2xjRXhIa2dKeHJseGlOc25UMEt6TFZScUVPbXR2c3A2NjlEVmd1cVJ6SDIKVFI1d05IbGtuRjRWS1dOalowT2JtV242QTB6clNjQUZ2VHFwZ1U0UTJJdnduMTlNdCtlczEvY1pYSzBsWWtCcApNYkhRd1daQTAzTDk0Q3ZZd2lxMUJtdTNESGhJK3BKK3NNME1sQUt0ampaYXRKbHluQllDMy80UTU3azRFN1pHCktEdEhVeThSdDMxSDQ4WXFOeG9wY1ZNWlMyVEJXa0J1V0l6NGlrK1BvS08xMTU0eEJBYzBmeENNRjZrbFpDVEcKZFYvTyt0RC83aUFwd0NGbUt4NzEyWFdoTy9SRk5wZENlVVE1MVg3R2p6QWM4ekY2b0xTMzMvRW02cmRxMFdoQgpBbXdLcUlEWkdUcitDZCtqaDgvNGJNVi9ZNnN6T1R1bXEzckIwTG5KMUN2TWRvZGk5cmlNcnliT1N5RElXUWpWCk1GZHZnQVNwLzl2WFJlQ2tWK2dlOTlwTE9qWW9NUVdGekxBNGprMFAxQlhpCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
         run: |
+          umask 077
           python3 - <<'PY'
-          import base64, json, os, struct, sys, zlib
-          from time import monotonic
-          from urllib.request import Request, HTTPRedirectHandler, build_opener
+          import base64, json, os, pathlib, subprocess, sys, time
           from urllib.error import HTTPError, URLError
-
+          from urllib.request import Request, HTTPRedirectHandler, build_opener
           class NoRedirect(HTTPRedirectHandler):
-              def redirect_request(self, *args, **kwargs):
-                  return None
-
-          def report(message):
-              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-                  out.write(message + "\n")
-              print(message)
-
-          key = os.getenv("NVIDIA_API_KEY")
+              def redirect_request(self, *args, **kwargs): return None
+          def report(s):
+              print(s)
+              with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as log: log.write(s+"\n")
+          key=os.getenv("NVIDIA_API_KEY")
           if not key:
-              report("NVIDIA_API_KEY not available to this job; no request made.")
+              report("Runtime NVIDIA secret unavailable; no request sent.")
               sys.exit(2)
-          model = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
-          def chunk(kind, data):
-              return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
-          pixels = (b"\0" + bytes([255,0,0])*112 + bytes([0,0,255])*112)*112
-          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB",224,112,8,2,0,0,0)) + chunk(b"IDAT",zlib.compress(pixels)) + chunk(b"IEND",b"")
-          image = "data:image/png;base64,"+base64.b64encode(png).decode()
-          req = Request("https://integrate.api.nvidia.com/v1/chat/completions",
-                        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
-                                 "Accept": "application/json"},
-                        data=json.dumps({"model": model, "messages": [{"role": "user",
-                                        "content": [{"type":"image_url","image_url":{"url":image}}, {"type":"text","text":"What two colors do you see, from left to right? Reply only with the two English colors separated by a space."}]}],
-                                        "max_tokens": 64, "chat_template_kwargs":{"enable_thinking":False}, "temperature": 0.1, "stream": False}).encode())
-          started = monotonic()
+          payload={"model_mode":"text2video","prompt":"A two-second single continuous shot in a handcrafted voxel winter village. A glowing amber lantern sways beside a small wooden chalet, soft snow falls, and a decorated fir tree sparkles. Slow smooth forward camera movement, rich midnight blue and warm gold, no people, no lettering.",
+                   "resolution":"256_16_9","num_frames":49,"fps":24,"num_inference_steps":16}
+          req=Request("https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano",data=json.dumps(payload).encode(),
+                      headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","Accept":"application/json"})
+          started=time.monotonic()
           try:
-              with build_opener(NoRedirect()).open(req, timeout=65) as response:
-                  result = json.loads(response.read(200_000))
-              answer = result["choices"][0]["message"]["content"]
+              with build_opener(NoRedirect()).open(req,timeout=135) as resp:
+                  status=resp.status
+                  if status!=200:
+                      report(f"NVIDIA HTTP {status}; no MP4 returned by this request.")
+                      sys.exit(4)
+                  raw=resp.read(12_000_001)
+              if len(raw)>12_000_000: raise ValueError("response_limit")
+              obj=json.loads(raw)
+              clip=base64.b64decode(obj["b64_video"],validate=True)
+              if len(clip)<512 or clip[4:8]!=b"ftyp": raise ValueError("not_mp4")
           except HTTPError as e:
-              report(f"NVIDIA HTTP {e.code}; no retry.")
+              report(f"NVIDIA HTTP {e.code}; elapsed {time.monotonic()-started:.1f}s; no retry.")
               sys.exit(3)
-          except (URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError):
-              report(f"NVIDIA transport/format failure: {type(sys.exc_info()[1]).__name__}, elapsed {monotonic()-started:.1f}s; no retry.")
+          except (URLError,TimeoutError,ValueError,KeyError,TypeError) as e:
+              report(f"NVIDIA transport/format: {type(e).__name__}; elapsed {time.monotonic()-started:.1f}s; no retry.")
               sys.exit(4)
-          received = isinstance(answer, str) and bool(answer.strip())
-          matched = received and answer.lower().strip(" .").replace(",", " ").split() == ["red","blue"]
-          report(json.dumps({"model": model, "received_answer": received, "marker_matched": matched}))
-          sys.exit(0 if matched else 5)
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])
+          (p/"cosmos.mp4").write_bytes(clip)
+          (p/"recipient.crt").write_bytes(base64.b64decode(os.environ["RECIPIENT_CERT_B64"],validate=True))
+          subprocess.run(["openssl","cms","-encrypt","-binary","-aes-256-gcm","-in",str(p/"cosmos.mp4"),
+                          "-out",str(p/"cosmos.mp4.cms"),"-outform","DER",str(p/"recipient.crt")],check=True)
+          (p/"cosmos.mp4").unlink()
+          report(f"NVIDIA HTTP 200; MP4 received ({len(clip)} bytes); elapsed {time.monotonic()-started:.1f}s.")
           PY
+      - name: Preserve encrypted clip for private delivery
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cosmos-demo-encrypted
+          path: ${{ runner.temp }}/cosmos.mp4.cms
+          retention-days: 1
+          if-no-files-found: error
