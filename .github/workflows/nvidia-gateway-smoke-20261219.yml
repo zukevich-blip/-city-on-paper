@@ -1,4 +1,4 @@
-name: NVIDIA free prototype one-shot
+name: NVIDIA free vision prototype one-shot
 on:
   push:
     branches: [qa/nvidia-gateway-smoke-20261219]
@@ -8,7 +8,7 @@ jobs:
   smoke:
     if: github.repository == 'zukevich-blip/-city-on-paper' && github.run_attempt == 1 && github.event.created == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
       - name: Single fixed public test; no checkout, data upload, or retries
         env:
@@ -16,7 +16,8 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, os, sys
+          import base64, json, os, struct, sys, zlib
+          from time import monotonic
           from urllib.request import Request, HTTPRedirectHandler, build_opener
           from urllib.error import HTTPError, URLError
 
@@ -33,25 +34,31 @@ jobs:
           if not key:
               report("NVIDIA_API_KEY not available to this job; no request made.")
               sys.exit(2)
-          model = "nvidia/nemotron-3.5-bolt-e4b"
+          model = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          def chunk(kind, data):
+              return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
+          pixels = (b"\0" + bytes([255,0,0])*112 + bytes([0,0,255])*112)*112
+          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB",224,112,8,2,0,0,0)) + chunk(b"IDAT",zlib.compress(pixels)) + chunk(b"IEND",b"")
+          image = "data:image/png;base64,"+base64.b64encode(png).decode()
           req = Request("https://integrate.api.nvidia.com/v1/chat/completions",
                         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
                                  "Accept": "application/json"},
                         data=json.dumps({"model": model, "messages": [{"role": "user",
-                                        "content": "Reply with exactly GATEWAY_OK"}],
-                                        "max_tokens": 48, "temperature": 0.1, "stream": False}).encode())
+                                        "content": [{"type":"image_url","image_url":{"url":image}}, {"type":"text","text":"What two colors do you see, from left to right? Reply only with the two English colors separated by a space."}]}],
+                                        "max_tokens": 64, "chat_template_kwargs":{"enable_thinking":False}, "temperature": 0.1, "stream": False}).encode())
+          started = monotonic()
           try:
-              with build_opener(NoRedirect()).open(req, timeout=25) as response:
+              with build_opener(NoRedirect()).open(req, timeout=65) as response:
                   result = json.loads(response.read(200_000))
               answer = result["choices"][0]["message"]["content"]
           except HTTPError as e:
               report(f"NVIDIA HTTP {e.code}; no retry.")
               sys.exit(3)
           except (URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError):
-              report("Request failed or response did not contain a completion; no retry.")
+              report(f"NVIDIA transport/format failure: {type(sys.exc_info()[1]).__name__}, elapsed {monotonic()-started:.1f}s; no retry.")
               sys.exit(4)
           received = isinstance(answer, str) and bool(answer.strip())
-          matched = received and answer.strip() == "GATEWAY_OK"
+          matched = received and answer.lower().strip(" .").replace(",", " ").split() == ["red","blue"]
           report(json.dumps({"model": model, "received_answer": received, "marker_matched": matched}))
           sys.exit(0 if matched else 5)
           PY
