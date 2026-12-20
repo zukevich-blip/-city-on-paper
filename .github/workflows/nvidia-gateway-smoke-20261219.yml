@@ -1,4 +1,4 @@
-name: AI Gateway NVIDIA Lightning one-shot
+name: AI Gateway OpenRouter free one-shot
 on:
   push:
     branches: [qa/nvidia-gateway-smoke-20261219]
@@ -10,46 +10,50 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Request one short completion at NVIDIA's free prototype endpoint
+      - name: Verify exact zero-price model and make one fixed public request
         env:
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, re, sys, time
+          import json, os, sys, time
+          from decimal import Decimal
           from urllib.request import Request, HTTPRedirectHandler, build_opener
           from urllib.error import HTTPError, URLError
           class NoRedirect(HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs): return None
+          op=build_opener(NoRedirect())
           def report(s):
               print(s)
               with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f: f.write(s+"\n")
-          key=os.getenv("NVIDIA_API_KEY", "")
+          key=os.getenv("OPENROUTER_API_KEY","")
           if not key:
-              report("Runtime key not available; no request made.")
+              report("Secret missing; generation not attempted.")
               sys.exit(2)
-          model="nvidia/nemotron-3.5-lightning-30b-a3b"
-          q={"model":model,"messages":[{"role":"user","content":"What is 6 times 7? Reply with digits only."}],
-             "max_tokens":64,"temperature":0.1,"stream":False,"chat_template_kwargs":{"enable_thinking":False}}
-          req=Request("https://integrate.api.nvidia.com/v1/chat/completions",data=json.dumps(q).encode(),
-                      headers={"Authorization":"Bearer "+key,"Content-Type":"application/json",
-                               "Accept":"application/json"})
-          t=time.monotonic()
+          model="google/gemma-4-26b-a4b-it:free"
+          base="https://openrouter.ai/api/v1/"
           try:
-              with build_opener(NoRedirect()).open(req,timeout=100) as response:
-                  if response.status!=200:
-                      report(f"NVIDIA HTTP {response.status}; no completed reply.")
-                      sys.exit(3)
-                  data=json.loads(response.read(256001))
-              answer=data["choices"][0]["message"]["content"]
+              with op.open(base+"models",timeout=10) as r:
+                  m=next(i for i in json.loads(r.read(6_000_001))["data"] if i["id"]==model)
+              p=m["pricing"]
+              if not model.endswith(":free") or not {"prompt","completion"}<=p.keys() or not all(Decimal(str(v))==0 for v in p.values()):
+                  report("Free price not established; generation not attempted.")
+                  sys.exit(3)
+              q={"model":model,"messages":[{"role":"user","content":"What is 6 times 7? Reply only with digits."}],
+                 "max_tokens":64,"stream":False,"provider":{"allow_fallbacks":False,
+                 "max_price":{"prompt":0,"completion":0,"request":0},"data_collection":"deny"}}
+              req=Request(base+"chat/completions",data=json.dumps(q).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","Accept":"application/json"})
+              t=time.monotonic()
+              with op.open(req,timeout=75) as r:
+                  d=json.loads(r.read(256001))
+              answer=d["choices"][0]["message"]["content"]
+              ok=isinstance(answer,str) and answer.strip()=="42"
+              report(json.dumps({"http":200,"model":model,"catalog_zero":True,"answer":"42" if ok else None,
+                "seconds":round(time.monotonic()-t,2)}))
+              sys.exit(0 if ok else 6)
           except HTTPError as e:
-              report(f"NVIDIA HTTP {e.code}; elapsed {time.monotonic()-t:.1f}s; no retry.")
+              report(f"OpenRouter HTTP {e.code}; no retry.")
               sys.exit(4)
-          except (TimeoutError,URLError,ValueError,KeyError,TypeError,IndexError) as e:
-              report(f"{type(e).__name__}; elapsed {time.monotonic()-t:.1f}s; no retry.")
+          except Exception as e:
+              report(f"OpenRouter {type(e).__name__}; no retry.")
               sys.exit(5)
-          answer=answer.strip() if isinstance(answer,str) else ""
-          correct=answer=="42"
-          report(json.dumps({"http":200,"model":model,"received_answer":bool(answer),"matched_expected":correct,
-                             "answer":"42" if correct else None,"seconds":round(time.monotonic()-t,2)}))
-          sys.exit(0 if correct else 6)
           PY
